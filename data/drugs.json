@@ -1,0 +1,1762 @@
+[
+  {
+    "id": "amikacin",
+    "name": "Amikacin",
+    "vnName": "Amikacin",
+    "group": "Aminoglycoside",
+    "aware": "Access",
+    "bytStewardship": "Nhóm 2",
+    "spectrum": "Trực khuẩn Gram âm hiếu khí (bao gồm một số chủng ESBL, CRE, P. aeruginosa còn nhạy).",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "uUTI: 15 mg/kg IV liều duy nhất.\ncUTI: 15 mg/kg IV liều đầu; các liều và khoảng cách liều tiếp theo dựa trên đánh giá dược động học (TDM).",
+        "extendedInfusion": "Dùng cân nặng hiệu chỉnh (AdjBW) nếu cân nặng ≥125% IBW.",
+        "highCrclNote": "Mục tiêu TDM đa liều: AUC0–24 200–300 mg·h/L (hoặc Cpeak ≥40 mg/L và Ctrough <5 mg/L). Không khuyến cáo TDM cho liều duy nhất uUTI.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "15–20 mg/kg/ngày TB hoặc TTM (dùng 1 lần hoặc chia 2 liều); tối đa không vượt quá 1,5 g/ngày.",
+        "pediatric": "Trẻ sơ sinh & non tháng: Liều nạp 10 mg/kg, tiếp theo 7,5 mg/kg mỗi 12 giờ.",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "notes": "TDM Aminoglycoside: lấy máu đỉnh (1h sau truyền) và đáy (1h trước liều kế tiếp). Chế độ liều 1 lần/ngày (ODA) giúp giảm độc tính thận so với chia nhiều lần.",
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "7,5 mg/kg hoặc 500 mg / 24h",
+      "crcl_20_50": "7,5 mg/kg hoặc 500 mg / 48h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "7,5 mg/kg hoặc 500 mg / 48h (bảng gốc gộp CrCL 10–50)",
+      "crcl_lt_10": "3,75 mg/kg hoặc 250 mg / 48h",
+      "hd": "7,5 mg/kg hoặc 500 mg sau HD",
+      "pd": "3,75 mg/kg hoặc 250 mg sau PD",
+      "cvvh": "7,5 mg/kg hoặc 500 mg / 12h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng gốc VNACCM trang 21, hai cột CrCL 20–50 và 10–20 được gộp chung. Nên theo dõi nồng độ đáy <5 mg/L."
+    },
+    "clsi2026": {
+      "enterobacterales": "≤4 µg/mL",
+      "pseudomonas": "≤16 µg/mL (chỉ áp dụng cho nhiễm khuẩn tiết niệu)",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "CLSI M100 36th ed. (2026)"
+    },
+    "clinicalPearls": [
+      "IDSA 2026 nhấn mạnh dùng AdjBW cho bệnh nhân ≥125% cân nặng lý tưởng (IBW).",
+      "Nếu dự kiến điều trị ≥72 giờ cần làm TDM (mục tiêu Ctrough <5 mg/L hoặc AUC0–24 200–300 mg·h/L).",
+      "Nguy cơ độc thận và độc tai tăng theo thời gian dùng."
+    ]
+  },
+  {
+    "id": "amoxicillin-clavulanate",
+    "name": "Amoxicillin-clavulanate",
+    "vnName": "Amoxicillin/clavulanat",
+    "group": "Penicillin / Ức chế beta-lactamase",
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Cầu khuẩn Gram dương (MSSA, Streptococcus), H. influenzae, M. catarrhalis, một số Enterobacterales và vi khuẩn kỵ khí.",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "Uống (theo amoxicillin): 250 mg/8h hoặc 500 mg/12h; NK nặng 500 mg/8h hoặc 875 mg/12h.\nTiêm TM/TTM: 1 g/8h, NK nặng có thể mỗi 6h (tối đa 6 g amoxicillin/ngày và ≤1,2 g acid clavulanic/ngày).",
+        "pediatric": "Trẻ <40 kg uống dạng hỗn dịch: 20–40 mg/kg/ngày chia 3 lần. Trẻ 3 tháng–12 tuổi tiêm: 100 mg/kg/ngày chia 4 liều (NK nặng tới 200 mg/kg/ngày, tối đa acid clavulanic 20 mg/kg/ngày).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      },
+      {
+        "source": "IDSA 2026 (Guidance)",
+        "year": 2026,
+        "adult": "Không khuyến cáo dùng cho viêm bàng quang không biến chứng do ESBL-E vì tỷ lệ thất bại lâm sàng cao hơn (58% so với 77% ciprofloxacin).",
+        "docId": "IDSA_2026_AMR_Guidance"
+      }
+    ],
+    "renal": null,
+    "clsi2026": null,
+    "clinicalPearls": [
+      "IDSA 2026 khuyến cáo không dùng amoxicillin-clavulanat cho nhiễm khuẩn tiết niệu do ESBL-E ngay cả khi kháng sinh đồ còn nhạy in vitro.",
+      "Chú ý giới hạn liều tối đa của thành phần acid clavulanic (≤1,2 g/ngày ở người lớn) để tránh độc gan ứ mật."
+    ]
+  },
+  {
+    "id": "ampicillin-sulbactam",
+    "name": "Ampicillin-sulbactam",
+    "vnName": "Ampicillin/sulbactam (2:1)",
+    "group": "Penicillin / Ức chế beta-lactamase",
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Cầu khuẩn Gram dương, kỵ khí và đặc biệt sulbactam có hoạt tính nội tại trên Acinetobacter baumannii.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1 - CRAB)",
+        "year": 2026,
+        "adult": "Tổng liều sulbactam 9 g/ngày (tương đương 27 g ampicillin-sulbactam/ngày) theo 1 trong 2 cách:\n• 9 g ampicillin-sulbactam (6 g ampicillin + 3 g sulbactam) IV mỗi 8 giờ, truyền trong 4 giờ.\n• HOẶC 27 g ampicillin-sulbactam (18 g ampicillin + 9 g sulbactam) IV truyền liên tục 24 giờ.",
+        "extendedInfusion": "Truyền kéo dài 4 giờ mỗi 8h hoặc truyền liên tục 24h.",
+        "highCrclNote": "Dùng làm liệu pháp bắc cầu phối hợp khi chưa có sulbactam-durlobactam để điều trị CRAB xâm lấn.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "Uống: 375–750 mg mỗi 12h.\nTiêm TB/TM/TTM (liều thường quy): 1,5–3 g mỗi 6h, tối đa 12 g/ngày (tối đa 4 g sulbactam/ngày cho nhiễm khuẩn thường quy).",
+        "pediatric": "Trẻ sơ sinh: 75 mg/kg/ngày chia 2 liều; Nhũ nhi & trẻ lớn: 150 mg/kg/ngày chia 3–4 liều.",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "notes": "Điều trị CRAB: dùng ampicillin-sulbactam liều cao (27 g/ngày) phối hợp polymyxin B / minocycline / tigecycline nếu đề kháng nhóm hàng đầu.",
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "1,5g / 6h (liều chuẩn)",
+      "crcl_20_50": "1,5g / 12h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "1,5g / 12h (bảng gốc gộp CrCL 10–50)",
+      "crcl_lt_10": "1,5g / 24h",
+      "hd": "1,5 g sau HD",
+      "pd": "Không có dữ liệu",
+      "cvvh": "1,5g / 12h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Bảng VNACCM áp dụng cho liều chuẩn; nếu dùng phác đồ liều cao trị CRAB ở bệnh nhân suy thận cần tham khảo thêm Jaruratanasirikul et al. 2019 (IDSA Supplemental)."
+    },
+    "clsi2026": {
+      "enterobacterales": "--",
+      "pseudomonas": "--",
+      "crab": "≤8/4 µg/mL",
+      "s_maltophilia": "--",
+      "notes": "Trong điều trị CRAB xâm lấn, vẫn dùng liều cao sulbactam ngay cả khi MIC cao hơn điểm gãy chuẩn khi phối hợp làm liệu pháp bắc cầu."
+    },
+    "clinicalPearls": [
+      "Đối với CRAB, cần phân biệt rõ liều thường quy (tối đa 4 g sulbactam/ngày) và liều cao đặc hiệu CRAB (9 g sulbactam = 27 g ampicillin-sulbactam/ngày).",
+      "Chú ý pha loãng ở nồng độ tối đa cho phép theo tờ hướng dẫn khi truyền liều cao."
+    ]
+  },
+  {
+    "id": "azithromycin",
+    "name": "Azithromycin",
+    "vnName": "Azithromycin",
+    "group": "Macrolide",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Vi khuẩn không điển hình (Mycoplasma, Chlamydophila, Legionella), S. pneumoniae (tỷ lệ kháng cao tại VN), Chlamydia trachomatis, Shigella/Campylobacter.",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "Uống: 500 mg mỗi 24h trong 3 ngày (hoặc 500 mg ngày 1, sau đó 250 mg/ngày x 4 ngày).\nTTM: 500 mg mỗi 24h.",
+        "pediatric": "Trẻ ≥6 tháng tuổi: 10 mg/kg mỗi 24h (hoặc ngày 1: 10 mg/kg, 4 ngày tiếp: 5 mg/kg/ngày).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      },
+      {
+        "source": "WHO AWaRe Update STI (2024)",
+        "year": 2024,
+        "adult": "Chlamydia ở phụ nữ có thai/cho con bú hoặc kém tuân thủ: 1 g PO liều duy nhất.\nLậu cầu (khi không dùng được cephalosporin hoặc không test được khỏi bệnh): phối hợp 2 g PO với gentamicin/spectinomycin/cefixime 800 mg.",
+        "docId": "WHO_AWaRe_Update_STI_2024"
+      },
+      {
+        "source": "WHO AWaRe Update Children (2024)",
+        "year": 2024,
+        "pediatric": "Lựa chọn hàng 2 cho tiêu chảy phân máu ở trẻ ≤10 tuổi: 10 mg/kg q24h PO x 4 ngày.",
+        "docId": "WHO_AWaRe_Update_Children_2024"
+      }
+    ],
+    "renal": null,
+    "clsi2026": null,
+    "clinicalPearls": [
+      "WHO 2024 nâng liều azithromycin lên 2 g PO khi phối hợp điều trị lậu cầu để đối phó gia tăng MIC.",
+      "Theo dõi khoảng QT khi phối hợp với fluoroquinolon hoặc các thuốc kéo dài QT."
+    ]
+  },
+  {
+    "id": "aztreonam",
+    "name": "Aztreonam",
+    "vnName": "Aztreonam",
+    "group": "Monobactam",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Trực khuẩn Gram âm hiếu khí (bao gồm P. aeruginosa còn nhạy); bền vững với men metallo-beta-lactamase (NDM, VIM, IMP) nhưng bị thủy phân bởi ESBL và AmpC.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1 - phối hợp CAZ-AVI)",
+        "year": 2026,
+        "adult": "Khi phối hợp với ceftazidime-avibactam trị NDM-CRE: 2 g IV mỗi 8 giờ, truyền trong 3 giờ, dùng đồng thời qua Y-site với ceftazidime-avibactam 2,5 g IV mỗi 8 giờ.",
+        "extendedInfusion": "Truyền kéo dài 3 giờ; bệnh nhân tăng thanh thải thận (ARC) có thể cân nhắc 2 g mỗi 6 giờ (theo dõi men gan hàng tuần).",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "IDSA 2026 (Supplemental)",
+        "year": 2026,
+        "adult": "Thận trọng khi truyền liên tục liều 8 g/ngày vì có thể làm tăng men gan (hồi phục khi ngừng thuốc).",
+        "docId": "IDSA_2026_AMR_Supplemental"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "2g / 8h",
+      "crcl_20_50": "1g / 8h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "1g / 8h (bảng gốc gộp CrCL 10–50)",
+      "crcl_lt_10": "500mg / 8h",
+      "hd": "250 mg sau HD",
+      "pd": "500 mg sau PD",
+      "cvvh": "1g / 8h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng gốc VNACCM trang 21, cột CrCL 20–50 và 10–20 được gộp chung."
+    },
+    "clsi2026": {
+      "enterobacterales": "≤4 µg/mL",
+      "pseudomonas": "≤8 µg/mL",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "Đơn trị aztreonam không bền vững trước vi khuẩn đồng sinh ESBL/AmpC; phải phối hợp với avibactam (dưới dạng aztreonam-avibactam hoặc ceftazidime-avibactam)."
+    },
+    "clinicalPearls": [
+      "An toàn cho bệnh nhân dị ứng nặng với penicillin/cephalosporin (trừ trường hợp dị ứng chéo hiếm gặp với ceftazidime do giống chuỗi nhánh).",
+      "Theo dõi men gan hàng tuần nếu dùng aztreonam liều 6–8 g/ngày."
+    ]
+  },
+  {
+    "id": "aztreonam-avibactam",
+    "name": "Aztreonam-avibactam",
+    "vnName": "Aztreonam/avibactam",
+    "group": "Beta-lactam / Ức chế beta-lactamase mới",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Lựa chọn hàng đầu cho Enterobacterales sinh metallo-beta-lactamase (NDM, VIM, IMP) nhờ avibactam bảo vệ aztreonam khỏi ESBL, AmpC, KPC và OXA-48.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "Liều nạp: 2,67 g aztreonam-avibactam (2 g aztreonam + 0,67 g avibactam) IV 1 lần, truyền trong 3 giờ.\nLiều duy trì: 2 g aztreonam-avibactam (1,5 g aztreonam + 0,5 g avibactam) IV mỗi 6 giờ, truyền trong 3 giờ.",
+        "extendedInfusion": "Truyền kéo dài 3 giờ cho cả liều nạp và liều duy trì.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "≤4/4 µg/mL",
+      "pseudomonas": "--",
+      "crab": "--",
+      "s_maltophilia": "-- (chưa có điểm gãy CLSI/FDA)",
+      "notes": "IDSA 2026 ưu tiên nhẹ aztreonam-avibactam hơn so với phối hợp ceftazidime-avibactam + aztreonam đối với NDM-CRE."
+    },
+    "clinicalPearls": [
+      "Là chế phẩm cố định được FDA phê duyệt mới (có trong IDSA 2026) để điều trị CRE sinh NDM và lựa chọn thay thế cho S. maltophilia.",
+      "Giảm nguy cơ quá tải thể tích/sai sót pha truyền so với truyền đồng thời hai chai ceftazidime-avibactam + aztreonam."
+    ]
+  },
+  {
+    "id": "cefazolin",
+    "name": "Cefazolin",
+    "vnName": "Cefazolin",
+    "group": "Cephalosporin thế hệ 1",
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Cầu khuẩn Gram dương (đặc biệt MSSA, Streptococcus), E. coli/Klebsiella nhạy cảm cộng đồng; thuốc chuẩn cho dự phòng phẫu thuật.",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "1 g TB/TM/TTM mỗi 6–12 giờ. NK nặng đe dọa tính mạng có thể tăng 6 g đến tối đa 12 g/ngày (chia 4 liều).",
+        "pediatric": "Trẻ >1 tháng tuổi: 25–50 mg/kg/ngày chia 3–4 liều; NK nặng tối đa 100 mg/kg/ngày chia 4 liều.",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Lựa chọn ưu tiên hàng đầu điều trị nhiễm khuẩn huyết/viêm nội tâm mạc do MSSA (vượt trội hơn vancomycin).",
+      "Kháng sinh chuẩn trong dự phòng phẫu thuật sạch và sạch-nhiễm."
+    ]
+  },
+  {
+    "id": "cefepime",
+    "name": "Cefepime",
+    "vnName": "Cefepim",
+    "group": "Cephalosporin thế hệ 4",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Phổ rộng Gram âm (bao gồm P. aeruginosa và vi khuẩn sinh AmpC cảm ứng) và Gram dương (MSSA, phế cầu).",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "uUTI: 1 g IV mỗi 8 giờ, truyền trong 30 phút.\nMọi nhiễm khuẩn khác (bao gồm AmpC-E, P. aeruginosa): Liều nạp 2 g IV truyền trong 30 phút, SAU ĐÓ 2 g IV mỗi 8 giờ truyền kéo dài trong 3 giờ.",
+        "extendedInfusion": "Truyền kéo dài 3 giờ mỗi 8h (đặc biệt khi MIC 4–8 µg/mL thuộc vùng SDD).",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "1–2 g IV mỗi 8–12 giờ tùy mức độ nặng.",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "2g / 24h",
+      "crcl_20_50": "2g / 48h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "2g / 48h (bảng gốc gộp CrCL 10–50)",
+      "crcl_lt_10": "500mg / 24h",
+      "hd": "2 g sau HD",
+      "pd": "1 g sau PD",
+      "cvvh": "1g / 24h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Lưu ý bảng VNACCM ghi liều giảm sâu ở suy thận để tránh độc tính thần kinh (lú lẫn, rung giật cơ, co giật). Kiểm tra thêm phác đồ liều cao nếu nhiễm khuẩn nặng."
+    },
+    "clsi2026": {
+      "enterobacterales": "≤2 µg/mL (MIC 4–8 µg/mL là SDD – nhạy cảm phụ thuộc liều)",
+      "pseudomonas": "≤8 µg/mL",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "Khi điều trị AmpC-E với cefepime MIC 4–8 µg/mL cần truyền 2 g IV mỗi 8h kéo dài 3h."
+    },
+    "clinicalPearls": [
+      "Là lựa chọn ưu tiên của IDSA 2026 cho AmpC-E (E. cloacae, K. aerogenes, C. freundii, H. alvei) khi MIC ≤8 µg/mL.",
+      "IDSA 2026 khuyến cáo tránh dùng cefepime cho cUTI hoặc nhiễm khuẩn ngoài đường tiểu do ESBL-E kể cả khi in vitro nhạy cảm.",
+      "Bắt buộc chỉnh liều thận để phòng ngừa bệnh não do cefepime."
+    ]
+  },
+  {
+    "id": "cefepime-enmetazobactam",
+    "name": "Cefepime-enmetazobactam",
+    "vnName": "Cefepim/enmetazobactam",
+    "group": "Beta-lactam / Ức chế beta-lactamase mới",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Khôi phục hoạt tính của cefepime trên hầu hết các chủng Enterobacterales sinh ESBL (và một số chủng AmpC/OXA-48).",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "2,5 g (2 g cefepime + 0,5 g enmetazobactam) IV mỗi 8 giờ, truyền trong 2 giờ.",
+        "extendedInfusion": "Truyền trong 2 giờ; nếu CrCL ≥130 mL/ph truyền kéo dài 4 giờ mỗi 8h.",
+        "highCrclNote": "CrCL ≥130 mL/ph: 2,5 g IV mỗi 8 giờ, truyền trong 4 giờ.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      }
+    ],
+    "renal": {
+      "arc_high": "CrCL ≥130 mL/ph: 2,5 g IV mỗi 8h truyền 4 giờ",
+      "source": "IDSA 2026 Table 1",
+      "note": "Chưa có trong bảng VNACCM 2020; tra cứu thông tin kê đơn khi CrCL <60 mL/ph."
+    },
+    "clsi2026": {
+      "enterobacterales": "≤8/8 µg/mL (điểm gãy FDA)",
+      "pseudomonas": "--",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "IDSA 2026 bổ sung mới cho ESBL-E cUTI (ưu tiên khi kháng/không dung nạp TMP-SMX hoặc FQ) và thay thế cho nhiễm ngoài đường tiểu."
+    },
+    "clinicalPearls": [
+      "Chiến lược tiết kiệm carbapenem mới (carbapenem-sparing) cho nhiễm khuẩn do ESBL-E.",
+      "Cần kéo dài thời gian truyền lên 4 giờ khi bệnh nhân có tăng thanh thải thận (CrCL ≥130 mL/ph)."
+    ]
+  },
+  {
+    "id": "cefiderocol",
+    "name": "Cefiderocol",
+    "vnName": "Cefiderocol",
+    "group": "Cephalosporin siderophore",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Phổ cực rộng trên Gram âm đa kháng: CRE (bao gồm cả NDM/MBL, KPC, OXA-48), DTR P. aeruginosa, CRAB và S. maltophilia.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "2 g IV mỗi 8 giờ, truyền trong 3 giờ.",
+        "extendedInfusion": "Truyền kéo dài 3 giờ.",
+        "highCrclNote": "CrCL ≥120 mL/ph: 2 g IV mỗi 6 giờ, truyền trong 3 giờ.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      }
+    ],
+    "renal": {
+      "arc_high": "CrCL ≥120 mL/ph: 2 g IV mỗi 6h truyền 3 giờ",
+      "source": "IDSA 2026 Table 1",
+      "note": "Chưa có trong bảng VNACCM 2020; cần giảm liều theo tờ hướng dẫn sản phẩm khi CrCL <60 mL/ph."
+    },
+    "clsi2026": {
+      "enterobacterales": "≤4 µg/mL",
+      "pseudomonas": "≤4 µg/mL",
+      "crab": "≤4 µg/mL",
+      "s_maltophilia": "≤1 µg/mL",
+      "notes": "Điểm gãy CLSI 2026."
+    },
+    "clinicalPearls": [
+      "Cập nhật IDSA 2026: Được chỉ định là đơn trị liệu ƯU TIÊN cho nhiễm khuẩn xâm lấn do S. maltophilia.",
+      "Ưu tiên cho NDM-CRE và DTR P. aeruginosa sinh MBL (NDM/VIM/IMP).",
+      "Trong CRAB, IDSA 2026 xếp cefiderocol (phối hợp ≥1 thuốc khác) là lựa chọn thay thế khi không có sulbactam-durlobactam."
+    ]
+  },
+  {
+    "id": "cefotaxime",
+    "name": "Cefotaxime",
+    "vnName": "Cefotaxim",
+    "group": "Cephalosporin thế hệ 3",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Gram âm cộng đồng (E. coli, Klebsiella, H. influenzae), S. pneumoniae, N. meningitidis, viêm phúc mạc tiên phát (SBP).",
+    "dosingSources": [
+      {
+        "source": "WHO Meningitis Update (2025)",
+        "year": 2025,
+        "adult": "Lựa chọn đầu tay viêm màng não mủ cấp: 2 g IV mỗi 4–6 giờ (hoặc thay thế bằng ceftriaxone 2 g IV mỗi 12h).",
+        "docId": "WHO_AWaRe_Update_Meningitis_2025"
+      },
+      {
+        "source": "BYT QĐ 708/2015",
+        "year": 2015,
+        "adult": "Viêm phúc mạc / nhiễm khuẩn ổ bụng: 1–2 g tiêm TM mỗi 6–8 giờ.",
+        "docId": "VN_BYT_QD708_2015_Huong_dan_su_dung_khang_sinh"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "Không đổi",
+      "crcl_20_50": "1g / 6h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "1g / 12h (bảng gốc ghi 1g/12h ở CrCL <10)",
+      "crcl_lt_10": "1g / 12h",
+      "hd": "1 g sau HD",
+      "pd": "1 g sau PD",
+      "cvvh": "2g / 8h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng gốc VNACCM trang 21, cột CrCL 20–50 và 10–20 được gộp chung là 1g/6h."
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "An toàn hơn ceftriaxone ở trẻ sơ sinh có tăng bilirubin máu.",
+      "IDSA 2026 khuyến cáo không dùng cefotaxim cho nhiễm khuẩn xâm lấn do AmpC-E (nguy cơ chọn lọc đột biến kháng cảm ứng)."
+    ]
+  },
+  {
+    "id": "ceftazidime",
+    "name": "Ceftazidime",
+    "vnName": "Ceftazidim",
+    "group": "Cephalosporin thế hệ 3 (kháng Pseudomonas)",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Trực khuẩn Gram âm hiếu khí bao gồm P. aeruginosa, Burkholderia pseudomallei (Whitmore).",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "1 g mỗi 8h hoặc 2 g mỗi 12h. Trường hợp nặng (viêm phổi bệnh viện, nhiễm P. aeruginosa, Whitmore): 2 g mỗi 8h hoặc 3 g mỗi 12h (tối đa 6 g/ngày).",
+        "pediatric": "Sơ sinh 1–4 tuần: 30 mg/kg IV mỗi 12h. Trẻ 1 tháng–12 tuổi: 25–50 mg/kg mỗi 8h (tối đa 6 g/ngày).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "1g / 12h",
+      "crcl_20_50": "1g / 24h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "1g / 24h (bảng gốc gộp CrCL 10–50)",
+      "crcl_lt_10": "500mg / 24h",
+      "hd": "1 g sau HD",
+      "pd": "500 mg sau PD",
+      "cvvh": "1g / 12h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng gốc VNACCM trang 21, hai cột CrCL 20–50 và 10–20 được gộp chung."
+    },
+    "clsi2026": {
+      "enterobacterales": "≤4 µg/mL",
+      "pseudomonas": "≤8 µg/mL",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "Cả IDSA 2026 và BV Bệnh Nhiệt đới đều nhấn mạnh KHÔNG dùng ceftazidim cho S. maltophilia do gen beta-lactamase nội tại."
+    },
+    "clinicalPearls": [
+      "Kháng sinh chủ lực điều trị bệnh Melioidosis (Whitmore - Burkholderia pseudomallei) giai đoạn tấn công.",
+      "Tuyệt đối không dùng điều trị Stenotrophomonas maltophilia."
+    ]
+  },
+  {
+    "id": "ceftazidime-avibactam",
+    "name": "Ceftazidime-avibactam",
+    "vnName": "Ceftazidim/avibactam",
+    "group": "Beta-lactam / Ức chế beta-lactamase mới",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "CRE sinh KPC và OXA-48, ESBL-E, AmpC-E, DTR P. aeruginosa. Không có hoạt tính đơn độc trên vi khuẩn sinh MBL (NDM/VIM/IMP) — phải phối hợp thêm aztreonam.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "2,5 g (2 g ceftazidime + 0,5 g avibactam) IV mỗi 8 giờ, truyền trong 3 giờ.\nKhi phối hợp trị NDM-CRE: truyền đồng thời qua Y-site với Aztreonam 2 g IV mỗi 8 giờ (mỗi thuốc truyền 3 giờ).",
+        "extendedInfusion": "Truyền kéo dài 3 giờ nhằm tối ưu hóa fT>MIC.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "notes": "Pha trong NaCl 0,9%, truyền kéo dài ≥3–4 giờ (liều đầu truyền nhanh 30–60 phút). Khi phối hợp với aztreonam, mỗi thuốc hoàn nguyên/pha loãng riêng rồi truyền đồng thời qua Y-site 3 giờ.",
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "≤8/4 µg/mL",
+      "pseudomonas": "≤8/4 µg/mL",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "CLSI M100 (2026)"
+    },
+    "clinicalPearls": [
+      "Lựa chọn ưu tiên cho CRE sinh OXA-48 và KPC (nhưng tỷ lệ đột biến kháng khi điều trị KPC ~10%, cao hơn meropenem-vaborbactam và imipenem-relebactam <3%).",
+      "Phối hợp ceftazidime-avibactam + aztreonam (Y-site) là phác đồ thay thế chuẩn cho CRE sinh NDM khi chưa có aztreonam-avibactam."
+    ]
+  },
+  {
+    "id": "ceftolozane-tazobactam",
+    "name": "Ceftolozane-tazobactam",
+    "vnName": "Ceftolozan/tazobactam",
+    "group": "Beta-lactam / Ức chế beta-lactamase mới",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Hoạt tính rất mạnh trên P. aeruginosa đa kháng (DTR P. aeruginosa); không có hoạt tính trên vi khuẩn sinh carbapenemase (KPC, NDM, OXA-48).",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "uUTI: 1,5 g (1 g ceftolozane + 0,5 g tazobactam) IV mỗi 8 giờ, truyền trong 1 giờ.\nMọi nhiễm khuẩn khác (viêm phổi, cUTI, nhiễm khuẩn nặng): 3 g (2 g ceftolozane + 1 g tazobactam) IV mỗi 8 giờ, truyền trong 3 giờ.",
+        "extendedInfusion": "3 g truyền kéo dài 3 giờ cho nhiễm khuẩn nặng/viêm phổi.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "notes": "Xếp ưu tiên hàng đầu cho DTR P. aeruginosa (nếu đã dùng ceftolozane-tazobactam hoặc ceftazidime-avibactam thất bại thì không nên đổi qua lại giữa 2 thuốc này).",
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "≤2/4 µg/mL",
+      "pseudomonas": "≤4/4 µg/mL",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "IDSA 2026 ưu tiên ceftolozane-tazobactam trong viêm phổi do DTR P. aeruginosa; KHÔNG gợi ý dùng cho AmpC-E."
+    },
+    "clinicalPearls": [
+      "IDSA 2026 ưu tiên ceftolozane-tazobactam (liều 3 g mỗi 8h) cho viêm phổi bệnh viện/thở máy do DTR P. aeruginosa.",
+      "Tỷ lệ xuất hiện kháng thuốc trong quá trình điều trị DTR P. aeruginosa khoảng 20% với các beta-lactam mới."
+    ]
+  },
+  {
+    "id": "ceftriaxone",
+    "name": "Ceftriaxone",
+    "vnName": "Ceftriaxon",
+    "group": "Cephalosporin thế hệ 3",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Phổ rộng cộng đồng (phế cầu, não mô cầu, H. influenzae, lậu cầu, Enterobacterales không sinh ESBL/AmpC).",
+    "dosingSources": [
+      {
+        "source": "WHO Meningitis & STI Updates (2024–2025)",
+        "year": 2025,
+        "adult": "Viêm màng não mủ: 2 g IV mỗi 12 giờ (ưu tiên hơn cefotaxime trong dịch não mô cầu/phế cầu).\nBệnh lậu không biến chứng (WHO 2024): 1 g IM liều duy nhất (tăng từ 250–500 mg).",
+        "docId": "WHO_AWaRe_Update_Meningitis_2025"
+      },
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "1 g TB/TM/TTM mỗi 12–24 giờ; trường hợp nặng (viêm màng não, viêm nội tâm mạc) tăng lên 2 g mỗi 12 giờ (tối đa 4 g/ngày).",
+        "pediatric": "Sơ sinh: 20–50 mg/kg/24h (TTM >60 phút). Trẻ <50 kg: 20–50 mg/kg/24h, NK nặng 80 mg/kg/ngày (viêm màng não 100 mg/kg/ngày).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Không cần chỉnh liều ở bệnh nhân suy thận đơn thuần (thải trừ kép qua thận và mật).",
+      "IDSA 2026: E. coli, K. pneumoniae, K. oxytoca có MIC ceftriaxone ≥4 µg/mL được coi là dấu chỉ điểm sinh ESBL. Không dùng ceftriaxone cho nhiễm khuẩn xâm lấn do nhóm AmpC nguy cơ trung bình."
+    ]
+  },
+  {
+    "id": "cefuroxime",
+    "name": "Cefuroxime",
+    "vnName": "Cefuroxim",
+    "group": "Cephalosporin thế hệ 2",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Cầu khuẩn Gram dương, H. influenzae, M. catarrhalis, E. coli/Klebsiella nhạy cảm cộng đồng.",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "Uống: 250–500 mg mỗi 12 giờ.\nTiêm TM/TTM: 750 mg mỗi 8 giờ; NK nặng 1,5 g mỗi 8 giờ (3–6 g/ngày).",
+        "pediatric": "Uống 3 tháng–2 tuổi: 10 mg/kg (tối đa 125 mg)/12h; 2–12 tuổi: 15 mg/kg (tối đa 250 mg)/12h. Tiêm 1 tháng–18 tuổi: 20 mg/kg (tối đa 750 mg)/8h, nặng 50–60 mg/kg (tối đa 1,5 g)/6–8h.",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "Không đổi",
+      "crcl_20_50": "750mg / 12h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "750mg / 12h (bảng gốc gộp CrCL 10–50)",
+      "crcl_lt_10": "750mg / 24h",
+      "hd": "750 mg sau HD",
+      "pd": "750 mg sau PD",
+      "cvvh": "1,5g / 12h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng gốc VNACCM trang 21, cột CrCL 20–50 và 10–20 được gộp chung."
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Thuốc đường uống/tiêm phổ biến cho nhiễm khuẩn hô hấp, tiết niệu, da-mô mềm mức độ nhẹ-trung bình (nhóm nguy cơ thấp VNACCM)."
+    ]
+  },
+  {
+    "id": "ciprofloxacin",
+    "name": "Ciprofloxacin",
+    "vnName": "Ciprofloxacin",
+    "group": "Fluoroquinolone",
+    "aware": "Watch",
+    "bytStewardship": "Nhóm 2",
+    "spectrum": "Trực khuẩn Gram âm (kể cả P. aeruginosa còn nhạy); hoạt tính yếu trên S. pneumoniae và vi khuẩn kỵ khí.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "uUTI: 400 mg IV mỗi 12h HOẶC 500 mg PO mỗi 12h.\nMọi nhiễm khuẩn khác (cUTI, chuyển đổi đường uống ESBL-E/AmpC-E/CRE): 400 mg IV mỗi 8h HOẶC 750 mg PO mỗi 12h.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "Uống: 250–500 mg mỗi 12h, tối đa 750 mg mỗi 12h (1,5 g/ngày).\nTTM: 200–400 mg mỗi 8–12h (tối đa 1,2 g/ngày).",
+        "pediatric": "Chỉ dùng trẻ ≥1 tuổi khi thật cần thiết: Uống 20 mg/kg (tối đa 750 mg)/12h; TTM 10 mg/kg (tối đa 400 mg)/8h.",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "Không đổi",
+      "crcl_20_50": "400mg / 12h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "400mg / 12h (bảng gốc gộp CrCL 10–50)",
+      "crcl_lt_10": "400mg / 24h",
+      "hd": "200–400 mg sau HD",
+      "pd": "200–400 mg sau PD",
+      "cvvh": "200mg / 12h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng gốc VNACCM trang 21, cột CrCL 20–50 và 10–20 được gộp chung."
+    },
+    "clsi2026": {
+      "enterobacterales": "≤0.25 µg/mL",
+      "pseudomonas": "≤0.5 µg/mL",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "Lưu ý điểm gãy Enterobacterales là ≤0.25 µg/mL."
+    },
+    "clinicalPearls": [
+      "Sinh khả dụng đường uống rất cao (~70–80%), lý tưởng để chuyển đổi IV sang PO khi bệnh nhân ổn định và vi khuẩn còn nhạy.",
+      "Thuộc Nhóm 2 cần giám sát theo BYT QĐ 5631/2115 để tránh lạm dụng trong viêm bàng quang đơn thuần hoặc nhiễm khuẩn hô hấp cộng đồng."
+    ]
+  },
+  {
+    "id": "colistin",
+    "name": "Colistin (Polymyxin E)",
+    "vnName": "Colistin",
+    "group": "Polymyxin",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Lựa chọn cứu cánh cuối cùng cho trực khuẩn Gram âm siêu kháng (CRE, CRAB, DTR P. aeruginosa); đề kháng tự nhiên với Proteus, Providencia, Morganella, Serratia, Burkholderia.",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "1 MIU ≈ 33,3 mg Colistin base (CBA).\n• Liều nạp (MIU) = Cđích × 2 × TLCT / 33,3 (tối đa 9 MIU), TTM 1 lần trong 60 phút.\n• Liều duy trì (MIU) = [Cđích × 1,5 × Clcr + 30] / 33,3 (tối đa 12 MIU/ngày), chia 2–3 lần, TTM 30 phút (sau liều nạp 8–12h).\n• Khí dung: 1–2 MIU mỗi 8–12h. Tiêm nội tủy: 125.000 IU/ngày.\n(Ghi chú: MIC ≤0,38 mg/L → Cđích = 1 mg/L; MIC >0,38 mg/L → Cđích = 2 mg/L).",
+        "pediatric": "Trẻ <40 kg: 75.000–150.000 IU/kg/ngày chia 3 lần. Khí dung: 0,5–1 MIU mỗi 12h.",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      },
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "Tham khảo hướng dẫn đồng thuận quốc tế về Polymyxin (Tsuji BT et al. 2019). Lưu ý IDSA 2026 ưu tiên Polymyxin B hơn colistin cho nhiễm khuẩn toàn thân ngoài đường tiết niệu vì dược động học ổn định hơn và ít độc thận hơn.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "2,5 mg/kg/12h",
+      "crcl_20_50": "2,5 mg/kg/24h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "2,5 mg/kg/24h (bảng gốc gộp CrCL 10–50)",
+      "crcl_lt_10": "1,5 mg/kg/36h",
+      "hd": "Không có dữ liệu (cần liều nạp & bù liều theo đồng thuận Polymyxin)",
+      "pd": "Không có dữ liệu",
+      "cvvh": "2,5 mg/kg/24h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng gốc VNACCM trang 21 tính theo mg/kg CBA; lâm sàng khuyến cáo tính theo công thức Clcr mục liều thường dùng (trang 20)."
+    },
+    "clsi2026": {
+      "enterobacterales": "-- (MIC ≤2 µg/mL xếp mức Trung gian I)",
+      "pseudomonas": "-- (MIC ≤2 µg/mL xếp mức Trung gian I)",
+      "crab": "-- (MIC ≤2 µg/mL xếp mức Trung gian I)",
+      "s_maltophilia": "--",
+      "notes": "CLSI 2026 không có mức Nhạy cảm (S) cho colistin/polymyxin B."
+    },
+    "clinicalPearls": [
+      "Bắt buộc dùng liều nạp (loading dose) cho mọi mức chức năng thận khi điều trị nhiễm khuẩn nặng.",
+      "Độc tính thận rất cao — theo dõi creatinin hàng ngày, tránh phối hợp thuốc độc thận khác nếu có thể.",
+      "Colistin dạng tiền chất (CMS) đạt nồng độ nước tiểu cao nên được ưu tiên hơn polymyxin B nếu buộc phải dùng polymyxin trị UTI."
+    ]
+  },
+  {
+    "id": "daptomycin",
+    "name": "Daptomycin",
+    "vnName": "Daptomycin",
+    "group": "Lipopeptide (Chống Gram dương đa kháng)",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Cầu khuẩn Gram dương kháng thuốc: MRSA, VRE, VRSA, viêm nội tâm mạc bên phải.",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "4–6 mg/kg TTM mỗi 24 giờ (trong thực hành nhiễm khuẩn huyết/VRE nặng thường dùng 8–10 mg/kg/ngày).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": null,
+    "clinicalPearls": [
+      "CHỐNG CHỈ ĐỊNH trong viêm phổi vì bị chất hoạt diện phế nang (surfactant) bất hoạt.",
+      "Theo dõi men cơ CPK hàng tuần (ngừng thuốc nếu tăng CPK kèm triệu chứng cơ)."
+    ]
+  },
+  {
+    "id": "eravacycline",
+    "name": "Eravacycline",
+    "vnName": "Eravacyclin",
+    "group": "Fluorocycline (Dẫn xuất Tetracycline)",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Phổ rất rộng: CRE (KPC, NDM, OXA-48), CRAB, ESBL-E, MRSA, VRE, kỵ khí. Không có hoạt tính trên P. aeruginosa.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "1 mg/kg IV mỗi 12 giờ.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "notes": "Có thể chọn trong CRE/CRAB ngoài nhiễm khuẩn huyết và ngoài đường tiết niệu.",
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": null,
+    "clinicalPearls": [
+      "IDSA 2026: KHÔNG khuyến cáo đơn trị liệu cho nhiễm khuẩn huyết hoặc nhiễm khuẩn đường tiết niệu do nồng độ huyết thanh và nước tiểu thấp.",
+      "Không cần chỉnh liều ở bệnh nhân suy thận."
+    ]
+  },
+  {
+    "id": "ertapenem",
+    "name": "Ertapenem",
+    "vnName": "Ertapenem",
+    "group": "Carbapenem (Nhóm 1)",
+    "aware": "Watch",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Enterobacterales (bao gồm ESBL-E, AmpC-E), Gram dương, kỵ khí; KHÔNG có hoạt tính trên P. aeruginosa, Acinetobacter, MRSA và Enterococcus.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "1 g IV mỗi 24 giờ, truyền trong 30 phút.",
+        "highCrclNote": "Bệnh nhân béo phì hoặc hồi sức nặng giảm albumin máu có thể cân nhắc liều cao hơn (1,5 g) hoặc mỗi 12 giờ để đảm bảo fT>MIC.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "1 g TTM mỗi 24 giờ.",
+        "pediatric": "Trẻ 3 tháng–12 tuổi: 15 mg/kg TTM mỗi 12h (tổng liều không quá 1 g/ngày).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "Không đổi (1g / 24h)",
+      "crcl_20_50": "500mg / 24h (áp dụng khi CrCL <30 mL/ph)",
+      "crcl_10_20": "500mg / 24h (khi CrCL <30 mL/ph)",
+      "crcl_lt_10": "500mg / 24h (khi CrCL <30 mL/ph)",
+      "hd": "150 mg bổ sung (nếu HD trong vòng 6h dùng thuốc)",
+      "pd": "Không có dữ liệu",
+      "cvvh": "Không có dữ liệu",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng VNACCM trang 21, mốc chỉnh liều của Ertapenem là CrCL <30 mL/ph: giảm còn 500 mg/24h."
+    },
+    "clsi2026": {
+      "enterobacterales": "≤0.5 µg/mL",
+      "pseudomonas": "--",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "CLSI M100 (2026)"
+    },
+    "clinicalPearls": [
+      "Carbapenem nhóm 1 ưu tiên trong chiến lược tiết kiệm carbapenem kháng Pseudomonas (dùng cho ESBL-E khi không nghi P. aeruginosa).",
+      "IDSA 2026: Ở bệnh nhân hồi sức nặng hoặc giảm albumin máu nên ưu tiên meropenem hoặc imipenem hơn ertapenem vì ertapenem gắn protein huyết tương rất cao."
+    ]
+  },
+  {
+    "id": "fosfomycin",
+    "name": "Fosfomycin (Uống & Truyền TM)",
+    "vnName": "Fosfomycin",
+    "group": "Phosphonic acid",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "E. coli (kể cả ESBL và một số CRE), Enterococcus; K. pneumoniae thường mang gen fosA làm bất hoạt fosfomycin.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "uUTI (đường uống): 3 g PO liều duy nhất (ưu tiên E. coli).\ncUTI (truyền tĩnh mạch - FDA duyệt 10/2025): 6 g IV mỗi 8 giờ, truyền trong 1 giờ.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "notes": "Fosfomycin truyền TM trị vi khuẩn đa kháng: 24 g/ngày chia 3–4 lần, pha với Glucose 5%, truyền kéo dài ≥3–4 giờ.",
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "IV: ≤8 µg/mL (E. coli) / ≤32 µg/mL (K. pneumoniae, FDA); Uống: ≤64 µg/mL (chỉ áp dụng phân lập E. coli đường niệu)",
+      "pseudomonas": "--",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "IDSA 2026 lưu ý thận trọng với K. pneumoniae vì thường mang gen fosA."
+    },
+    "clinicalPearls": [
+      "Fosfomycin đường uống không khuyến cáo cho nhiễm khuẩn ngoài E. coli hoặc viêm đài bể thận (nồng độ nhu mô thận thấp).",
+      "Fosfomycin truyền TM có hàm lượng natri rất cao — thận trọng ở người cao tuổi và bệnh nhân suy tim."
+    ]
+  },
+  {
+    "id": "gentamicin",
+    "name": "Gentamicin",
+    "vnName": "Gentamicin",
+    "group": "Aminoglycoside",
+    "aware": "Access",
+    "bytStewardship": "Nhóm 2",
+    "spectrum": "Trực khuẩn Gram âm hiếu khí; phối hợp hiệp đồng với beta-lactam trong viêm nội tâm mạc hoặc nhiễm khuẩn nặng sơ sinh.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "uUTI: 5 mg/kg IV liều duy nhất.\ncUTI: 7 mg/kg IV liều đầu; liều kế tiếp theo TDM (mục tiêu AUC0–24 80–120 mg·h/L hoặc Cpeak ≥10 mg/L, Ctrough <1 mg/L).",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "VNACCM 2020 & WHO Children (2024)",
+        "year": 2024,
+        "adult": "3–5 mg/kg/ngày TB/TTM (1 lần hoặc chia 2); nặng tới 7 mg/kg/24h.",
+        "pediatric": "WHO 2024 trẻ 0–59 ngày: Tuần đầu 5 mg/kg q24h IV/IM; Sau tuần đầu 7,5 mg/kg q24h IV/IM (phối hợp ampicillin hoặc cloxacillin).",
+        "docId": "WHO_AWaRe_Update_Children_2024"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "2,5 mg/kg hoặc 120 mg / 24h",
+      "crcl_20_50": "2,5 mg/kg hoặc 120 mg / 48h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "2,5 mg/kg hoặc 120 mg / 48h (bảng gốc gộp CrCL 10–50)",
+      "crcl_lt_10": "1,25 mg/kg hoặc 80 mg / 48h",
+      "hd": "1 mg/kg hoặc 80 mg sau HD",
+      "pd": "0,5 mg/kg hoặc 40 mg sau PD",
+      "cvvh": "2,5 mg/kg hoặc 120 mg / 48h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng gốc VNACCM trang 21, cột CrCL 20–50 và 10–20 được gộp chung."
+    },
+    "clsi2026": {
+      "enterobacterales": "≤2 µg/mL",
+      "pseudomonas": "--",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "CLSI M100 (2026)"
+    },
+    "clinicalPearls": [
+      "Dùng AdjBW nếu bệnh nhân ≥125% IBW.",
+      "Theo dõi nồng độ đáy <1 mg/L nếu truyền đa liều ≥72 giờ."
+    ]
+  },
+  {
+    "id": "gepotidacin",
+    "name": "Gepotidacin",
+    "vnName": "Gepotidacin",
+    "group": "Triazaacenaphthylene (Thuốc uống mới)",
+    "aware": "Mới (FDA 2025)",
+    "bytStewardship": null,
+    "spectrum": "Thuốc kháng sinh nhóm mới ức chế DNA gyrase và topoisomerase IV tại vị trí gắn đặc hiệu; hoạt tính >90% trên ESBL-E gây uUTI.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "uUTI: 1,5 g PO mỗi 12 giờ (liệu trình 5 ngày cho ESBL-E uUTI).",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "≤16 µg/mL (điểm gãy FDA cho UTI)",
+      "pseudomonas": "--",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "FDA duyệt 03/2025 cho viêm bàng quang cấp không biến chứng (uUTI)."
+    },
+    "clinicalPearls": [
+      "Không bị kháng chéo với đột biến đơn điểm gây kháng ciprofloxacin/levofloxacin.",
+      "Tác dụng phụ hay gặp nhất là tiêu chảy nhẹ đến trung bình. Lưu ý thuốc có hoạt tính trên N. gonorrhoeae nên tránh lạm dụng."
+    ]
+  },
+  {
+    "id": "imipenem-cilastatin",
+    "name": "Imipenem-cilastatin",
+    "vnName": "Imipenem/cilastatin",
+    "group": "Carbapenem (Nhóm 2)",
+    "aware": "Watch",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Phổ rất rộng: ESBL-E, AmpC-E, P. aeruginosa, Gram dương (MSSA, E. faecalis) và vi khuẩn kỵ khí.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "uUTI: 500 mg imipenem IV mỗi 6h, truyền 30 phút.\nNhiễm khuẩn khác: 500 mg IV mỗi 6h truyền 3 giờ (nếu khả thi) HOẶC 1.000 mg IV mỗi 8h truyền 1 giờ.\nCrCL ≥90 mL/ph: 1 g IV mỗi 6h truyền 1 giờ (với chủng giảm nhạy cảm).",
+        "extendedInfusion": "500 mg có thể truyền 3 giờ (chú ý độ ổn định sau pha ngắn); KHÔNG khuyến cáo truyền 3 giờ cho liều 1.000 mg.",
+        "highCrclNote": "CrCL ≥90 mL/ph: 1 g imipenem IV mỗi 6h, truyền 1 giờ.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "0,5 g mỗi 6h hoặc 1 g mỗi 8h; tối đa 1 g mỗi 6h (≤4 g/ngày hoặc 50 mg/kg/ngày).",
+        "pediatric": "Sơ sinh ≤1 tuần: 25 mg/kg/12h; 1–4 tuần: 25 mg/kg/8h; 4 tuần–3 tháng: 25 mg/kg/6h; ≥3 tháng (ngoài TKTW): 15–25 mg/kg/6h.",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": {
+      "arc_high": "CrCL ≥90 mL/ph (chủng giảm nhạy cảm): 1 g IV mỗi 6h truyền 1h (IDSA 2026)",
+      "crcl_50_80": "500mg / 6–8h",
+      "crcl_20_50": "500mg / 8–12h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "500mg / 8–12h (bảng gốc gộp CrCL 10–50)",
+      "crcl_lt_10": "250mg / 12h",
+      "hd": "250 mg sau HD",
+      "pd": "250 mg sau PD",
+      "cvvh": "500mg / 8h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng gốc VNACCM trang 21, cột CrCL 20–50 và 10–20 được gộp chung."
+    },
+    "clsi2026": {
+      "enterobacterales": "≤1 µg/mL",
+      "pseudomonas": "≤2 µg/mL",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "CLSI M100 (2026)"
+    },
+    "clinicalPearls": [
+      "Nguy cơ co giật cao hơn meropenem — tránh dùng cho viêm màng não hoặc bệnh nhân có ngưỡng co giật thấp/suy thận nặng không chỉnh liều.",
+      "Giảm nồng độ acid valproic trong máu mạnh tương tự các carbapenem khác."
+    ]
+  },
+  {
+    "id": "imipenem-cilastatin-relebactam",
+    "name": "Imipenem-cilastatin-relebactam",
+    "vnName": "Imipenem/cilastatin/relebactam",
+    "group": "Beta-lactam / Ức chế beta-lactamase mới",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "CRE sinh KPC (tỷ lệ kháng phát sinh <3%), ESBL-E, AmpC-E và DTR P. aeruginosa. Không tác dụng trên NDM/MBL và OXA-48.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "1,25 g (500 mg imipenem + 500 mg cilastatin + 250 mg relebactam) IV mỗi 6 giờ, truyền trong 30 phút.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "≤1/4 µg/mL",
+      "pseudomonas": "≤2/4 µg/mL",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "IDSA 2026 lưu ý tỷ lệ xuất hiện kháng thuốc khi điều trị DTR P. aeruginosa tương tự ceftazidime-avibactam và ceftolozane-tazobactam (~20%)."
+    },
+    "clinicalPearls": [
+      "Một trong 3 lựa chọn ưu tiên cho KPC-CRE (cùng meropenem-vaborbactam và ceftazidime-avibactam).",
+      "Truyền 30 phút (không cần truyền 3 giờ như meropenem-vaborbactam)."
+    ]
+  },
+  {
+    "id": "levofloxacin",
+    "name": "Levofloxacin",
+    "vnName": "Levofloxacin",
+    "group": "Fluoroquinolone (hô hấp)",
+    "aware": "Watch",
+    "bytStewardship": "Nhóm 2",
+    "spectrum": "Phổ rộng hô hấp (S. pneumoniae, không điển hình), Gram âm (bao gồm một số P. aeruginosa và S. maltophilia), nhiễm khuẩn tiết niệu.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "750 mg IV hoặc PO mỗi 24 giờ.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "500–750 mg IV hoặc PO mỗi 24 giờ (liều dùng tương đương nhau giữa đường uống và TTM).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "Không đổi",
+      "crcl_20_50": "250mg / 24h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "250mg / 24h (bảng gốc gộp CrCL 10–50)",
+      "crcl_lt_10": "250mg / 48h",
+      "hd": "250 mg sau HD",
+      "pd": "250 mg sau PD",
+      "cvvh": "250mg / 24h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng gốc VNACCM trang 21, cột CrCL 20–50 và 10–20 được gộp chung. Liều 750 mg/24h có thể chỉnh thành 750 mg/48h khi CrCL 20–49 mL/ph theo khuyến cáo quốc tế."
+    },
+    "clsi2026": {
+      "enterobacterales": "≤0.5 µg/mL",
+      "pseudomonas": "≤1 µg/mL",
+      "crab": "--",
+      "s_maltophilia": "≤2 µg/mL",
+      "notes": "CLSI M100 (2026)"
+    },
+    "clinicalPearls": [
+      "Sinh khả dụng đường uống ~99% — thuận tiện xuống thang từ IV sang PO.",
+      "Là thành phần trong phác đồ phối hợp thay thế cho S. maltophilia (IDSA 2026), cần theo dõi nguy cơ đứt gân, kéo dài QT và che lấp chẩn đoán lao."
+    ]
+  },
+  {
+    "id": "linezolid",
+    "name": "Linezolid",
+    "vnName": "Linezolid",
+    "group": "Oxazolidinone (Chống Gram dương đa kháng)",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "MRSA, VRE (E. faecium/E. faecalis kháng vancomycin), VRSA, viêm phổi do MRSA (thấm mô phổi tốt hơn vancomycin).",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "600 mg PO hoặc TTM mỗi 12 giờ (sinh khả dụng uống 100%).",
+        "pediatric": "Trẻ sơ sinh đến 11 tuổi: 10 mg/kg mỗi 8 giờ.",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "notes": "Không cần chỉnh liều suy thận; TDM cân nhắc khi dùng kéo dài >14 ngày hoặc suy thận nặng để giảm nguy cơ giảm tiểu cầu.",
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Không cần chỉnh liều theo chức năng thận.",
+      "Theo dõi công thức máu hàng tuần khi dùng >10–14 ngày (nguy cơ ức chế tủy xương, giảm tiểu cầu).",
+      "Ức chế MAO yếu — thận trọng tương tác hội chứng serotonin với thuốc chống trầm cảm SSRI/SNRI."
+    ]
+  },
+  {
+    "id": "meropenem",
+    "name": "Meropenem",
+    "vnName": "Meropenem",
+    "group": "Carbapenem (Nhóm 2)",
+    "aware": "Watch",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Phổ rộng: ESBL-E, AmpC-E, P. aeruginosa, nhiều vi khuẩn kỵ khí và MSSA.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "uUTI: 1 g IV mỗi 8 giờ, truyền 30 phút.\nMọi nhiễm khuẩn khác: 1–2 g IV mỗi 8 giờ, truyền kéo dài 3 giờ (nếu khả thi). Liều 2 g mỗi 8h truyền 3 giờ ưu tiên cho: béo phì, nhiễm khuẩn thần kinh trung ương (viêm màng não), ECMO hoặc CrCL ≥130 mL/ph.",
+        "extendedInfusion": "Truyền kéo dài 3 giờ (nếu không có lọ 2 g, truyền nối tiếp hai lọ 1 g, mỗi lọ 90 phút).",
+        "highCrclNote": "CrCL ≥130 mL/ph: bắt buộc 2 g IV mỗi 8 giờ truyền 3 giờ.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "1 g TM/TTM mỗi 8 giờ (tối đa 2 g mỗi 8 giờ cho viêm màng não hoặc nhiễm khuẩn nặng).",
+        "pediatric": "Trẻ 3 tháng–12 tuổi (<50 kg): 10–20 mg/kg mỗi 8h (tối đa 40 mg/kg mỗi 8h trong viêm màng não). Trẻ >50 kg dùng liều người lớn.",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": {
+      "arc_high": "CrCL ≥130 mL/ph (hoặc béo phì/ECMO/TKTW): 2 g IV mỗi 8h truyền 3h (IDSA 2026)",
+      "crcl_50_80": "Không đổi (1g / 8h)",
+      "crcl_20_50": "1g / 12h",
+      "crcl_10_20": "500mg / 12h",
+      "crcl_lt_10": "500mg / 24h",
+      "hd": "500 mg sau HD",
+      "pd": "500 mg sau PD",
+      "cvvh": "1g / 12h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng VNACCM trang 21, Meropenem có giá trị tách biệt rõ giữa CrCL 20–50 (1g/12h) và CrCL 10–20 (500mg/12h)."
+    },
+    "clsi2026": {
+      "enterobacterales": "≤1 µg/mL",
+      "pseudomonas": "≤2 µg/mL",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "CLSI M100 (2026)"
+    },
+    "clinicalPearls": [
+      "Liều đầu tiên cần truyền nhanh 30–60 phút để đạt nồng độ đỉnh sớm, các liều duy trì truyền kéo dài 3 giờ trong NaCl 0,9%.",
+      "IDSA 2026 & BVBND đều khẳng định: phối hợp Colistin + Meropenem liều cao KHÔNG cải thiện hiệu quả với CRAB so với các lựa chọn khác."
+    ]
+  },
+  {
+    "id": "meropenem-vaborbactam",
+    "name": "Meropenem-vaborbactam",
+    "vnName": "Meropenem/vaborbactam",
+    "group": "Beta-lactam / Ức chế beta-lactamase mới",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Ức chế cực mạnh CRE sinh KPC (tỷ lệ đề kháng phát sinh <3%); không có hoạt tính trên NDM/MBL, OXA-48 hoặc DTR P. aeruginosa (không trội hơn meropenem đơn thuần).",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "4 g (2 g meropenem + 2 g vaborbactam) IV mỗi 8 giờ, truyền trong 3 giờ.",
+        "extendedInfusion": "Truyền kéo dài 3 giờ.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "≤4/8 µg/mL",
+      "pseudomonas": "--",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "CLSI M100 (2026)"
+    },
+    "clinicalPearls": [
+      "Được IDSA 2026 ưu tiên hàng đầu cho KPC-CRE nhờ tỷ lệ phát sinh kháng thuốc trong điều trị thấp hơn ceftazidime-avibactam.",
+      "Vaborbactam không ức chế được OXA-48 hoặc MBL (NDM)."
+    ]
+  },
+  {
+    "id": "metronidazole",
+    "name": "Metronidazole",
+    "vnName": "Metronidazol",
+    "group": "Nitroimidazole",
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Vi khuẩn kỵ khí bắt buộc (Bacteroides, Clostridium), Trichomonas vaginalis, Clostridioides difficile.",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "Uống: 250–500 mg mỗi 8–12h.\nTTM: 500 mg mỗi 8–12h.",
+        "pediatric": "Uống: 15–20 mg/kg/ngày chia 3 liều. TTM: 20–30 mg/kg/ngày chia 2–3 liều.",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      },
+      {
+        "source": "WHO STI Update (2024)",
+        "year": 2024,
+        "adult": "Trichomoniasis (lựa chọn đầu tay mới 2024): 400 mg hoặc 500 mg PO mỗi 12 giờ x 7 ngày (không còn ưu tiên liều đơn 2 g trừ khi lo ngại tuân thủ).",
+        "docId": "WHO_AWaRe_Update_STI_2024"
+      }
+    ],
+    "renal": null,
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Phổ kỵ khí kết hợp rất tốt với ceftriaxone/cefepime trong nhiễm khuẩn ổ bụng (chú ý không cần phối hợp thêm nếu đã dùng carbapenem hoặc piperacillin-tazobactam).",
+      "Tránh rượu bia trong khi dùng thuốc và ít nhất 48h sau ngừng thuốc."
+    ]
+  },
+  {
+    "id": "minocycline",
+    "name": "Minocycline",
+    "vnName": "Minocyclin",
+    "group": "Tetracycline",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "CRAB (Acinetobacter baumannii kháng carbapenem), Stenotrophomonas maltophilia, MRSA.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "200 mg IV hoặc PO mỗi 12 giờ.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "≤4 µg/mL",
+      "pseudomonas": "--",
+      "crab": "≤1 µg/mL (lưu ý điểm gãy mới chặt chẽ ≤1 µg/mL)",
+      "s_maltophilia": "≤1 µg/mL",
+      "notes": "CLSI 2026 cập nhật điểm gãy minocycline cho CRAB và S. maltophilia là ≤1 µg/mL."
+    },
+    "clinicalPearls": [
+      "IDSA 2026: Dùng liều cao 200 mg mỗi 12h trong phác đồ phối hợp cho CRAB hoặc S. maltophilia.",
+      "Không dùng đơn trị liệu trong nhiễm khuẩn tiết niệu do nồng độ nước tiểu thấp."
+    ]
+  },
+  {
+    "id": "nitrofurantoin",
+    "name": "Nitrofurantoin",
+    "vnName": "Nitrofurantoin",
+    "group": "Nitrofuran (Đường niệu)",
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Viêm bàng quang không biến chứng (uUTI) do E. coli (kể cả >90% ESBL-E còn nhạy), Enterococcus.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "Dạng Macrocrystal/monohydrate (Macrobid): 100 mg PO mỗi 12 giờ (thường 5 ngày).\nHỗn dịch uống: 50 mg PO mỗi 6 giờ.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "BYT QĐ 708/2015",
+        "year": 2015,
+        "adult": "Viêm bàng quang cấp: 100 mg uống 2 lần/ngày x 5 ngày.",
+        "docId": "VN_BYT_QD708_2015_Huong_dan_su_dung_khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "≤32 µg/mL (chỉ áp dụng cho nhiễm khuẩn tiết niệu)",
+      "pseudomonas": "--",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "Không có tác dụng toàn thân."
+    },
+    "clinicalPearls": [
+      "Chỉ dùng cho viêm bàng quang cấp (uUTI); KHÔNG dùng cho viêm đài bể thận (cUTI) hay nhiễm khuẩn huyết vì không đạt nồng độ mô.",
+      "Thận trọng/tránh dùng nếu CrCL <30 mL/ph do giảm hiệu quả tại nước tiểu và tăng nguy cơ độc tính."
+    ]
+  },
+  {
+    "id": "piperacillin-tazobactam",
+    "name": "Piperacillin-tazobactam",
+    "vnName": "Piperacillin/tazobactam (8:1)",
+    "group": "Penicillin kháng Pseudomonas / BLI",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Phổ rộng: P. aeruginosa, Enterobacterales, Gram dương nhạy cảm, vi khuẩn kỵ khí (Bacteroides).",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "4,5 g TTM mỗi 8 giờ; trường hợp nặng (P. aeruginosa, sốc nhiễm khuẩn, VPBV) tăng lên 4,5 g mỗi 6 giờ.",
+        "pediatric": "Trẻ 2–12 tuổi (<40 kg): 112,5 mg/kg mỗi 8h. Trẻ >40 kg dùng liều người lớn.",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      },
+      {
+        "source": "IDSA 2026 (Guidance)",
+        "year": 2026,
+        "adult": "cUTI do ESBL-E: là lựa chọn thay thế.\nKHÔNG khuyến cáo cho nhiễm khuẩn huyết/ngoài đường tiểu do ESBL-E (thử nghiệm MERINO cho thấy tử vong cao hơn meropenem) và KHÔNG khuyến cáo cho nhiễm xâm lấn do AmpC-E.",
+        "docId": "IDSA_2026_AMR_Guidance"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "Không đổi",
+      "crcl_20_50": "3g / 8h (bảng VNACCM ghi theo thành phần piperacillin, gộp CrCL 10–50)",
+      "crcl_10_20": "3g / 8h (bảng VNACCM gộp CrCL 10–50)",
+      "crcl_lt_10": "3g / 12h",
+      "hd": "1 g sau HD (bảng VNACCM)",
+      "pd": "2 g sau PD",
+      "cvvh": "3g / 8h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Lưu ý bảng VNACCM trang 21 ghi tên 'Piperacillin' (tính theo thành phần piperacillin: 3,375 g hoặc 4,5 g hỗn hợp tương ứng 3 g / 4 g piperacillin)."
+    },
+    "clsi2026": {
+      "enterobacterales": "≤8/4 µg/mL (MIC 16/4 µg/mL là SDD)",
+      "pseudomonas": "≤16/4 µg/mL",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "CLSI 2026"
+    },
+    "clinicalPearls": [
+      "Nếu đã khởi trị kinh nghiệm cho viêm bàng quang do ESBL-E và bệnh nhân cải thiện thì không cần đổi thuốc; nhưng với nhiễm khuẩn huyết do ESBL-E cần chuyển sang carbapenem.",
+      "Thận trọng tăng nguy cơ tổn thương thận cấp khi phối hợp với vancomycin."
+    ]
+  },
+  {
+    "id": "pivmecillinam",
+    "name": "Pivmecillinam",
+    "vnName": "Pivmecillinam (tiền chất mecillinam)",
+    "group": "Penicillin phổ hẹp (Đường niệu)",
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Phổ hẹp nhắm vào Enterobacterales gây uUTI (>90% ESBL-E nhạy cảm nhờ ít bị thủy phân bởi beta-lactamase).",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "uUTI: 370 mg pivmecillinam PO mỗi 8 giờ (370 mg pivmecillinam tương đương 400 mg pivmecillinam hydrochloride; liệu trình 3–7 ngày).",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "≤8 µg/mL (chỉ áp dụng cho nhiễm khuẩn tiết niệu)",
+      "pseudomonas": "--",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "FDA duyệt tại Mỹ tháng 4/2024; IDSA 2026 gợi ý liều cao hơn nhãn (400 mg muối HCl x 3 lần/ngày) để tăng hiệu quả trên ESBL-E."
+    },
+    "clinicalPearls": [
+      "Là lựa chọn ưu tiên mới của IDSA 2026 cho viêm bàng quang không biến chứng do ESBL-E."
+    ]
+  },
+  {
+    "id": "plazomicin",
+    "name": "Plazomicin",
+    "vnName": "Plazomicin",
+    "group": "Aminoglycoside thế hệ mới",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Ổn định trước phần lớn các enzym biến đổi aminoglycoside; hoạt tính tốt trên ESBL-E và KPC-CRE (không ổn định trên NDM do đồng biểu hiện 16S rRNA methyltransferase).",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "uUTI: 15 mg/kg IV liều duy nhất.\ncUTI: 15 mg/kg IV liều đầu; liều kế tiếp theo TDM (mục tiêu AUC0–24 80–120 mg·h/L và Ctrough <3 mg/L).",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "≤2 µg/mL",
+      "pseudomonas": "--",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "Dùng AdjBW nếu bệnh nhân ≥125% IBW."
+    },
+    "clinicalPearls": [
+      "Cảnh báo: Nhiều chủng CRE sinh NDM mang đồng thời gen methyltransferase nên kháng tất cả aminoglycoside kể cả plazomicin."
+    ]
+  },
+  {
+    "id": "polymyxin-b",
+    "name": "Polymyxin B",
+    "vnName": "Polymyxin B",
+    "group": "Polymyxin",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "CRAB, CRE, DTR P. aeruginosa. Không đạt nồng độ cao trong nước tiểu như colistin.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "Tham khảo hướng dẫn đồng thuận quốc tế về Polymyxin (Tsuji BT et al. Pharmacotherapy 2019: liều nạp 2–2,5 mg/kg IV, duy trì 1,25–1,5 mg/kg IV mỗi 12 giờ).",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "notes": "Dùng phối hợp trong CRAB (với ampicillin-sulbactam liều cao) hoặc DTR P. aeruginosa khi đề kháng các thuốc ưu tiên; không dùng đơn trị cho UTI.",
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "-- (MIC ≤2 µg/mL là Trung gian I)",
+      "pseudomonas": "-- (MIC ≤2 µg/mL là Trung gian I)",
+      "crab": "-- (MIC ≤2 µg/mL là Trung gian I)",
+      "s_maltophilia": "--",
+      "notes": "Không chỉnh liều polymyxin B theo chức năng thận (khác với colistin)."
+    },
+    "clinicalPearls": [
+      "Được ưa chuộng hơn colistin cho nhiễm khuẩn toàn thân ngoài đường niệu vì nồng độ huyết tương dễ dự đoán và ít độc thận hơn.",
+      "Không dùng điều trị nhiễm khuẩn tiết niệu vì thải trừ qua thận ở dạng hoạt tính rất thấp."
+    ]
+  },
+  {
+    "id": "sulbactam-durlobactam",
+    "name": "Sulbactam-durlobactam",
+    "vnName": "Sulbactam/durlobactam",
+    "group": "Beta-lactam / Ức chế beta-lactamase mới",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Tác dụng đặc hiệu mạnh nhất hiện nay trên Acinetobacter baumannii kháng carbapenem (CRAB); durlobactam bảo vệ sulbactam khỏi beta-lactamase nhóm A, C, D của CRAB.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "2 g (1 g sulbactam + 1 g durlobactam) IV mỗi 6 giờ, truyền trong 3 giờ.\n(Luôn phối hợp thêm Imipenem-cilastatin hoặc Meropenem theo khuyến cáo IDSA 2026).",
+        "extendedInfusion": "Truyền kéo dài 3 giờ mỗi 6h.",
+        "highCrclNote": "CrCL ≥130 mL/ph: 2 g (1 g sulbactam + 1 g durlobactam) IV mỗi 4 giờ, truyền 3 giờ.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      }
+    ],
+    "renal": {
+      "arc_high": "CrCL ≥130 mL/ph: 2 g IV mỗi 4h truyền 3 giờ",
+      "source": "IDSA 2026 Table 1",
+      "note": "Chú ý bộ đóng gói gồm 1 lọ sulbactam 1 g + 2 lọ durlobactam 0,5 g cần hoàn nguyên chung."
+    },
+    "clsi2026": {
+      "enterobacterales": "--",
+      "pseudomonas": "--",
+      "crab": "≤4/4 µg/mL",
+      "s_maltophilia": "--",
+      "notes": "CLSI M100 (2026)"
+    },
+    "clinicalPearls": [
+      "IDSA 2026 & BVBND đều xếp sulbactam-durlobactam + carbapenem (meropenem hoặc imipenem) là lựa chọn ƯU TIÊN SỐ 1 cho nhiễm khuẩn xâm lấn do CRAB.",
+      "Cẩn thận khi kê đơn/pha chế vì đóng gói phối hợp nhiều lọ riêng biệt (1 lọ 1 g sulbactam + 2 lọ 0,5 g durlobactam)."
+    ]
+  },
+  {
+    "id": "sulopenem",
+    "name": "Sulopenem etzadroxil-probenecid",
+    "vnName": "Sulopenem etzadroxil/probenecid",
+    "group": "Thiopenem đường uống (Mới)",
+    "aware": "Mới (FDA 2024)",
+    "bytStewardship": null,
+    "spectrum": "Thiopenem đường uống bền vững trước >95% chủng ESBL-E.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "500 mg sulopenem etzadroxil + 500 mg probenecid PO mỗi 12 giờ (5 ngày cho uUTI).",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "≤0.25 µg/mL (điểm gãy FDA)",
+      "pseudomonas": "--",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "FDA phê duyệt 10/2024."
+    },
+    "clinicalPearls": [
+      "Lựa chọn ưu tiên đường uống mới cho ESBL-E uUTI (và dùng chuyển tiếp đường uống cho ESBL-E cUTI sau khi đã cải thiện với kháng sinh IV ban đầu).",
+      "Thành phần probenecid ức chế bài tiết ở ống thận, có thể làm tăng nồng độ methotrexate, piperacillin, sulfonamide."
+    ]
+  },
+  {
+    "id": "teicoplanin",
+    "name": "Teicoplanin",
+    "vnName": "Teicoplanin",
+    "group": "Glycopeptide (Chống Gram dương)",
+    "aware": "Watch",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "MRSA, cầu khuẩn Gram dương (ít độc thận hơn vancomycin nhưng cần liều nạp đầy đủ).",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "Liều nạp: 400 mg TB/TTM mỗi 12 giờ × 3 liều đầu.\nDuy trì: 400 mg mỗi 24 giờ (NK nặng có thể duy trì 400 mg mỗi 12h những ngày đầu), truyền trong 30 phút.",
+        "pediatric": "Sơ sinh: 16 mg/kg liều đầu, sau đó 8 mg/kg/24h. Trẻ 1 tháng–18 tuổi: 10 mg/kg (tối đa 400 mg)/12h × 3 liều; sau đó 6 mg/kg/24h (NK nặng 10 mg/kg/24h).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Bắt buộc dùng đủ 3 liều nạp mỗi 12h để nhanh chóng đạt nồng độ điều trị (thường sau 3–4 ngày mới đạt ổn định nếu không nạp)."
+    ]
+  },
+  {
+    "id": "tigecycline",
+    "name": "Tigecycline",
+    "vnName": "Tigecyclin",
+    "group": "Glycylcycline",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Phổ rộng: CRE, CRAB, ESBL-E, MRSA, VRE, kỵ khí. Đề kháng tự nhiên: P. aeruginosa, Proteus, Providencia, Morganella.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1 - liều cao)",
+        "year": 2026,
+        "adult": "Liều nạp: 200 mg IV một lần.\nSAU ĐÓ duy trì: 100 mg IV mỗi 12 giờ.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "notes": "Sử dụng liều cao (tải 200 mg, duy trì 100 mg/12h) trong phác đồ CRE/CRAB ngoài đường máu và ngoài đường tiết niệu.",
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh"
+      },
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "Liều chuẩn: đầu 100 mg, sau đó 50 mg mỗi 12 giờ (chỉ dùng khi không còn lựa chọn khác).",
+        "pediatric": "Trẻ 8–11 tuổi: 1,2 mg/kg (tối đa 50 mg)/12h; Trẻ 12–17 tuổi: 50 mg/12h.",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "≤2 µg/mL (điểm gãy FDA)",
+      "pseudomonas": "--",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "Không cần chỉnh liều suy thận; suy gan nặng (Child-Pugh C) cần giảm liều duy trì."
+    },
+    "clinicalPearls": [
+      "KHÔNG khuyến cáo cho nhiễm khuẩn huyết hoặc nhiễm khuẩn đường tiết niệu (nồng độ máu và nước tiểu thấp, tăng nguy cơ tử vong).",
+      "Trong điều trị nhiễm khuẩn nặng/VAP/đa kháng do CRE hoặc CRAB, IDSA 2026 & BVBND dùng chế độ liều cao (200 mg tải → 100 mg mỗi 12h)."
+    ]
+  },
+  {
+    "id": "tobramycin",
+    "name": "Tobramycin",
+    "vnName": "Tobramicin",
+    "group": "Aminoglycoside",
+    "aware": "Watch",
+    "bytStewardship": "Nhóm 2",
+    "spectrum": "Trực khuẩn Gram âm hiếu khí, hoạt tính tốt trên P. aeruginosa (thường cao hơn gentamicin).",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "uUTI: 5 mg/kg IV liều duy nhất.\ncUTI: 7 mg/kg IV liều đầu; liều kế tiếp theo TDM (mục tiêu AUC0–24 80–120 mg·h/L hoặc Cpeak ≥10 mg/L, Ctrough <1 mg/L).",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "2,5 mg/kg hoặc 120 mg / 24h",
+      "crcl_20_50": "2,5 mg/kg hoặc 120 mg / 48h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "1,25 mg/kg hoặc 60 mg / 48h (ghi chú bảng gốc ở CrCL <10)",
+      "crcl_lt_10": "1,25 mg/kg hoặc 60 mg / 48h",
+      "hd": "1 mg/kg hoặc 80 mg sau HD",
+      "pd": "0,5 mg/kg hoặc 40 mg sau PD",
+      "cvvh": "2,5 mg/kg hoặc 120 mg / 48h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng gốc VNACCM trang 21, cột CrCL 20–50 và 10–20 được gộp chung."
+    },
+    "clsi2026": {
+      "enterobacterales": "≤2 µg/mL",
+      "pseudomonas": "≤1 µg/mL",
+      "crab": "--",
+      "s_maltophilia": "--",
+      "notes": "CLSI M100 (2026)"
+    },
+    "clinicalPearls": [
+      "Dùng AdjBW nếu bệnh nhân ≥125% IBW.",
+      "IDSA 2026: Có thể chọn làm thuốc thay thế đơn trị (1 lần/ngày) cho cUTI do DTR P. aeruginosa."
+    ]
+  },
+  {
+    "id": "tmp-smx",
+    "name": "Trimethoprim-sulfamethoxazole (TMP-SMX)",
+    "vnName": "Co-trimoxazol (TMP/SMX)",
+    "group": "Sulfonamide / Ức chế folate",
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Stenotrophomonas maltophilia, MRSA cộng đồng, UTI (E. coli, Klebsiella nhạy cảm), Pneumocystis jirovecii, Nocardia.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Table 1)",
+        "year": 2026,
+        "adult": "uUTI: 160 mg (tính theo thành phần TMP, tức 2 viên 80/400 mg hoặc 1 viên DS 160/800 mg) IV/PO mỗi 12 giờ.\nMọi nhiễm khuẩn khác (S. maltophilia, cUTI, chuyển đổi uống): 8–15 mg/kg/ngày (tính theo thành phần TMP) IV hoặc PO, chia mỗi 8–12 giờ.",
+        "docId": "IDSA_2026_AMR_Table1_Dosing"
+      },
+      {
+        "source": "IDSA 2026 (Supplemental - S. maltophilia)",
+        "year": 2026,
+        "adult": "Không khuyến cáo vượt quá 15 mg TMP/kg/ngày do không tăng hiệu quả mà làm tăng độc tính (tăng kali máu, giảm tế bào máu, độc thận, quá mẫn). Cân nhắc TDM nếu bệnh nhân suy thận, RRT, béo phì hoặc hồi sức nặng.",
+        "docId": "IDSA_2026_AMR_Supplemental"
+      }
+    ],
+    "renal": null,
+    "clsi2026": {
+      "enterobacterales": "≤2/38 µg/mL",
+      "pseudomonas": "--",
+      "crab": "--",
+      "s_maltophilia": "≤2/38 µg/mL",
+      "notes": "CLSI M100 (2026)"
+    },
+    "clinicalPearls": [
+      "Sinh khả dụng đường uống rất tốt; là thuốc hàng đầu để xuống thang đường uống trong ESBL-E/CRE cUTI nếu còn nhạy.",
+      "Theo dõi điện giải (tăng K+ máu), creatinin (lưu ý tăng giả creatinin do ức chế bài tiết ống thận) và công thức máu khi dùng liều cao."
+    ]
+  },
+  {
+    "id": "vancomycin",
+    "name": "Vancomycin",
+    "vnName": "Vancomycin",
+    "group": "Glycopeptide (Chống MRSA)",
+    "aware": "Watch",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Cầu khuẩn Gram dương kháng thuốc: MRSA, Staphylococcus coagulase-âm tính, Enterococcus nhạy vancomycin, Streptococcus kháng beta-lactam.",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "500 mg mỗi 6h hoặc 1 g mỗi 12h (NK nặng có thể tăng 1,5 g mỗi 12h), TTM trong ít nhất 60 phút (thường cần liều nạp 25–30 mg/kg ở bệnh nhân nặng).",
+        "pediatric": "Sơ sinh: đầu 15 mg/kg; sau đó 10 mg/kg/12h (<1 tuần) hoặc mỗi 8h (1 tuần–1 tháng). Trẻ ≥1 tháng: 10 mg/kg/6h (tối đa 2 g/ngày).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM (TDM 2023)",
+        "year": 2026,
+        "notes": "Mục tiêu AUC0–24/MIC = 400–600 mg·h/L cho nhiễm MRSA (nên đạt trong 24–48h, dùng ước tính Bayesian hoặc đo đỉnh + đáy). Truyền liên tục (CI-V) mục tiêu Css = 17–25 mg/L cho bệnh nhân ARC (CrCL >130 mL/ph) hoặc không đạt AUC với liều ngắt quãng ≥4 g/ngày.",
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh"
+      }
+    ],
+    "renal": {
+      "arc_high": "CrCL >130 mL/ph (ARC): BVBND khuyến cáo cân nhắc truyền liên tục (Css = 17–25 mg/L)",
+      "crcl_50_80": "500mg / 12h",
+      "crcl_20_50": "500mg / 24h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "500mg / 24h (bảng gốc gộp CrCL 10–50)",
+      "crcl_lt_10": "1g / tuần",
+      "hd": "Không có dữ liệu (thực hành lâm sàng bù liều dựa theo TDM đáy)",
+      "pd": "Không có dữ liệu",
+      "cvvh": "1g / 24h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng gốc VNACCM trang 21, cột CrCL 20–50 và 10–20 được gộp chung. Bắt buộc hiệu chỉnh dựa trên TDM (AUC/MIC 400–600)."
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Hiện nay khuyến cáo TDM theo AUC0–24/MIC (400–600 mg·h/L) thay vì chỉ dựa vào Ctrough 15–20 mg/L để giảm nguy cơ độc thận.",
+      "Theo dõi sát chức năng thận, đặc biệt khi phối hợp với piperacillin-tazobactam hoặc aminoglycoside."
+    ]
+  },
+  {
+    "id": "cefoperazone-sulbactam",
+    "name": "Cefoperazone-sulbactam (1:1)",
+    "vnName": "Cefoperazon/sulbactam",
+    "group": "Cephalosporin / Ức chế beta-lactamase",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Trực khuẩn Gram âm hiếu khí (Enterobacterales, P. aeruginosa, một số Acinetobacter nhờ sulbactam), vi khuẩn kỵ khí.",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "1–2 g TM/TTM mỗi 12 giờ; nhiễm khuẩn nặng 2–4 g mỗi 12 giờ (tối đa 4 g sulbactam/ngày).",
+        "pediatric": "40–80 mg/kg/ngày chia 2–4 liều; NK nặng tới 160 mg/kg/ngày (tối đa sulbactam 80 mg/kg/ngày; sơ sinh 1 tuần tuổi cách 12h).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "notes": "Có thể chọn trong nhiễm trùng nhẹ–trung bình do A. baumannii còn nhạy sulbactam.",
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Cefoperazon có chuỗi nhánh N-methylthiotetrazole (NMTT) có thể gây giảm prothrombin/chảy máu và phản ứng giống disulfiram với rượu.",
+      "Cần chỉnh liều thành phần sulbactam nếu CrCL <30 mL/ph."
+    ]
+  },
+  {
+    "id": "cefoxitin",
+    "name": "Cefoxitin",
+    "vnName": "Cefoxitin (Cephamycin)",
+    "group": "Cephalosporin thế hệ 2 (Cephamycin)",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Enterobacterales, vi khuẩn kỵ khí (Bacteroides fragilis); bền vững với ESBL in vitro nhưng IDSA 2026 chưa khuyến cáo dùng cho ESBL-E.",
+    "dosingSources": [
+      {
+        "source": "IDSA 2026 (Guidance)",
+        "year": 2026,
+        "adult": "Chưa khuyến cáo điều trị nhiễm khuẩn do ESBL-E cho đến khi có thêm dữ liệu lâm sàng và liều tối ưu.",
+        "docId": "IDSA_2026_AMR_Guidance"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "1g / 8h",
+      "crcl_20_50": "1g / 12h (bảng gốc gộp CrCL 10–50)",
+      "crcl_10_20": "1g / 12h (bảng gốc gộp CrCL 10–50)",
+      "crcl_lt_10": "1g / 24h",
+      "hd": "1 g sau HD",
+      "pd": "1 g sau PD",
+      "cvvh": "2g / 12h",
+      "source": "VNACCM 2020 (Trang 21)",
+      "note": "Trong bảng gốc VNACCM trang 21, cột CrCL 20–50 và 10–20 được gộp chung."
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Là chất cảm ứng mạnh men AmpC — không dùng cho các chủng thuộc nhóm AmpC-E."
+    ]
+  },
+  {
+    "id": "doripenem",
+    "name": "Doripenem",
+    "vnName": "Doripenem",
+    "group": "Carbapenem (Nhóm 2)",
+    "aware": "Watch",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "ESBL-E, AmpC-E, P. aeruginosa, kỵ khí.",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "0,5 g TTM mỗi 8 giờ.",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Thuộc danh mục kháng sinh ưu tiên quản lý (Nhóm 1) theo BYT QĐ 5631/2115.",
+      "Ít được dùng hơn meropenem/imipenem trong viêm phổi thở máy do dữ liệu thử nghiệm lâm sàng hạn chế."
+    ]
+  },
+  {
+    "id": "moxifloxacin",
+    "name": "Moxifloxacin",
+    "vnName": "Moxifloxacin",
+    "group": "Fluoroquinolone (hô hấp)",
+    "aware": "Watch",
+    "bytStewardship": "Nhóm 2",
+    "spectrum": "Phế cầu (kể cả kháng penicillin), vi khuẩn không điển hình, kỵ khí, Mycoplasma genitalium kháng thuốc.",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "adult": "400 mg PO hoặc TTM mỗi 24 giờ (liều dùng chung cho cả đường uống và TTM).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      },
+      {
+        "source": "BYT QĐ 708/2015",
+        "year": 2015,
+        "adult": "Viêm phổi cộng đồng / bệnh viện nhẹ–vừa / M. genitalium thất bại điều trị: 400 mg mỗi 24 giờ.",
+        "docId": "VN_BYT_QD708_2015_Huong_dan_su_dung_khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Không cần chỉnh liều suy thận; nhưng KHÔNG dùng điều trị nhiễm khuẩn tiết niệu vì thải trừ qua nước tiểu dạng hoạt tính rất thấp.",
+      "Có hoạt tính trên Mycobacterium tuberculosis — cần loại trừ lao phổi trước khi kê đơn viêm phổi cộng đồng."
+    ]
+  },
+  {
+    "id": "doxycycline",
+    "name": "Doxycycline",
+    "vnName": "Doxycyclin",
+    "group": "Tetracycline",
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Chlamydia trachomatis, vi khuẩn không điển hình, Rickettsia (sốt mò, sốt phát ban), MSSA/MRSA cộng đồng nhẹ.",
+    "dosingSources": [
+      {
+        "source": "WHO STI Update (2024)",
+        "year": 2024,
+        "adult": "Nhiễm Chlamydia không biến chứng (trừ thai kỳ/cho con bú): 100 mg PO mỗi 12 giờ trong 7 ngày (lựa chọn ưu tiên hàng 1).",
+        "docId": "WHO_AWaRe_Update_STI_2024"
+      },
+      {
+        "source": "BYT QĐ 708/2015",
+        "year": 2015,
+        "adult": "Viêm phổi cộng đồng ngoại trú: 200 mg ngày đầu, sau đó 100 mg/ngày.",
+        "docId": "VN_BYT_QD708_2015_Huong_dan_su_dung_khang_sinh"
+      }
+    ],
+    "renal": null,
+    "clsi2026": null,
+    "clinicalPearls": [
+      "IDSA 2026: Tránh dùng doxycycline điều trị ESBL-E uUTI vì chỉ 35–60% thuốc bài tiết qua nước tiểu dưới dạng không đổi.",
+      "Uống với nhiều nước và giữ tư thế thẳng ít nhất 30 phút để tránh loét thực quản."
+    ]
+  }
+]

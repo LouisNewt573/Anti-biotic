@@ -1,0 +1,352 @@
+[
+  {
+    "id": "pneumonia",
+    "name": "Viêm phổi (CAP / HAP / VAP)",
+    "shortName": "Viêm phổi",
+    "category": "Hô hấp dưới (L-RTI)",
+    "summary": "Điều trị theo phân tầng nguy cơ nhiễm vi khuẩn đa kháng (VNACCM Nhóm 1–3), kết hợp đánh giá độ nặng (CURB-65, qSOFA) và dữ liệu vi sinh tại khoa phòng.",
+    "drugLinks": ["amoxicillin-clavulanate", "cefuroxime", "ceftriaxone", "levofloxacin", "moxifloxacin", "azithromycin", "ertapenem", "meropenem", "imipenem-cilastatin", "piperacillin-tazobactam", "cefepime", "vancomycin", "linezolid", "ceftolozane-tazobactam", "ceftazidime-avibactam", "sulbactam-durlobactam", "colistin"],
+    "guidelines": [
+      {
+        "source": "IDSA 2026 AMR Guidance (Viêm phổi đa kháng)",
+        "year": 2026,
+        "outdatedWarning": false,
+        "docId": "IDSA_2026_AMR_Guidance",
+        "searchAnchor": "ceftolozane-tazobactam is the preferred",
+        "regimens": [
+          "DTR P. aeruginosa viêm phổi: Ưu tiên Ceftolozane-tazobactam 3 g IV mỗi 8h (truyền 3h); lựa chọn khác: Ceftazidime-avibactam 2,5 g/8h hoặc Imipenem-relebactam 1,25 g/6h.",
+          "CRAB viêm phổi xâm lấn: Ưu tiên Sulbactam-durlobactam 2 g/6h + Meropenem/Imipenem (hoặc bắc cầu bằng Ampicillin-sulbactam 9 g sulbactam/ngày + Cefiderocol/Minocycline/Polymyxin B).",
+          "Không khuyến cáo sử dụng kháng sinh khí dung thường quy nếu đã có kháng sinh đường toàn thân còn nhạy."
+        ]
+      },
+      {
+        "source": "WHO Children Update (Viêm phổi trẻ 2 tháng–9 tuổi)",
+        "year": 2024,
+        "outdatedWarning": false,
+        "docId": "WHO_AWaRe_Update_Children_2024",
+        "searchAnchor": "Table 3. Pneumonia",
+        "regimens": [
+          "Trẻ 2–59 tháng thở nhanh (không rút lõm lồng ngực, không dấu hiệu nguy hiểm): Amoxicillin 40 mg/kg PO mỗi 12 giờ trong 3 ngày (vùng HIV thấp) hoặc 5 ngày (vùng HIV cao).",
+          "Trẻ 2–59 tháng có rút lõm lồng ngực (không dấu hiệu nguy hiểm): Amoxicillin 40 mg/kg PO mỗi 12 giờ trong 5 ngày kèm theo dõi sát."
+        ]
+      },
+      {
+        "source": "VNACCM 2020 (Phân tầng nguy cơ L-RTI)",
+        "year": 2020,
+        "outdatedWarning": false,
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh",
+        "searchAnchor": "NHIỄM KHUẨN ĐƯỜNG HÔ HẤP DƯỚI",
+        "regimens": [
+          "Nhóm 1 (Nguy cơ thấp, CURB-65 0–1, qSOFA=0, không KS/y tế 90 ngày): BL/BLI uống (Amox-clav), Cephalosporin 1–2 (Cefuroxime), Quinolone hô hấp (Levofloxacin/Moxifloxacin), hoặc Macrolide. Hạn chế KS chống ESBL/Pseudomonas.",
+          "Nhóm 2 (Nguy cơ trung bình, ≥65 tuổi/bệnh nền, CURB-65 2–3, dùng KS/y tế 90 ngày): KS tác dụng trên ESBL nhưng ít phủ Pseudomonas (Ertapenem) hoặc BL/BLI TM (Ampicillin-sulbactam, Amox-clav); thêm Glycopeptide nếu nghi MRSA.",
+          "Nhóm 3 (Nguy cơ cao, nằm viện ≥5 ngày, thở máy, CURB-65 4–5, qSOFA ≥2/Sepsis): Carbapenem nhóm II (Meropenem/Imipenem) hoặc Pip-tazo/Cefoperazon-sulbactam ± Aminoglycoside/FQ; nghi CRE/CRAB cân nhắc Polymyxin (± khí dung); nghi CRPA chọn BL-BLI mới; nghi MRSA chọn Vancomycin/Linezolid."
+        ]
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM (Quy trình & Sổ tay)",
+        "year": 2026,
+        "outdatedWarning": false,
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh",
+        "searchAnchor": "ĐIỀU TRỊ VIÊM PHỔI",
+        "regimens": [
+          "Lưu đồ xử trí chuẩn nhấn mạnh: cấy đờm/dịch rửa phế quản và cấy máu trước KS (không làm chậm trễ), phân nhóm nguy cơ đa kháng và xuống thang sau 48–72h.",
+          "Lưu ý dữ liệu vi sinh nội viện và bảng liều nhi khoa/người lớn được trình bày trực quan dưới dạng lưu đồ hình ảnh trên cổng emed.bvbnd.vn."
+        ]
+      },
+      {
+        "source": "Bộ Y tế – QĐ 708/QĐ-BYT",
+        "year": 2015,
+        "outdatedWarning": true,
+        "outdatedNote": "Tài liệu khung ban hành năm 2015 — tỷ lệ phế cầu kháng macrolide và trực khuẩn Gram âm đa kháng tại Việt Nam hiện nay đã tăng cao hơn đáng kể; cần phối hợp đối chiếu VNACCM 2020 và kháng sinh đồ nội viện.",
+        "docId": "VN_BYT_QD708_2015_Huong_dan_su_dung_khang_sinh",
+        "searchAnchor": "VIÊM PHỔI MẮC PHẢI Ở CỘNG ĐỒNG",
+        "regimens": [
+          "CAP ngoại trú khỏe mạnh (CURB-65 0–1): Amoxicillin 500 mg x 3 lần/ngày, hoặc Macrolide (Clarithromycin 500 mg x 2), hoặc Doxycycline.",
+          "VPBV muộn nặng / ICU: Cephalosporin kháng Pseudomonas (Ceftazidime 2 g/8h hoặc Cefepime 1–2 g/8–12h) hoặc Pip-tazo 4,5 g/6h hoặc Imipenem/Meropenem ± Vancomycin 1 g/12h hoặc Linezolid 600 mg/12h nếu nghi MRSA."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "uti",
+    "name": "Nhiễm khuẩn đường tiết niệu (uUTI / cUTI)",
+    "shortName": "Nhiễm khuẩn tiết niệu",
+    "category": "Tiết niệu",
+    "summary": "IDSA 2026 đồng bộ định nghĩa theo IDSA cUTI 2025: uUTI là nhiễm khuẩn khu trú tại bàng quang ở người không sốt; cUTI là nhiễm khuẩn vượt ra ngoài bàng quang (viêm thận bể thận, sốt, nhiễm khuẩn huyết đường niệu, liên quan thông tiểu, viêm tuyến tiền liệt).",
+    "drugLinks": ["nitrofurantoin", "tmp-smx", "pivmecillinam", "gepotidacin", "sulopenem", "fosfomycin", "ciprofloxacin", "levofloxacin", "amikacin", "gentamicin", "ertapenem", "meropenem", "cefepime-enmetazobactam", "ceftazidime-avibactam", "ceftolozane-tazobactam", "cefiderocol"],
+    "guidelines": [
+      {
+        "source": "IDSA 2026 AMR Guidance (ESBL-E / CRE / DTR-PA UTI)",
+        "year": 2026,
+        "outdatedWarning": false,
+        "docId": "IDSA_2026_AMR_Guidance",
+        "searchAnchor": "Question 1.1:",
+        "regimens": [
+          "uUTI do ESBL-E: Ưu tiên Aminoglycoside liều duy nhất, Gepotidacin, Nitrofurantoin, Pivmecillinam, Sulopenem, hoặc TMP-SMX. Thay thế: Fosfomycin uống 3 g liều đơn (chỉ E. coli). Tránh Amoxicillin-clavulanate và Doxycycline.",
+          "cUTI do ESBL-E: Ưu tiên TMP-SMX, Ciprofloxacin, hoặc Levofloxacin (nếu còn nhạy); hoặc Cefepime-enmetazobactam / Carbapenem (Ertapenem, Meropenem, Imipenem). Thay thế: Fosfomycin IV, Aminoglycoside, hoặc Piperacillin-tazobactam.",
+          "cUTI do CRE: Ưu tiên Ciprofloxacin, Levofloxacin, TMP-SMX (nếu nhạy) hoặc các beta-lactam mới (Aztreonam-avibactam, Cefiderocol, Ceftazidime-avibactam, Imipenem-relebactam, Meropenem-vaborbactam) nhất là khi huyết động không ổn định.",
+          "cUTI do DTR P. aeruginosa: Ưu tiên Cefiderocol, Ceftazidime-avibactam, Ceftolozane-tazobactam, Imipenem-relebactam; thay thế Amikacin hoặc Tobramycin 1 lần/ngày."
+        ]
+      },
+      {
+        "source": "VNACCM 2020 (Phân tầng nguy cơ UTI)",
+        "year": 2020,
+        "outdatedWarning": false,
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh",
+        "searchAnchor": "NHIỄM KHUẨN ĐƯỜNG TIẾT NIỆU",
+        "regimens": [
+          "Nhóm 1 (Nguy cơ thấp): BL/BLI uống, Cephalosporin thế hệ 1–2, FQ (hạn chế dùng phổ rộng ESBL/Pseudomonas).",
+          "Nhóm 2 (Nguy cơ trung bình, hoặc vùng có tỷ lệ ESBL cộng đồng ≥20% trong viêm thận bể thận cấp): Carbapenem nhóm I (Ertapenem 1 g/24h); thay thế BL/BLI TM nếu không quá nặng.",
+          "Nhóm 3 (Nguy cơ cao, CA-UTI, bất thường cấu trúc/sỏi tái phát, suy giảm miễn dịch, Sepsis): Carbapenem nhóm II (Meropenem/Imipenem) hoặc Pip-tazo/Cefoperazon-sulbactam ± Aminoglycoside/FQ; cân nhắc Colistin hoặc BL-BLI mới nếu nghi CRE/CRPA."
+        ]
+      },
+      {
+        "source": "Bộ Y tế – QĐ 708/QĐ-BYT",
+        "year": 2015,
+        "outdatedWarning": true,
+        "outdatedNote": "Tài liệu 2015 khuyến cáo fluoroquinolone và cephalosporin uống cho viêm thận bể thận cấp; hiện tại tỷ lệ E. coli kháng FQ và sinh ESBL tại Việt Nam đã rất cao nên cần đối chiếu VNACCM 2020 & IDSA 2026.",
+        "docId": "VN_BYT_QD708_2015_Huong_dan_su_dung_khang_sinh",
+        "searchAnchor": "VIÊM THẬN BỂ THẬN CẤP",
+        "regimens": [
+          "Viêm bàng quang cấp: TMP-SMX 80/400 mg x 2 viên/ngày x 3–5 ngày, hoặc Cephalexin 500 mg x 2 lần/ngày x 5 ngày, hoặc Nitrofurantoin 100 mg x 2 lần/ngày x 5 ngày, hoặc Amox-clav 500/125 mg x 2.",
+          "Viêm thận bể thận cấp nhẹ: Amoxicillin, Amox-clav, Cefuroxime, TMP-SMX hoặc Ciprofloxacin (7–14 ngày)."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bsi-sepsis",
+    "name": "Nhiễm khuẩn huyết & Sốc nhiễm khuẩn (BSI / Sepsis)",
+    "shortName": "Nhiễm khuẩn huyết",
+    "category": "Toàn thân / ICU",
+    "summary": "Cấp cứu nội khoa tối khẩn cấp: cấy máu 2 mẫu trước khi dùng thuốc nhưng PHẢI truyền kháng sinh tĩnh mạch ngay trong giờ đầu tiên khi nghi sốc nhiễm khuẩn, kết hợp kiểm soát ổ nhiễm và xuống thang sau 48–72h.",
+    "drugLinks": ["meropenem", "imipenem-cilastatin", "ertapenem", "piperacillin-tazobactam", "vancomycin", "teicoplanin", "linezolid", "daptomycin", "amikacin", "ceftazidime-avibactam", "aztreonam-avibactam", "meropenem-vaborbactam", "cefiderocol", "colistin", "polymyxin-b"],
+    "guidelines": [
+      {
+        "source": "IDSA 2026 AMR Guidance (BSI do Gram âm đa kháng)",
+        "year": 2026,
+        "outdatedWarning": false,
+        "docId": "IDSA_2026_AMR_Guidance",
+        "searchAnchor": "Question 1.3:",
+        "regimens": [
+          "BSI do ESBL-E: Ưu tiên Meropenem hoặc Imipenem (hơn Ertapenem ở bệnh nhân nặng/giảm albumin máu). Khi ổn định lâm sàng có thể xuống thang uống Ciprofloxacin/Levofloxacin/TMP-SMX nếu còn nhạy.",
+          "BSI do CRE: KPC → Meropenem-vaborbactam, Ceftazidime-avibactam, Imipenem-relebactam; NDM → Aztreonam-avibactam (hoặc Ceftazidime-avibactam + Aztreonam Y-site) hoặc Cefiderocol; OXA-48 → Ceftazidime-avibactam. KHÔNG dùng Tigecycline/Eravacycline cho BSI.",
+          "BSI do CRAB: Sulbactam-durlobactam + Meropenem/Imipenem (ưu tiên); hoặc Ampicillin-sulbactam liều cao 27 g/ngày + Cefiderocol/Minocycline/Polymyxin B."
+        ]
+      },
+      {
+        "source": "VNACCM 2020 & BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2020,
+        "outdatedWarning": false,
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh",
+        "searchAnchor": "NHIỄM KHUẨN HUYẾT",
+        "regimens": [
+          "Giờ vàng: Truyền kháng sinh tĩnh mạch ngay trong 1 giờ đầu với sốc nhiễm khuẩn (sau khi lấy máu cấy nếu không trì hoãn); sử dụng liều tải (loading dose) đầy đủ.",
+          "Nhóm 1 (cộng đồng, qSOFA=0): BL/BLI TM, Cephalosporin thế hệ 1–2, FQ TM.",
+          "Nhóm 2 (nguy cơ ESBL/MRSA): Carbapenem nhóm I (Ertapenem) hoặc BL/BLI TM ± Glycopeptide nếu nghi MRSA.",
+          "Nhóm 3 (ICU, thủ thuật xâm lấn, qSOFA ≥2/Sepsis): Carbapenem nhóm II (Meropenem/Imipenem) hoặc Pip-tazo ± Aminoglycoside/FQ + Vancomycin/Teicoplanin (hoặc Linezolid/Daptomycin nếu nghi VRE) + Polymyxin/BL-BLI mới nếu nghi CRE/CRAB/CRPA; cân nhắc kháng nấm."
+        ]
+      },
+      {
+        "source": "Bộ Y tế – QĐ 708/QĐ-BYT",
+        "year": 2015,
+        "outdatedWarning": true,
+        "outdatedNote": "Tài liệu 2015 chưa cập nhật các BL-BLI thế hệ mới (ceftazidime-avibactam, aztreonam-avibactam...) và nguyên tắc TDM Vancomycin theo AUC/MIC.",
+        "docId": "VN_BYT_QD708_2015_Huong_dan_su_dung_khang_sinh",
+        "searchAnchor": "NHIỄM KHUẨN HUYẾT VÀ SỐC NHIỄM KHUẨN",
+        "regimens": [
+          "Nghi S. aureus: MSSA → Oxacillin, Cloxacillin, Cefazolin; MRSA → Vancomycin, Teicoplanin hoặc Daptomycin.",
+          "Giảm bạch cầu hạt (<0,5 x 10⁹/L): Phối hợp Carbapenem hoặc Pip-tazo với Quinolon hoặc Aminoglycoside."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "iai",
+    "name": "Nhiễm khuẩn ổ bụng (IAI) & Dịch báng (SBP)",
+    "shortName": "Nhiễm khuẩn ổ bụng",
+    "category": "Tiêu hóa / Ổ bụng",
+    "summary": "Bao gồm viêm phúc mạc tiên phát (SBP trên bệnh nhân xơ gan cổ trướng), viêm phúc mạc thứ phát/thì ba, nhiễm khuẩn đường mật và áp xe ổ bụng — kiểm soát ổ nhiễm ngoại khoa/dẫn lưu là yếu tố sống còn.",
+    "drugLinks": ["cefotaxime", "ceftriaxone", "metronidazole", "amoxicillin-clavulanate", "ertapenem", "meropenem", "imipenem-cilastatin", "piperacillin-tazobactam", "ciprofloxacin", "tigecycline", "eravacycline", "vancomycin"],
+    "guidelines": [
+      {
+        "source": "VNACCM 2020 (Phân tầng nguy cơ IAI)",
+        "year": 2020,
+        "outdatedWarning": false,
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh",
+        "searchAnchor": "NHIỄM KHUẨN Ổ BỤNG",
+        "regimens": [
+          "Nhóm 1 (Nguy cơ thấp, cộng đồng, qSOFA=0): BL/BLI (Amox-clav, Amp-sul), Cephalosporin 1–2 + Metronidazole, hoặc FQ + Metronidazole. Nếu vùng có ESBL cộng đồng ≥20% trong viêm phúc mạc thứ phát: cân nhắc Ertapenem.",
+          "Nhóm 2 (Nguy cơ trung bình, tái phát/biến chứng): Carbapenem nhóm I (Ertapenem 1 g/24h) hoặc BL/BLI TM ± Glycopeptide nếu nghi MRSA.",
+          "Nhóm 3 (Nguy cơ cao, viêm phúc mạc hậu phẫu/thì ba, suy giảm miễn dịch): Carbapenem nhóm II (Meropenem/Imipenem) hoặc Pip-tazo ± Aminoglycoside/FQ; cân nhắc Polymyxin/BL-BLI mới nếu CRE/CRAB/CRPA; cân nhắc thuốc kháng nấm (Candida) trong viêm phúc mạc hậu phẫu/thì ba."
+        ]
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "outdatedWarning": false,
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh",
+        "searchAnchor": "ĐIỀU TRỊ NHIỄM KHUẨN DỊCH BÁNG",
+        "regimens": [
+          "Có hướng dẫn riêng cho Nhiễm khuẩn dịch báng (SBP) dựa trên chọc dò dịch màng bụng (BCĐNTT ≥250/mm³) và phân biệt SBP cộng đồng vs bệnh viện.",
+          "Ghi nhận: Tigecycline và Eravacycline đạt nồng độ tốt trong mô mềm/ổ bụng nên có thể dùng làm lựa chọn thay thế cho CRE/CRAB ổ bụng (ngoại trừ trường hợp kèm nhiễm khuẩn huyết)."
+        ]
+      },
+      {
+        "source": "Bộ Y tế – QĐ 708/QĐ-BYT",
+        "year": 2015,
+        "outdatedWarning": true,
+        "outdatedNote": "Tài liệu năm 2015 — cần đối chiếu tỷ lệ E. coli kháng ciprofloxacin và sinh ESBL hiện tại trước khi chọn FQ kinh nghiệm.",
+        "docId": "VN_BYT_QD708_2015_Huong_dan_su_dung_khang_sinh",
+        "searchAnchor": "VIÊM PHÚC MẠC",
+        "regimens": [
+          "Viêm phúc mạc (Bảng II.18): Ceftriaxon 1–2 g/12–24h hoặc Cefotaxim 1–2 g/6–8h (+ Metronidazol 500 mg/8–12h nếu VPM thứ phát), hoặc Ertapenem 1 g/24h, Pip-tazo 4,5 g/8h, Imipenem 500 mg/6h, Meropenem 1 g/8h."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ssti",
+    "name": "Nhiễm khuẩn da & mô mềm (SSTI)",
+    "shortName": "Da & Mô mềm",
+    "category": "Da – Mô mềm",
+    "summary": "Tác nhân phổ biến là liên cầu nhóm A/B và tụ cầu vàng (MSSA/MRSA); ở bệnh nhân đái tháo đường, chấn thương bẩn hoặc bệnh viện cần lưu ý Gram âm, kỵ khí và Burkholderia pseudomallei (Whitmore).",
+    "drugLinks": ["cefazolin", "cefuroxime", "amoxicillin-clavulanate", "vancomycin", "teicoplanin", "linezolid", "daptomycin", "piperacillin-tazobactam", "meropenem", "tigecycline", "ceftazidime"],
+    "guidelines": [
+      {
+        "source": "VNACCM 2020 (Phân tầng nguy cơ SSTI)",
+        "year": 2020,
+        "outdatedWarning": false,
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh",
+        "searchAnchor": "NHIỄM KHUẨN DA",
+        "regimens": [
+          "Nhóm 1 (Nguy cơ thấp, MSSA/Streptococcus): BL/BLI uống, Cephalosporin thế hệ 1–2 (Cefazolin/Cefuroxime), Lincosamide (Clindamycin).",
+          "Nhóm 2 (Nguy cơ trung bình, đái tháo đường/suy thận/y tế 90 ngày — chú ý MRSA, ESBL, kỵ khí, B. pseudomallei): BL/BLI TM, Cephalosporin thế hệ 3 hoặc Ertapenem; thêm Glycopeptide (Vancomycin/Teicoplanin) nếu nghi MRSA.",
+          "Nhóm 3 (Nguy cơ cao, bỏng, vết thương phức tạp, nằm viện dài — nguy cơ MRSA/VRE/Pseudomonas/CRE/CRAB): Vancomycin/Daptomycin (hoặc Linezolid nếu nghi VRE) + Meropenem/Imipenem/Pip-tazo ± Aminoglycoside/FQ (hoặc Polymyxin nếu nghi XDR)."
+        ]
+      },
+      {
+        "source": "Bộ Y tế – QĐ 708/QĐ-BYT",
+        "year": 2015,
+        "outdatedWarning": true,
+        "outdatedNote": "Tài liệu năm 2015 — lưu ý tỷ lệ MRSA cộng đồng và bệnh viện gia tăng tại nhiều địa phương.",
+        "docId": "VN_BYT_QD708_2015_Huong_dan_su_dung_khang_sinh",
+        "searchAnchor": "VIÊM MÔ BÀO",
+        "regimens": [
+          "Viêm mô bào: Kháng sinh sớm đường tiêm/uống hướng liên cầu và tụ cầu (Oxacillin/Cloxacillin, Cefazolin, Amox-clav, Clindamycin; thêm Vancomycin nếu nghi MRSA hoặc diễn tiến hoại tử nặng)."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meningitis",
+    "name": "Viêm màng não nhiễm khuẩn cấp (Meningitis)",
+    "shortName": "Viêm màng não",
+    "category": "Thần kinh trung ương",
+    "summary": "Cấp cứu tối khẩn cấp — truyền kháng sinh đường tĩnh mạch càng sớm càng tốt (lý tưởng trong vòng 1 giờ). WHO 2025 cập nhật nhiều thay đổi quan trọng về ngưỡng tuổi Listeria (>60 tuổi), vai trò Vancomycin và rút ngắn thời gian điều trị khi hồi phục.",
+    "drugLinks": ["ceftriaxone", "cefotaxime", "vancomycin", "meropenem", "gentamicin", "ciprofloxacin"],
+    "guidelines": [
+      {
+        "source": "WHO Guidelines on Meningitis (Cập nhật 04/2025)",
+        "year": 2025,
+        "outdatedWarning": false,
+        "docId": "WHO_AWaRe_Update_Meningitis_2025",
+        "searchAnchor": "Treatment",
+        "regimens": [
+          "Khởi trị kinh nghiệm đầu tay (trẻ lớn & người lớn): Ceftriaxone IV (2 g mỗi 12h) HOẶC Cefotaxime IV (2 g mỗi 4–6h), lý tưởng trong 1 giờ. (Trong dịch não mô cầu hoặc phế cầu ưu tiên Ceftriaxone).",
+          "Nguy cơ Listeria monocytogenes (CẬP NHẬT 2025: người >60 tuổi hoặc suy giảm miễn dịch): Thêm Ampicillin hoặc Amoxicillin IV vào phác đồ ban đầu.",
+          "Vùng tỷ lệ cao S. pneumoniae kháng penicillin hoặc cephalosporin thế hệ 3: Thêm Vancomycin IV vào phác đồ ban đầu (hoặc Rifampicin thay thế).",
+          "Thời gian điều trị kinh nghiệm (khi không tìm được tác nhân, ngoài vụ dịch): Giảm xuống 7 ngày nếu người bệnh đã hồi phục lâm sàng (trước đây 10 ngày). Vụ dịch não mô cầu: Ceftriaxone 5 ngày; vụ dịch phế cầu: 10 ngày.",
+          "Điều trị theo căn nguyên: S. pneumoniae kháng cephalosporin → Vancomycin + Ceftriaxone/Cefotaxime (± Rifampicin) 10–14 ngày; N. meningitidis → 5–7 ngày; H. influenzae → 7–10 ngày; S. agalactiae → 14–21 ngày; Listeria → Penicillin G/Ampicillin 21 ngày.",
+          "Corticosteroid (không phải HIV tiến triển, ngoài vụ dịch não mô cầu): Dexamethasone (hoặc hydrocortisone/methylprednisolone) tiêm cùng liều kháng sinh đầu tiên, dùng tối đa 4 ngày nếu vẫn nghi vi khuẩn hoặc phân lập được S. pneumoniae / H. influenzae."
+        ]
+      },
+      {
+        "source": "Bộ Y tế – QĐ 708/QĐ-BYT (Bảng II.19)",
+        "year": 2015,
+        "outdatedWarning": true,
+        "outdatedNote": "Tài liệu 2015 đặt mốc nguy cơ Listeria ở người >50 tuổi (WHO 2025 nâng lên >60 tuổi) và chưa cập nhật rút ngắn phác đồ kinh nghiệm 7 ngày.",
+        "docId": "VN_BYT_QD708_2015_Huong_dan_su_dung_khang_sinh",
+        "searchAnchor": "Bảng II.19",
+        "regimens": [
+          "0–4 tuần tuổi: Cefotaxime + Ampicillin (thay thế Ampicillin + Aminoglycoside).",
+          "1–3 tháng tuổi: Ampicillin + Ceftriaxone/Cefotaxime (hoặc Vancomycin + Ceftriaxone/Cefotaxime).",
+          "3 tháng–50 tuổi: Ceftriaxone hoặc Cefotaxime (thay thế thêm Vancomycin).",
+          ">50 tuổi / Suy giảm miễn dịch: Ampicillin + Ceftriaxone/Cefotaxime hoặc Ceftazidime (+ Vancomycin).",
+          "Chấn thương sọ não / phẫu thuật / dò DNT: Ceftazidime + Vancomycin (thay thế Meropenem + Vancomycin)."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pediatrics-neonatal",
+    "name": "Nhiễm khuẩn Trẻ em & Sơ sinh (0–59 ngày & ≤10 tuổi)",
+    "shortName": "Nhi khoa & Sơ sinh",
+    "category": "Nhi khoa",
+    "summary": "Cập nhật hướng dẫn WHO tháng 12/2024 cho nhiễm khuẩn nặng ở trẻ nhũ nhi 0–59 ngày tuổi (mở rộng từ mốc 0–28 ngày), viêm phổi và tiêu chảy ở trẻ đến 10 tuổi, kết hợp phác đồ Bệnh viện Bệnh Nhiệt đới.",
+    "drugLinks": ["gentamicin", "amikacin", "cefotaxime", "ceftriaxone", "ciprofloxacin", "azithromycin", "meropenem", "ampicillin-sulbactam"],
+    "guidelines": [
+      {
+        "source": "WHO Guidelines for Infants 0–59 days & Children ≤10 yrs (12/2024)",
+        "year": 2024,
+        "outdatedWarning": false,
+        "docId": "WHO_AWaRe_Update_Children_2024",
+        "searchAnchor": "Table 2. Serious bacterial infections",
+        "regimens": [
+          "Nhiễm khuẩn huyết nghi ngờ (trẻ 0–59 ngày tại bệnh viện): Tuần đầu sau sinh → Ampicillin 50 mg/kg q12h IM/IV + Gentamicin 5 mg/kg q24h IM/IV; Sau tuần đầu → Ampicillin 50 mg/kg q8h + Gentamicin 7,5 mg/kg q24h. Kéo dài ÍT NHẤT 10 ngày (tăng từ 7 ngày).",
+          "Nghi nhiễm khuẩn huyết do tụ cầu (0–59 ngày): Cloxacillin 50 mg/kg (q12h tuần đầu / q8h sau tuần đầu) + Gentamicin (5 → 7,5 mg/kg q24h) ít nhất 10 ngày.",
+          "Viêm phổi sơ sinh 0–59 ngày: Ampicillin + Gentamicin (cùng liều trên) ít nhất 7 ngày (tăng từ 5 ngày); nếu nghi tụ cầu dùng Cloxacillin + Gentamicin ít nhất 7 ngày.",
+          "Viêm màng não sơ sinh 0–59 ngày: Ampicillin hoặc Cefotaxime hoặc Ceftriaxone + Gentamicin ít nhất 3 tuần.",
+          "Tiêu chảy ở trẻ ≤10 tuổi: Tiêu chảy phân nước cấp → KHÔNG dùng kháng sinh, KHÔNG dùng probiotic; bù nước ORS áp lực thẩm thấu thấp + Kẽm 5 mg/ngày x 10–14 ngày (giảm từ 10–20 mg). Tiêu chảy có máu trong phân → Kháng sinh ngay: hàng 1 Ciprofloxacin 15 mg/kg q12h PO x 3 ngày; hàng 2 Azithromycin 10 mg/kg q24h PO x 4 ngày hoặc Cefixime 10 mg/kg q24h x 5 ngày hoặc Ceftriaxone 80 mg/kg/ngày x 3 ngày."
+        ]
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM & VNACCM 2020",
+        "year": 2020,
+        "outdatedWarning": false,
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh",
+        "searchAnchor": "HƯỚNG DẪN SỬ DỤNG KHÁNG SINH TRẺ EM",
+        "regimens": [
+          "Sổ tay BVBND có 4 nhóm hướng dẫn riêng cho trẻ em: Viêm phổi, Nhiễm khuẩn huyết, Da–mô mềm và Tiết niệu.",
+          "VNACCM 2020 (Trang 16–20) cung cấp bảng liều chi tiết cho trẻ sơ sinh và trẻ em theo mg/kg cho hầu hết các beta-lactam, vancomycin, teicoplanin, linezolid và colistin."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sti",
+    "name": "Nhiễm khuẩn lây truyền qua đường tình dục (STI)",
+    "shortName": "Bệnh lây truyền (STI)",
+    "category": "Da liễu / Sản phụ khoa",
+    "summary": "WHO tháng 7/2024 cập nhật phác đồ mới đối phó tình trạng gia tăng MIC kháng thuốc của lậu cầu (nâng liều Ceftriaxone lên 1 g IM đơn trị) và ưu tiên Doxycycline 7 ngày cho Chlamydia.",
+    "drugLinks": ["ceftriaxone", "azithromycin", "doxycycline", "metronidazole", "gentamicin"],
+    "guidelines": [
+      {
+        "source": "WHO STI Guidelines Update (07/2024)",
+        "year": 2024,
+        "outdatedWarning": false,
+        "docId": "WHO_AWaRe_Update_STI_2024",
+        "searchAnchor": "Table 1. Gonococcal infection",
+        "regimens": [
+          "Bệnh lậu (N. gonorrhoeae): ĐẦU TAY MỚI → Ceftriaxone 1 g IM liều duy nhất (đơn trị liệu, nâng từ 250 mg do tăng MIC). Hàng 2 (khi không dùng được ceftriaxone): Cefixime 800 mg PO (kèm xét nghiệm khỏi bệnh; hoặc phối hợp Azithromycin 2 g PO nếu không xét nghiệm lại được hoặc lậu hầu họng). Dị ứng/kháng cephalosporin: Spectinomycin 2 g IM + Azithromycin 2 g PO hoặc Gentamicin 240 mg IM + Azithromycin 2 g PO.",
+          "Chlamydia trachomatis (sinh dục/hậu môn/họng): ĐẦU TAY (trừ thai kỳ/cho con bú) → Doxycycline 100 mg PO mỗi 12h x 7 ngày. Hàng 2 (hoặc phụ nữ có thai/cho con bú, lo ngại tuân thủ): Azithromycin 1 g PO liều duy nhất.",
+          "Giang mai trong thai kỳ: Giai đoạn sớm → Benzathine penicillin G 2,4 triệu đơn vị IM 1 liều (thay thế Procaine penicillin 1,2 triệu đv IM/24h x 10 ngày, hoặc Ceftriaxone 1 g IM/24h x 10–14 ngày). Giai đoạn muộn/không rõ → Benzathine penicillin G 2,4 triệu đv IM mỗi tuần x 3 tuần liên tiếp.",
+          "Trichomonas vaginalis: ĐẦU TAY MỚI → Metronidazole 400 mg hoặc 500 mg PO mỗi 12h x 7 ngày (hạn chế phác đồ liều đơn 2 g trừ khi lo ngại tuân thủ)."
+        ]
+      },
+      {
+        "source": "Bộ Y tế – QĐ 708/QĐ-BYT",
+        "year": 2015,
+        "outdatedWarning": true,
+        "outdatedNote": "Tài liệu năm 2015 dùng liều Ceftriaxone 500 mg phối hợp Azithromycin/Doxycycline cho lậu cầu; hiện nay WHO 2024 đã nâng Ceftriaxone lên 1 g IM do mức độ kháng cephalosporin tăng.",
+        "docId": "VN_BYT_QD708_2015_Huong_dan_su_dung_khang_sinh",
+        "searchAnchor": "Nguyên nhân do N. gonorrhoeae",
+        "regimens": [
+          "Lậu cầu: Ceftriaxon 500 mg TM liều duy nhất + Azithromycin 1 g hoặc Doxycyclin 100 mg/12h x 10 ngày.",
+          "Chlamydia: Doxycyclin 100 mg/12h x 10 ngày hoặc Azithromycin 1 g liều duy nhất.",
+          "M. genitalium: Azithromycin 250 mg/24h x 5 ngày hoặc Doxycyclin 100 mg/12h x 7 ngày; thất bại dùng Moxifloxacin 400 mg/24h x 10 ngày."
+        ]
+      }
+    ]
+  }
+]

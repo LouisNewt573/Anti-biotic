@@ -1,0 +1,268 @@
+[
+  {
+    "id": "esbl-e",
+    "name": "ESBL-E (Enterobacterales sinh men phổ rộng)",
+    "shortName": "ESBL-E",
+    "gram": "Gram âm",
+    "species": "Escherichia coli, Klebsiella pneumoniae, Klebsiella oxytoca, Proteus mirabilis",
+    "summary": "Sinh beta-lactamase phổ rộng (CTX-M, biến thể TEM/SHV) bất hoạt penicillin, cephalosporin và aztreonam; vẫn nhạy với carbapenem. Theo IDSA 2026, E. coli / K. pneumoniae / K. oxytoca có MIC ceftriaxone ≥4 µg/mL được coi là dấu hiệu nghi ngờ sinh ESBL.",
+    "drugLinks": ["nitrofurantoin", "tmp-smx", "pivmecillinam", "gepotidacin", "sulopenem", "fosfomycin", "ertapenem", "meropenem", "imipenem-cilastatin", "cefepime-enmetazobactam", "ciprofloxacin", "levofloxacin", "amikacin"],
+    "guidelines": [
+      {
+        "source": "IDSA 2026 AMR Guidance",
+        "year": 2026,
+        "docId": "IDSA_2026_AMR_Guidance",
+        "searchAnchor": "Section 1: Extended-spectrum",
+        "highlights": [
+          "Mới 2026: Ngưỡng nghi ngờ ESBL điều chỉnh thành ceftriaxone MIC ≥4 µg/mL.",
+          "Viêm bàng quang không biến chứng (uUTI): Ưu tiên Aminoglycoside liều duy nhất, Gepotidacin, Nitrofurantoin, Pivmecillinam, Sulopenem, hoặc TMP-SMX. Thay thế: Fosfomycin uống (chỉ cho E. coli). Tránh Amoxicillin-clavulanate và Doxycycline.",
+          "cUTI / Viêm đài bể thận: Ưu tiên TMP-SMX, Ciprofloxacin hoặc Levofloxacin (nếu còn nhạy); Ertapenem, Meropenem, Imipenem hoặc Cefepime-enmetazobactam khi kháng hoặc không dung nạp. Thay thế: Fosfomycin IV, Aminoglycoside, hoặc Piperacillin-tazobactam.",
+          "Nhiễm khuẩn ngoài đường tiểu (nhiễm khuẩn huyết, viêm phổi...): Ưu tiên Ertapenem, Meropenem hoặc Imipenem (ưu tiên Meropenem/Imipenem nếu bệnh nhân hồi sức nặng hoặc giảm albumin máu). Thay thế: Cefepime-enmetazobactam. Có thể xuống thang uống Ciprofloxacin/Levofloxacin/TMP-SMX khi ổn định và còn nhạy.",
+          "Tránh Cefepime cho cUTI/nhiễm khuẩn ngoài đường tiểu do ESBL-E kể cả khi in vitro nhạy. Không dùng Cefoxitin/Cephamycin."
+        ]
+      },
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh",
+        "searchAnchor": "Enterobacteriaceae sinh ESBL",
+        "highlights": [
+          "Ở bệnh nhân nguy cơ trung bình (Nhóm 2) hoặc vùng dịch tễ ESBL cộng đồng ≥20% (như viêm thận bể thận cấp, viêm phúc mạc thứ phát): ưu tiên Carbapenem nhóm I (Ertapenem) không có hoạt tính trên Pseudomonas.",
+          "Nếu bệnh cảnh nặng/ICU hoặc nguy cơ nhiễm kèm Pseudomonas/Acinetobacter (Nhóm 3): dùng Carbapenem nhóm II (Meropenem, Imipenem, Doripenem)."
+        ]
+      }
+    ],
+    "avoidNotes": "Ưu tiên tiết kiệm Ceftazidime-avibactam, Meropenem-vaborbactam, Imipenem-relebactam, Aztreonam-avibactam, Cefiderocol để dành cho vi khuẩn kháng Carbapenem (CRE)."
+  },
+  {
+    "id": "ampc-e",
+    "name": "AmpC-E (Enterobacterales sinh AmpC cảm ứng)",
+    "shortName": "AmpC-E",
+    "gram": "Gram âm",
+    "species": "Enterobacter cloacae complex, Klebsiella aerogenes, Citrobacter freundii, Hafnia alvei (mới bổ sung 2026)",
+    "summary": "Mang gen ampC trên nhiễm sắc thể có khả năng cảm ứng tăng biểu hiện mạnh khi tiếp xúc với một số beta-lactam (như ceftriaxone, cefotaxime, ceftazidime, pip-tazo), dẫn đến thất bại điều trị dù kết quả kháng sinh đồ ban đầu còn nhạy.",
+    "drugLinks": ["cefepime", "meropenem", "imipenem-cilastatin", "ertapenem", "ciprofloxacin", "levofloxacin", "tmp-smx", "gepotidacin", "pivmecillinam", "sulopenem", "cefepime-enmetazobactam"],
+    "guidelines": [
+      {
+        "source": "IDSA 2026 AMR Guidance",
+        "year": 2026,
+        "docId": "IDSA_2026_AMR_Guidance",
+        "searchAnchor": "Section 2: AmpC",
+        "highlights": [
+          "Mới 2026: Bổ sung Hafnia alvei vào nhóm nguy cơ trung bình sinh AmpC có ý nghĩa lâm sàng (cùng E. cloacae complex, K. aerogenes, C. freundii).",
+          "Nhiễm khuẩn xâm lấn: Ưu tiên Cefepime nếu MIC ≤8 µg/mL (truyền kéo dài 3h khi MIC 4–8 µg/mL) hoặc Carbapenem (Meropenem/Imipenem/Ertapenem) nếu cefepime không nhạy/không phù hợp.",
+          "KHÔNG khuyến cáo Ceftriaxone, Cefotaxime, Ceftazidime hoặc Piperacillin-tazobactam cho nhiễm khuẩn xâm lấn do AmpC-E. Tuy nhiên (mới 2026): với nhiễm khuẩn KHÔNG nặng đã khởi trị ceftriaxone kinh nghiệm, kiểm soát tốt ổ nhiễm và lâm sàng cải thiện rõ, có thể cân nhắc tiếp tục hoàn thành liệu trình ceftriaxone.",
+          "Các thuốc không phải beta-lactam (TMP-SMX, Ciprofloxacin, Levofloxacin) vẫn hiệu quả nếu còn nhạy. KHÔNG dùng Ceftolozane-tazobactam cho AmpC-E."
+        ]
+      }
+    ],
+    "avoidNotes": "Cần phân biệt rõ nhóm nguy cơ trung bình cảm ứng AmpC (E. cloacae, K. aerogenes, C. freundii, H. alvei) để tránh dùng cephalosporin thế hệ 3 hoặc pip-tazo trong nhiễm khuẩn nặng."
+  },
+  {
+    "id": "cre",
+    "name": "CRE (Enterobacterales kháng Carbapenem)",
+    "shortName": "CRE",
+    "gram": "Gram âm (Siêu kháng)",
+    "species": "Klebsiella pneumoniae, E. coli, Enterobacter spp. đề kháng Imipenem/Meropenem/Ertapenem",
+    "summary": "Lựa chọn kháng sinh phụ thuộc quyết định vào cơ chế kháng thuốc: không sinh carbapenemase, sinh KPC (nhóm A), sinh NDM/VIM/IMP (metallo-beta-lactamase nhóm B), hay sinh OXA-48-like (nhóm D).",
+    "drugLinks": ["aztreonam-avibactam", "ceftazidime-avibactam", "aztreonam", "meropenem-vaborbactam", "imipenem-cilastatin-relebactam", "cefiderocol", "meropenem", "tigecycline", "eravacycline", "colistin", "polymyxin-b", "fosfomycin", "ciprofloxacin", "levofloxacin", "tmp-smx", "amikacin"],
+    "guidelines": [
+      {
+        "source": "IDSA 2026 AMR Guidance",
+        "year": 2026,
+        "docId": "IDSA_2026_AMR_Guidance",
+        "searchAnchor": "Section 3: Carbapenem-Resistant Enterobacterales",
+        "highlights": [
+          "CRE không sinh carbapenemase (chỉ kháng ertapenem, còn nhạy meropenem/imipenem MIC ≤1 µg/mL): Truyền kéo dài Meropenem hoặc Imipenem. Nếu kháng mọi carbapenem: ưu tiên Aztreonam-avibactam, Ceftazidime-avibactam, Imipenem-relebactam, hoặc Meropenem-vaborbactam.",
+          "CRE sinh KPC: Ưu tiên Ceftazidime-avibactam, Imipenem-relebactam, hoặc Meropenem-vaborbactam (tỷ lệ kháng phát sinh với KPC của imipenem-relebactam và meropenem-vaborbactam <3%, thấp hơn ceftazidime-avibactam ~10%). Thay thế: Aztreonam-avibactam, Cefiderocol.",
+          "CRE sinh NDM / MBL (rất phổ biến tại Việt Nam): Ưu tiên Aztreonam-avibactam (hơi ưu tiên hơn phối hợp) hoặc Cefiderocol. Nếu chưa có aztreonam-avibactam: dùng Ceftazidime-avibactam 2,5 g + Aztreonam 2 g mỗi 8h truyền đồng thời qua Y-site trong 3 giờ.",
+          "CRE sinh OXA-48-like: Ưu tiên Ceftazidime-avibactam. Thay thế: Aztreonam-avibactam, Cefiderocol.",
+          "Tigecycline (liều cao 200 mg → 100 mg/12h) và Eravacycline là lựa chọn thay thế cho nhiễm khuẩn ngoài đường máu và ngoài đường tiết niệu. Không khuyến cáo phối hợp đa trị thường quy nếu đã nhạy với beta-lactam mới."
+        ]
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh",
+        "searchAnchor": "1. Trực khuẩn Gram âm đường ruột đề kháng Carbapenem",
+        "highlights": [
+          "uUTI / cUTI còn nhạy: Cân nhắc Nitrofurantoin, TMP-SMX, Ciprofloxacin, Levofloxacin, Aminoglycoside, Fosfomycin uống (uUTI), hoặc Carbapenem.",
+          "Nhiễm khuẩn ngoài đường tiểu: Nếu còn nhạy Meropenem/Imipenem (ưu tiên tại ICU/giảm albumin), xuống thang uống khi cải thiện.",
+          "Khi kháng tất cả carbapenem: chọn Ceftazidime-avibactam (± Aztreonam nếu NDM), Meropenem-vaborbactam, Imipenem-relebactam, Cefiderocol tùy KSĐ/kiểu gen. Truyền kéo dài ≥3–4h.",
+          "Colistin là lựa chọn cuối cùng vì nguy cơ độc thận; Fosfomycin IV (24 g/ngày truyền kéo dài glucose 5%) hoặc Tigecyclin liều cao dùng khi phù hợp."
+        ]
+      },
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh",
+        "searchAnchor": "CRE",
+        "highlights": [
+          "Khi nghi ngờ CRE ở bệnh nhân nguy cơ cao (Nhóm 3): cân nhắc Polymyxin (Colistin/Polymyxin B) đơn trị hoặc phối hợp nếu chưa tiếp cận được beta-lactam/BLI thế hệ mới."
+        ]
+      }
+    ],
+    "avoidNotes": "Tại Việt Nam tỷ lệ CRE mang gen NDM và OXA-48 rất cao: tuyệt đối không dùng đơn độc ceftazidime-avibactam cho chủng sinh NDM mà phải phối hợp aztreonam (hoặc dùng aztreonam-avibactam / cefiderocol)."
+  },
+  {
+    "id": "dtr-pa",
+    "name": "DTR P. aeruginosa (Trực khuẩn mủ xanh khó trị)",
+    "shortName": "DTR-PA",
+    "gram": "Gram âm không lên men",
+    "species": "Pseudomonas aeruginosa không nhạy cảm với tất cả thuốc truyền thống (pip-tazo, ceftazidim, cefepim, aztreonam, meropenem, imipenem, ciprofloxacin, levofloxacin)",
+    "summary": "Nhiễm khuẩn do P. aeruginosa đề kháng hầu hết các beta-lactam và fluoroquinolone kinh điển. Cần lưu ý tỷ lệ xuất hiện kháng thuốc ngay trong quá trình điều trị (~20%) với các beta-lactam mới.",
+    "drugLinks": ["ceftolozane-tazobactam", "ceftazidime-avibactam", "imipenem-cilastatin-relebactam", "cefiderocol", "tobramycin", "amikacin", "colistin", "polymyxin-b"],
+    "guidelines": [
+      {
+        "source": "IDSA 2026 AMR Guidance",
+        "year": 2026,
+        "docId": "IDSA_2026_AMR_Guidance",
+        "searchAnchor": "Section 4:",
+        "highlights": [
+          "Nếu còn nhạy cả beta-lactam không phải carbapenem (cefepime, ceftazidime, pip-tazo, aztreonam) lẫn carbapenem: ưu tiên beta-lactam không carbapenem liều cao truyền kéo dài.",
+          "cUTI do DTR P. aeruginosa: Ưu tiên Cefiderocol, Ceftazidime-avibactam, Ceftolozane-tazobactam, hoặc Imipenem-relebactam. Thay thế: Amikacin hoặc Tobramycin 1 lần/ngày.",
+          "Nhiễm khuẩn ngoài đường tiểu: Ưu tiên Ceftolozane-tazobactam (ưu tiên hàng đầu trong VIÊM PHỔI), Ceftazidime-avibactam, hoặc Imipenem-relebactam. Thay thế: Cefiderocol.",
+          "Nếu chủng DTR P. aeruginosa sinh carbapenemase: KPC dùng Cefiderocol / Ceftazidime-avibactam / Imipenem-relebactam; sinh MBL (NDM/VIM/IMP) ưu tiên Cefiderocol.",
+          "Không khuyến cáo phối hợp thuốc thường quy khi đã nhạy với một trong các beta-lactam mới trên; không ưu tiên kháng sinh khí dung thường quy."
+        ]
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh",
+        "searchAnchor": "2. Pseudomonas aeruginosa",
+        "highlights": [
+          "Đơn trị liệu ưu tiên theo thứ tự: Ceftolozane-tazobactam, Ceftazidime-avibactam (nếu đã dùng 1 trong 2 loại thất bại thì không đổi qua lại giữa 2 thuốc này). Thay thế: Cefiderocol, Imipenem-relebactam.",
+          "Chỉ phối hợp thêm Aminoglycoside (Tobramycin, Amikacin) nếu sốc nhiễm khuẩn, nhiễm khuẩn huyết nặng, giảm bạch cầu hạt hoặc đề kháng nhóm ưu tiên.",
+          "Colistin/Polymyxin là lựa chọn cuối khi không có các thuốc mới."
+        ]
+      }
+    ],
+    "avoidNotes": "Cảnh giác mất nhạy cảm chéo khi chuyển đổi giữa ceftolozane-tazobactam, ceftazidime-avibactam và imipenem-relebactam (cùng nguy cơ chọn lọc đột biến AmpC/efflux ~20%)."
+  },
+  {
+    "id": "crab",
+    "name": "CRAB (Acinetobacter baumannii kháng Carbapenem)",
+    "shortName": "CRAB",
+    "gram": "Gram âm không lên men",
+    "species": "Acinetobacter baumannii complex đề kháng carbapenem",
+    "summary": "Thường gặp trong viêm phổi thở máy (VAP) và nhiễm khuẩn huyết tại ICU. Cần phân biệt rõ nhiễm khuẩn xâm lấn thực sự với tình trạng thường trú (colonization) trên ống nội khí quản.",
+    "drugLinks": ["sulbactam-durlobactam", "ampicillin-sulbactam", "meropenem", "imipenem-cilastatin", "cefiderocol", "minocycline", "polymyxin-b", "colistin", "tigecycline", "eravacycline", "cefoperazone-sulbactam"],
+    "guidelines": [
+      {
+        "source": "IDSA 2026 AMR Guidance",
+        "year": 2026,
+        "docId": "IDSA_2026_AMR_Guidance",
+        "searchAnchor": "Section 5: Carbapenem-resistant Acinetobacter",
+        "highlights": [
+          "Mới 2026 (Ưu tiên số 1 cho CRAB xâm lấn): Sulbactam-durlobactam phối hợp với Imipenem-cilastatin hoặc Meropenem.",
+          "Khi chưa có sẵn sulbactam-durlobactam: dùng Ampicillin-sulbactam liều cao (9 g sulbactam/ngày = 27 g ampicillin-sulbactam/ngày) phối hợp ít nhất 1 thuốc khác (Cefiderocol, Minocycline liều cao 200 mg/12h, hoặc Polymyxin B) làm liệu pháp bắc cầu.",
+          "Nếu kháng sulbactam-durlobactam (hoặc CRAB mang NDM): cân nhắc phối hợp 2 thuốc không sulbactam hoặc phối hợp sulbactam-durlobactam + cefiderocol.",
+          "Không khuyến cáo phối hợp rifamycin và không ưu tiên khí dung thường quy cho viêm phổi CRAB."
+        ]
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh",
+        "searchAnchor": "3. Acinetobacter baumannii đa kháng",
+        "highlights": [
+          "Nếu đề kháng hết nhóm đầu tay: Ưu tiên Sulbactam-durlobactam + Meropenem/Imipenem (nếu có); hoặc Ampicillin-sulbactam liều cao (27 g/ngày) phối hợp Polymyxin B / Minocycline / Tigecycline; thay thế phối hợp Cefiderocol.",
+          "Nếu kháng cả polymyxin/dẫn xuất tetracycline: Minocycline/Tigecycline/Eravacycline + Aminoglycoside.",
+          "Lưu ý quan trọng: Phác đồ Colistin + Meropenem liều cao truyền kéo dài >3h KHÔNG cho thấy hiệu quả vượt trội cho CRAB."
+        ]
+      }
+    ],
+    "avoidNotes": "Tại Việt Nam, nếu chưa sẵn có sulbactam-durlobactam, phác đồ thực tế phổ biến nhất là Ampicillin-sulbactam liều cao (9 g sulbactam/ngày) phối hợp Polymyxin B/Colistin hoặc Minocycline/Tigecycline liều cao."
+  },
+  {
+    "id": "s-maltophilia",
+    "name": "Stenotrophomonas maltophilia",
+    "shortName": "S. maltophilia",
+    "gram": "Gram âm không lên men",
+    "species": "Stenotrophomonas maltophilia (kháng tự nhiên carbapenem và ceftazidime)",
+    "summary": "Mang sẵn men L1 (metallo-beta-lactamase) và L2 (cephalosporinase) nội tại nên ĐỀ KHÁNG TỰ NHIÊN với mọi carbapenem và phần lớn beta-lactam cổ điển kể cả ceftazidime.",
+    "drugLinks": ["cefiderocol", "aztreonam-avibactam", "ceftazidime-avibactam", "aztreonam", "tmp-smx", "minocycline", "levofloxacin", "tigecycline"],
+    "guidelines": [
+      {
+        "source": "IDSA 2026 AMR Guidance",
+        "year": 2026,
+        "docId": "IDSA_2026_AMR_Guidance",
+        "searchAnchor": "Section 6:",
+        "highlights": [
+          "Thay đổi lớn 2026: Cefiderocol ĐƠN TRỊ LIỆU được xếp là lựa chọn ƯU TIÊN cho nhiễm khuẩn xâm lấn do S. maltophilia (dựa trên dữ liệu độ nhạy rất cao và mô hình động vật giảm bạch cầu hạt).",
+          "Lựa chọn thay thế: Aztreonam-avibactam (ưu tiên phối hợp thêm 1 thuốc khác), hoặc phác đồ phối hợp 2 thuốc từ nhóm TMP-SMX, Minocycline, Levofloxacin (hoặc Ceftazidime-avibactam + Aztreonam).",
+          "CHỐNG CHỈ ĐỊNH Ceftazidime vì men beta-lactamase nội tại của S. maltophilia thủy phân ceftazidime."
+        ]
+      },
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2026,
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh",
+        "searchAnchor": "4. Stenotrophomonas maltophilia",
+        "highlights": [
+          "Nhiễm khuẩn nhẹ, miễn dịch bình thường: Đơn trị TMP-SMX, Minocycline hoặc Levofloxacin (nếu kháng: Tigecycline hoặc Cefiderocol).",
+          "Nhiễm khuẩn trung bình–nặng hoặc suy giảm miễn dịch: Đa trị liệu (TMP-SMX + Minocycline/Levofloxacin/Cefiderocol; hoặc Minocycline/Tigecycline + Levofloxacin/Cefiderocol). Nếu kháng hết: Ceftazidime-avibactam + Aztreonam.",
+          "Không dùng Ceftazidime vì không hiệu quả."
+        ]
+      }
+    ],
+    "avoidNotes": "Khi cấy ra S. maltophilia từ đờm ở bệnh nhân thở máy không có dấu hiệu viêm phổi mới, cân nhắc kỹ giữa nhiễm khuẩn thực sự và thường trú (colonization)."
+  },
+  {
+    "id": "mrsa",
+    "name": "MRSA (Tụ cầu vàng kháng Methicillin)",
+    "shortName": "MRSA",
+    "gram": "Gram dương",
+    "species": "Staphylococcus aureus kháng oxacillin / cefoxitin (mang gen mecA)",
+    "summary": "Tác nhân hàng đầu gây nhiễm khuẩn da mô mềm, viêm phổi hoại tử, nhiễm khuẩn huyết, viêm nội tâm mạc và nhiễm khuẩn liên quan catheter.",
+    "drugLinks": ["vancomycin", "linezolid", "teicoplanin", "daptomycin", "tmp-smx", "doxycycline", "tigecycline"],
+    "guidelines": [
+      {
+        "source": "BV Bệnh Nhiệt đới TP.HCM (TDM 2023)",
+        "year": 2026,
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh",
+        "searchAnchor": "3. VANCOMYCIN",
+        "highlights": [
+          "Vancomycin là thuốc đầu tay đường tĩnh mạch nhưng bắt buộc theo dõi nồng độ thuốc trong máu (TDM) nhằm đạt AUC0–24/MIC = 400–600 mg·h/L trong vòng 24–48 giờ (nên dùng Bayesian 1–2 mẫu hoặc đỉnh + đáy).",
+          "Cân nhắc truyền liên tục Vancomycin (mục tiêu Css = 17–25 mg/L) nếu bệnh nhân có ARC (CrCL >130 mL/ph) hoặc không đạt AUC mục tiêu với liều ≥4 g/ngày."
+        ]
+      },
+      {
+        "source": "VNACCM 2020 & BYT QĐ 708/2015",
+        "year": 2020,
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh",
+        "searchAnchor": "MRSA",
+        "highlights": [
+          "Lựa chọn điều trị: Glycopeptide (Vancomycin, Teicoplanin), Oxazolidinone (Linezolid) hoặc Lipopeptide (Daptomycin).",
+          "Viêm phổi do MRSA: Ưu tiên Linezolid (thấm nhu mô phổi tốt hơn, ít độc thận) hoặc Vancomycin. TUYỆT ĐỐI KHÔNG dùng Daptomycin trong viêm phổi.",
+          "Nhiễm khuẩn huyết / Viêm nội tâm mạc / MSSA: Nếu kháng sinh đồ là MSSA, bắt buộc xuống thang sang Cefazolin hoặc Oxacillin/Cloxacillin (hiệu quả vượt trội hơn hẳn vancomycin)."
+        ]
+      }
+    ],
+    "avoidNotes": "Không dùng Daptomycin cho viêm phổi. Nếu kết quả vi sinh trả về MSSA, phải xuống thang ngay từ vancomycin về cefazolin hoặc oxacillin/cloxacillin."
+  },
+  {
+    "id": "vre",
+    "name": "VRE (Enterococcus kháng Vancomycin)",
+    "shortName": "VRE",
+    "gram": "Gram dương",
+    "species": "Enterococcus faecium, Enterococcus faecalis đề kháng vancomycin",
+    "summary": "Thường xuất hiện ở bệnh nhân ICU nằm viện kéo dài, dùng nhiều cephalosporin/vancomycin, ghép tạng hoặc giảm bạch cầu hạt.",
+    "drugLinks": ["linezolid", "daptomycin", "tigecycline", "eravacycline", "nitrofurantoin", "fosfomycin"],
+    "guidelines": [
+      {
+        "source": "VNACCM 2020",
+        "year": 2020,
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh",
+        "searchAnchor": "VRE",
+        "highlights": [
+          "Ở bệnh nhân nguy cơ cao (Nhóm 3) nghi ngờ VRE/VRSA: khuyến cáo sử dụng Oxazolidinone (Linezolid 600 mg IV/PO mỗi 12h) hoặc Lipopeptide (Daptomycin).",
+          "Nhiễm khuẩn huyết nặng do E. faecium kháng vancomycin: thường dùng Daptomycin liều cao (8–12 mg/kg/ngày) hoặc Linezolid.",
+          "Viêm bàng quang không biến chứng do VRE: cân nhắc Nitrofurantoin hoặc Fosfomycin uống (hoặc Ampicillin liều cao nếu vẫn còn nhạy)."
+        ]
+      }
+    ],
+    "avoidNotes": "Cephalosporin và TMP-SMX không có hiệu quả lâm sàng trên Enterococcus spp. Lưu ý Daptomycin không dùng cho viêm phổi."
+  }
+]

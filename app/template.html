@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hệ thống tra cứu kháng sinh offline (IDSA 2026, WHO AWaRe 2024-2025, Bộ Y tế QĐ 5631/2115 & 708, BV Bệnh Nhiệt đới TP.HCM, VNACCM 2020) kèm tính CrCl/eGFR và tìm kiếm toàn văn song ngữ." />
+  <title>Tra cứu Kháng sinh Lâm sàng — Offline (IDSA 2026 · WHO · Việt Nam)</title>
+  <style>
+/*__INLINE_CSS__*/
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">ABX</div>
+        <div>
+          <h1 class="brand-title">Tra cứu Kháng sinh Lâm sàng</h1>
+          <div class="brand-sub" id="header-meta-sub">IDSA 2026 · WHO 2024–2025 · BYT VN · BV Bệnh Nhiệt đới · VNACCM</div>
+        </div>
+      </div>
+
+      <div class="search-wrap" role="search">
+        <div class="search-input-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="global-search" type="search" placeholder="Tìm thuốc, vi khuẩn, bệnh lý, hoặc toàn văn..." autocomplete="off" aria-label="Tìm kiếm toàn hệ thống" />
+          <button id="global-search-clear" class="clear-btn" type="button" title="Xóa tìm kiếm" aria-label="Xóa">✕</button>
+          <span class="kbd-hint" aria-hidden="true">Ctrl+K</span>
+        </div>
+        <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="Gợi ý tìm kiếm nhanh"></div>
+      </div>
+
+      <div class="header-actions">
+        <button id="active-renal-chip" class="renal-chip" type="button" title="Bấm để chỉnh chỉ số thận">
+          <span id="active-renal-text">CrCl: --</span>
+          <span id="active-renal-clear" title="Bỏ áp dụng CrCl" aria-label="Bỏ áp dụng">✕</span>
+        </button>
+        <button id="bookmarks-btn" class="btn" type="button" title="Mục đã lưu">
+          ★ Đã lưu (<span id="bookmarks-count">0</span>)
+        </button>
+        <button id="theme-toggle" class="btn" type="button" title="Chuyển chế độ Sáng / Ca trực đêm">
+          🌙 Trực đêm
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Điều hướng chính">
+      <button class="tab-btn active" data-tab="drugs" id="tab-drugs" type="button">
+        Thuốc &amp; Liều dùng <span class="tab-count" id="count-drugs">0</span>
+      </button>
+      <button class="tab-btn" data-tab="pathogens" id="tab-pathogens" type="button">
+        Vi khuẩn đa kháng <span class="tab-count" id="count-pathogens">0</span>
+      </button>
+      <button class="tab-btn" data-tab="syndromes" id="tab-syndromes" type="button">
+        Bệnh lý &amp; Phác đồ <span class="tab-count" id="count-syndromes">0</span>
+      </button>
+      <button class="tab-btn" data-tab="calculator" id="tab-calculator" type="button">
+        Tính CrCl / eGFR
+      </button>
+      <button class="tab-btn" data-tab="search" id="tab-search" type="button">
+        Tìm kiếm &amp; Tài liệu gốc <span class="tab-count" id="count-docs">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="disclaimer-bar" id="disclaimer-bar">
+    <div class="disclaimer-inner">
+      <span>
+        <strong>Lưu ý y khoa:</strong> Công cụ tra cứu tham khảo tổng hợp từ các hướng dẫn quốc tế và Việt Nam. Luôn đối chiếu kháng sinh đồ nội viện, chức năng gan/thận thực tế và tình trạng lâm sàng người bệnh trước khi chỉ định.
+      </span>
+      <button id="dismiss-disclaimer" class="btn btn-sm" type="button">Ẩn</button>
+    </div>
+  </div>
+
+  <main class="app-main">
+    <!-- TAB 1: DRUGS -->
+    <section id="view-drugs" class="view-panel active" aria-labelledby="tab-drugs">
+      <div class="filter-bar">
+        <input id="drug-filter-input" class="filter-input" type="search" placeholder="Lọc nhanh tên thuốc (vd: meropenem, ceftazidim, vancomycin)..." />
+        <select id="drug-group-select" class="filter-select" aria-label="Nhóm dược lý">
+          <option value="">Tất cả nhóm thuốc</option>
+        </select>
+        <select id="drug-aware-select" class="filter-select" aria-label="Phân loại WHO AWaRe">
+          <option value="">WHO AWaRe: Tất cả</option>
+          <option value="Access">Access (Ưu tiên tiếp cận)</option>
+          <option value="Watch">Watch (Cần theo dõi)</option>
+          <option value="Reserve">Reserve (Dự trữ)</option>
+          <option value="Mới">Thuốc mới (FDA 2024–2025)</option>
+        </select>
+        <select id="drug-byt-select" class="filter-select" aria-label="Quản lý Bộ Y tế">
+          <option value="">BYT QĐ 5631/2115: Tất cả</option>
+          <option value="Nhóm 1">Nhóm 1 (Ưu tiên quản lý)</option>
+          <option value="Nhóm 2">Nhóm 2 (Theo dõi, giám sát)</option>
+        </select>
+        <button id="drug-renal-only" class="pill-toggle" type="button">Chỉ hiện thuốc có bảng chỉnh thận</button>
+      </div>
+
+      <div class="split-layout">
+        <aside class="list-pane">
+          <div class="list-pane-header" id="drugs-list-header">Danh sách kháng sinh</div>
+          <div class="list-scroll" id="drugs-list"></div>
+        </aside>
+        <article class="detail-pane" id="drug-detail"></article>
+      </div>
+    </section>
+
+    <!-- TAB 2: PATHOGENS -->
+    <section id="view-pathogens" class="view-panel" aria-labelledby="tab-pathogens">
+      <div class="filter-bar">
+        <input id="pathogen-filter-input" class="filter-input" type="search" placeholder="Lọc vi khuẩn (vd: CRE, NDM, ESBL, CRAB, MRSA)..." />
+      </div>
+      <div class="split-layout">
+        <aside class="list-pane">
+          <div class="list-pane-header">Tác nhân đa kháng trọng điểm</div>
+          <div class="list-scroll" id="pathogens-list"></div>
+        </aside>
+        <article class="detail-pane" id="pathogen-detail"></article>
+      </div>
+    </section>
+
+    <!-- TAB 3: SYNDROMES -->
+    <section id="view-syndromes" class="view-panel" aria-labelledby="tab-syndromes">
+      <div class="filter-bar">
+        <input id="syndrome-filter-input" class="filter-input" type="search" placeholder="Lọc bệnh lý (vd: viêm phổi, tiết niệu, màng não, trẻ em)..." />
+      </div>
+      <div class="split-layout">
+        <aside class="list-pane">
+          <div class="list-pane-header">Hội chứng &amp; Cơ quan</div>
+          <div class="list-scroll" id="syndromes-list"></div>
+        </aside>
+        <article class="detail-pane" id="syndrome-detail"></article>
+      </div>
+    </section>
+
+    <!-- TAB 4: CALCULATOR -->
+    <section id="view-calculator" class="view-panel" aria-labelledby="tab-calculator">
+      <div class="calc-grid">
+        <div class="card">
+          <h2 style="margin-top:0; font-size:18px;">Thông số bệnh nhân</h2>
+          <div class="form-row">
+            <label class="form-label" for="calc-age">Tuổi (năm)</label>
+            <input id="calc-age" class="form-control" type="number" min="18" max="120" value="65" />
+          </div>
+          <div class="form-row">
+            <span class="form-label">Giới tính</span>
+            <div class="segmented" role="group" aria-label="Giới tính">
+              <button type="button" id="sex-male" class="active" data-sex="M">Nam</button>
+              <button type="button" id="sex-female" data-sex="F">Nữ</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="calc-weight">Cân nặng thực tế ABW (kg)</label>
+            <input id="calc-weight" class="form-control" type="number" min="20" max="250" step="0.5" value="65" />
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="calc-height">Chiều cao (cm)</label>
+            <input id="calc-height" class="form-control" type="number" min="100" max="230" step="0.5" value="168" />
+          </div>
+          <div class="form-row">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <label class="form-label" for="calc-scr" style="margin:0;">Creatinin huyết thanh</label>
+              <div class="segmented" role="group" aria-label="Đơn vị creatinin">
+                <button type="button" id="unit-umol" class="active" data-unit="umol">µmol/L</button>
+                <button type="button" id="unit-mg" data-unit="mg">mg/dL</button>
+              </div>
+            </div>
+            <input id="calc-scr" class="form-control" type="number" min="1" max="2000" step="1" value="132.6" />
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+            <button id="apply-renal-btn" class="btn btn-primary" type="button">
+              Áp dụng CrCl vào bảng chỉnh liều
+            </button>
+            <button id="reset-renal-btn" class="btn" type="button">Đặt lại</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0; font-size:18px;">Kết quả tính toán &amp; Phân tầng chỉnh liều</h2>
+          <div id="calc-results"></div>
+          <div id="calc-quick-dosing" class="section-block"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FULL-TEXT SEARCH & DOC READER -->
+    <section id="view-search" class="view-panel" aria-labelledby="tab-search">
+      <div class="filter-bar">
+        <input id="ft-search-input" class="filter-input" style="max-width:460px;" type="search" placeholder="Nhập từ khóa tìm kiếm toàn văn (hỗ trợ không dấu &amp; đồng nghĩa Việt–Anh)..." />
+        <button id="ft-synonym-toggle" class="pill-toggle active" type="button">Mở rộng đồng nghĩa Việt ↔ Anh</button>
+        <button id="ft-search-btn" class="btn btn-primary" type="button">Tìm kiếm</button>
+        <button id="back-to-results-btn" class="btn" type="button" style="display:none;">← Quay lại danh sách tìm kiếm</button>
+      </div>
+      <div id="ft-synonym-bar" class="synonym-tags" style="margin-bottom:12px;"></div>
+
+      <div id="ft-search-mode" class="search-layout">
+        <aside class="doc-sidebar">
+          <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">Nguồn tài liệu</div>
+          <div id="doc-filter-list"></div>
+        </aside>
+        <div>
+          <div id="ft-status-bar" style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;"></div>
+          <div id="ft-results-list" class="search-results-list"></div>
+          <div style="margin-top:14px; text-align:center;">
+            <button id="ft-load-more" class="btn" type="button" style="display:none;">Xem thêm kết quả</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="doc-reader-mode" style="display:none;">
+        <div class="reader-layout">
+          <aside class="reader-toc">
+            <div style="font-weight:700; font-size:13px; margin-bottom:8px;" id="reader-toc-title">Mục lục tài liệu</div>
+            <div id="reader-toc-list"></div>
+          </aside>
+          <article class="reader-body">
+            <div id="reader-header"></div>
+            <div id="reader-content" class="md-content"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bookmarks Drawer -->
+  <div id="bookmarks-drawer" class="drawer-backdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-label="Danh sách đã lưu">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0; font-size:18px;">★ Mục đã lưu</h2>
+        <button id="close-bookmarks" class="btn btn-sm" type="button">Đóng ✕</button>
+      </div>
+      <div id="bookmarks-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+window.__ABX_DATA__ = /*__INLINE_DATA__*/;
+  </script>
+  <script>
+/*__INLINE_JS__*/
+  </script>
+</body>
+</html>
