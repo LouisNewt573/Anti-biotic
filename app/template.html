@@ -169,14 +169,23 @@
       </div>
     </section>
 
-    <!-- TAB 4: SYNDROMES -->
+    <!-- TAB 4: SYNDROMES (ADULT + PEDIATRIC) -->
     <section id="view-syndromes" class="view-panel" aria-labelledby="tab-syndromes">
-      <div class="filter-bar">
-        <input id="syndrome-filter-input" class="filter-input" type="search" placeholder="Lọc bệnh lý (vd: viêm phổi, tiết niệu, màng não, trẻ em)..." />
+      <div class="filter-bar syn-mode-bar">
+        <div class="segmented syn-pop-switch" role="group" aria-label="Đối tượng bệnh nhân">
+          <button type="button" id="syn-mode-adult" class="active" data-syn-pop="adult">
+            🧑 Người lớn (<span id="count-syn-adult">0</span>)
+          </button>
+          <button type="button" id="syn-mode-ped" data-syn-pop="pediatric">
+            👶 Nhi khoa (<span id="count-syn-ped">0</span>)
+          </button>
+        </div>
+        <input id="syndrome-filter-input" class="filter-input" type="search" placeholder="Lọc bệnh lý (vd: viêm phổi, tiết niệu, màng não)..." />
       </div>
+      <div id="ped-clinical-bar" class="ped-clinical-bar" style="display:none;"></div>
       <div id="syndromes-split" class="split-layout">
         <aside class="list-pane">
-          <div class="list-pane-header">Hội chứng &amp; Cơ quan</div>
+          <div class="list-pane-header" id="syndromes-list-header">Hội chứng &amp; Cơ quan</div>
           <div class="list-scroll" id="syndromes-list"></div>
         </aside>
         <article class="detail-pane" id="syndrome-detail"></article>

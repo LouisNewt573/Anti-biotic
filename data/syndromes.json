@@ -5,7 +5,25 @@
     "shortName": "Viêm phổi",
     "category": "Hô hấp dưới (L-RTI)",
     "summary": "Điều trị theo phân tầng nguy cơ nhiễm vi khuẩn đa kháng (VNACCM Nhóm 1–3), kết hợp đánh giá độ nặng (CURB-65, qSOFA) và dữ liệu vi sinh tại khoa phòng.",
-    "drugLinks": ["amoxicillin-clavulanate", "cefuroxime", "ceftriaxone", "levofloxacin", "moxifloxacin", "azithromycin", "ertapenem", "meropenem", "imipenem-cilastatin", "piperacillin-tazobactam", "cefepime", "vancomycin", "linezolid", "ceftolozane-tazobactam", "ceftazidime-avibactam", "sulbactam-durlobactam", "colistin"],
+    "drugLinks": [
+      "amoxicillin-clavulanate",
+      "cefuroxime",
+      "ceftriaxone",
+      "levofloxacin",
+      "moxifloxacin",
+      "azithromycin",
+      "ertapenem",
+      "meropenem",
+      "imipenem-cilastatin",
+      "piperacillin-tazobactam",
+      "cefepime",
+      "vancomycin",
+      "linezolid",
+      "ceftolozane-tazobactam",
+      "ceftazidime-avibactam",
+      "sulbactam-durlobactam",
+      "colistin"
+    ],
     "guidelines": [
       {
         "source": "IDSA 2026 AMR Guidance (Viêm phổi đa kháng)",
@@ -73,7 +91,24 @@
     "shortName": "Nhiễm khuẩn tiết niệu",
     "category": "Tiết niệu",
     "summary": "IDSA 2026 đồng bộ định nghĩa theo IDSA cUTI 2025: uUTI là nhiễm khuẩn khu trú tại bàng quang ở người không sốt; cUTI là nhiễm khuẩn vượt ra ngoài bàng quang (viêm thận bể thận, sốt, nhiễm khuẩn huyết đường niệu, liên quan thông tiểu, viêm tuyến tiền liệt).",
-    "drugLinks": ["nitrofurantoin", "tmp-smx", "pivmecillinam", "gepotidacin", "sulopenem", "fosfomycin", "ciprofloxacin", "levofloxacin", "amikacin", "gentamicin", "ertapenem", "meropenem", "cefepime-enmetazobactam", "ceftazidime-avibactam", "ceftolozane-tazobactam", "cefiderocol"],
+    "drugLinks": [
+      "nitrofurantoin",
+      "tmp-smx",
+      "pivmecillinam",
+      "gepotidacin",
+      "sulopenem",
+      "fosfomycin",
+      "ciprofloxacin",
+      "levofloxacin",
+      "amikacin",
+      "gentamicin",
+      "ertapenem",
+      "meropenem",
+      "cefepime-enmetazobactam",
+      "ceftazidime-avibactam",
+      "ceftolozane-tazobactam",
+      "cefiderocol"
+    ],
     "guidelines": [
       {
         "source": "IDSA 2026 AMR Guidance (ESBL-E / CRE / DTR-PA UTI)",
@@ -120,7 +155,23 @@
     "shortName": "Nhiễm khuẩn huyết",
     "category": "Toàn thân / ICU",
     "summary": "Cấp cứu nội khoa tối khẩn cấp: cấy máu 2 mẫu trước khi dùng thuốc nhưng PHẢI truyền kháng sinh tĩnh mạch ngay trong giờ đầu tiên khi nghi sốc nhiễm khuẩn, kết hợp kiểm soát ổ nhiễm và xuống thang sau 48–72h.",
-    "drugLinks": ["meropenem", "imipenem-cilastatin", "ertapenem", "piperacillin-tazobactam", "vancomycin", "teicoplanin", "linezolid", "daptomycin", "amikacin", "ceftazidime-avibactam", "aztreonam-avibactam", "meropenem-vaborbactam", "cefiderocol", "colistin", "polymyxin-b"],
+    "drugLinks": [
+      "meropenem",
+      "imipenem-cilastatin",
+      "ertapenem",
+      "piperacillin-tazobactam",
+      "vancomycin",
+      "teicoplanin",
+      "linezolid",
+      "daptomycin",
+      "amikacin",
+      "ceftazidime-avibactam",
+      "aztreonam-avibactam",
+      "meropenem-vaborbactam",
+      "cefiderocol",
+      "colistin",
+      "polymyxin-b"
+    ],
     "guidelines": [
       {
         "source": "IDSA 2026 AMR Guidance (BSI do Gram âm đa kháng)",
@@ -167,7 +218,20 @@
     "shortName": "Nhiễm khuẩn ổ bụng",
     "category": "Tiêu hóa / Ổ bụng",
     "summary": "Bao gồm viêm phúc mạc tiên phát (SBP trên bệnh nhân xơ gan cổ trướng), viêm phúc mạc thứ phát/thì ba, nhiễm khuẩn đường mật và áp xe ổ bụng — kiểm soát ổ nhiễm ngoại khoa/dẫn lưu là yếu tố sống còn.",
-    "drugLinks": ["cefotaxime", "ceftriaxone", "metronidazole", "amoxicillin-clavulanate", "ertapenem", "meropenem", "imipenem-cilastatin", "piperacillin-tazobactam", "ciprofloxacin", "tigecycline", "eravacycline", "vancomycin"],
+    "drugLinks": [
+      "cefotaxime",
+      "ceftriaxone",
+      "metronidazole",
+      "amoxicillin-clavulanate",
+      "ertapenem",
+      "meropenem",
+      "imipenem-cilastatin",
+      "piperacillin-tazobactam",
+      "ciprofloxacin",
+      "tigecycline",
+      "eravacycline",
+      "vancomycin"
+    ],
     "guidelines": [
       {
         "source": "VNACCM 2020 (Phân tầng nguy cơ IAI)",
@@ -211,7 +275,19 @@
     "shortName": "Da & Mô mềm",
     "category": "Da – Mô mềm",
     "summary": "Tác nhân phổ biến là liên cầu nhóm A/B và tụ cầu vàng (MSSA/MRSA); ở bệnh nhân đái tháo đường, chấn thương bẩn hoặc bệnh viện cần lưu ý Gram âm, kỵ khí và Burkholderia pseudomallei (Whitmore).",
-    "drugLinks": ["cefazolin", "cefuroxime", "amoxicillin-clavulanate", "vancomycin", "teicoplanin", "linezolid", "daptomycin", "piperacillin-tazobactam", "meropenem", "tigecycline", "ceftazidime"],
+    "drugLinks": [
+      "cefazolin",
+      "cefuroxime",
+      "amoxicillin-clavulanate",
+      "vancomycin",
+      "teicoplanin",
+      "linezolid",
+      "daptomycin",
+      "piperacillin-tazobactam",
+      "meropenem",
+      "tigecycline",
+      "ceftazidime"
+    ],
     "guidelines": [
       {
         "source": "VNACCM 2020 (Phân tầng nguy cơ SSTI)",
@@ -244,7 +320,14 @@
     "shortName": "Viêm màng não",
     "category": "Thần kinh trung ương",
     "summary": "Cấp cứu tối khẩn cấp — truyền kháng sinh đường tĩnh mạch càng sớm càng tốt (lý tưởng trong vòng 1 giờ). WHO 2025 cập nhật nhiều thay đổi quan trọng về ngưỡng tuổi Listeria (>60 tuổi), vai trò Vancomycin và rút ngắn thời gian điều trị khi hồi phục.",
-    "drugLinks": ["ceftriaxone", "cefotaxime", "vancomycin", "meropenem", "gentamicin", "ciprofloxacin"],
+    "drugLinks": [
+      "ceftriaxone",
+      "cefotaxime",
+      "vancomycin",
+      "meropenem",
+      "gentamicin",
+      "ciprofloxacin"
+    ],
     "guidelines": [
       {
         "source": "WHO Guidelines on Meningitis (Cập nhật 04/2025)",
@@ -279,47 +362,18 @@
     ]
   },
   {
-    "id": "pediatrics-neonatal",
-    "name": "Nhiễm khuẩn Trẻ em & Sơ sinh (0–59 ngày & ≤10 tuổi)",
-    "shortName": "Nhi khoa & Sơ sinh",
-    "category": "Nhi khoa",
-    "summary": "Cập nhật hướng dẫn WHO tháng 12/2024 cho nhiễm khuẩn nặng ở trẻ nhũ nhi 0–59 ngày tuổi (mở rộng từ mốc 0–28 ngày), viêm phổi và tiêu chảy ở trẻ đến 10 tuổi, kết hợp phác đồ Bệnh viện Bệnh Nhiệt đới.",
-    "drugLinks": ["gentamicin", "amikacin", "cefotaxime", "ceftriaxone", "ciprofloxacin", "azithromycin", "meropenem", "ampicillin-sulbactam"],
-    "guidelines": [
-      {
-        "source": "WHO Guidelines for Infants 0–59 days & Children ≤10 yrs (12/2024)",
-        "year": 2024,
-        "outdatedWarning": false,
-        "docId": "WHO_AWaRe_Update_Children_2024",
-        "searchAnchor": "Table 2. Serious bacterial infections",
-        "regimens": [
-          "Nhiễm khuẩn huyết nghi ngờ (trẻ 0–59 ngày tại bệnh viện): Tuần đầu sau sinh → Ampicillin 50 mg/kg q12h IM/IV + Gentamicin 5 mg/kg q24h IM/IV; Sau tuần đầu → Ampicillin 50 mg/kg q8h + Gentamicin 7,5 mg/kg q24h. Kéo dài ÍT NHẤT 10 ngày (tăng từ 7 ngày).",
-          "Nghi nhiễm khuẩn huyết do tụ cầu (0–59 ngày): Cloxacillin 50 mg/kg (q12h tuần đầu / q8h sau tuần đầu) + Gentamicin (5 → 7,5 mg/kg q24h) ít nhất 10 ngày.",
-          "Viêm phổi sơ sinh 0–59 ngày: Ampicillin + Gentamicin (cùng liều trên) ít nhất 7 ngày (tăng từ 5 ngày); nếu nghi tụ cầu dùng Cloxacillin + Gentamicin ít nhất 7 ngày.",
-          "Viêm màng não sơ sinh 0–59 ngày: Ampicillin hoặc Cefotaxime hoặc Ceftriaxone + Gentamicin ít nhất 3 tuần.",
-          "Tiêu chảy ở trẻ ≤10 tuổi: Tiêu chảy phân nước cấp → KHÔNG dùng kháng sinh, KHÔNG dùng probiotic; bù nước ORS áp lực thẩm thấu thấp + Kẽm 5 mg/ngày x 10–14 ngày (giảm từ 10–20 mg). Tiêu chảy có máu trong phân → Kháng sinh ngay: hàng 1 Ciprofloxacin 15 mg/kg q12h PO x 3 ngày; hàng 2 Azithromycin 10 mg/kg q24h PO x 4 ngày hoặc Cefixime 10 mg/kg q24h x 5 ngày hoặc Ceftriaxone 80 mg/kg/ngày x 3 ngày."
-        ]
-      },
-      {
-        "source": "BV Bệnh Nhiệt đới TP.HCM & VNACCM 2020",
-        "year": 2020,
-        "outdatedWarning": false,
-        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh",
-        "searchAnchor": "HƯỚNG DẪN SỬ DỤNG KHÁNG SINH TRẺ EM",
-        "regimens": [
-          "Sổ tay BVBND có 4 nhóm hướng dẫn riêng cho trẻ em: Viêm phổi, Nhiễm khuẩn huyết, Da–mô mềm và Tiết niệu.",
-          "VNACCM 2020 (Trang 16–20) cung cấp bảng liều chi tiết cho trẻ sơ sinh và trẻ em theo mg/kg cho hầu hết các beta-lactam, vancomycin, teicoplanin, linezolid và colistin."
-        ]
-      }
-    ]
-  },
-  {
     "id": "sti",
     "name": "Nhiễm khuẩn lây truyền qua đường tình dục (STI)",
     "shortName": "Bệnh lây truyền (STI)",
     "category": "Da liễu / Sản phụ khoa",
     "summary": "WHO tháng 7/2024 cập nhật phác đồ mới đối phó tình trạng gia tăng MIC kháng thuốc của lậu cầu (nâng liều Ceftriaxone lên 1 g IM đơn trị) và ưu tiên Doxycycline 7 ngày cho Chlamydia.",
-    "drugLinks": ["ceftriaxone", "azithromycin", "doxycycline", "metronidazole", "gentamicin"],
+    "drugLinks": [
+      "ceftriaxone",
+      "azithromycin",
+      "doxycycline",
+      "metronidazole",
+      "gentamicin"
+    ],
     "guidelines": [
       {
         "source": "WHO STI Guidelines Update (07/2024)",

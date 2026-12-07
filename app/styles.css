@@ -2201,3 +2201,282 @@ table.matrix-table thead th:first-child {
   }
 }
 
+/* ---------- Pediatric Diseases Module ---------- */
+.syn-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.syn-pop-switch {
+  flex-shrink: 0;
+}
+
+.syn-pop-switch button.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .syn-pop-switch button.active {
+  color: #0b1220;
+}
+
+.ped-clinical-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ped-weight-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ped-weight-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ped-weight-input {
+  width: 96px;
+  padding: 6px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+}
+
+.ped-weight-input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.ped-quick-weights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ped-safety-wrap {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.ped-safety-toggle {
+  width: 100%;
+  border: 1px solid var(--watch-bd);
+  background: var(--watch-bg);
+  color: var(--watch-fg);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.ped-safety-toggle > span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ped-bar-toggle-mobile {
+  display: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ped-bar-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ped-safety-body {
+  display: none;
+  margin-top: 8px;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ped-safety-body.open {
+  display: flex;
+}
+
+.ped-alert-item {
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  border: 1px solid var(--border);
+}
+
+.ped-alert-item.ped-alert-danger {
+  background: var(--reserve-bg);
+  border-color: var(--reserve-bd);
+  color: var(--reserve-fg);
+}
+
+.ped-alert-item.ped-alert-warn {
+  background: var(--watch-bg);
+  border-color: var(--watch-bd);
+  color: var(--watch-fg);
+}
+
+.ped-redflag-box {
+  background: var(--reserve-bg);
+  border: 1px solid var(--reserve-bd);
+  color: var(--reserve-fg);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ped-redflag-box ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.ped-dose-table-wrap {
+  display: block;
+}
+
+.ped-dose-cards {
+  display: none;
+}
+
+tr.ped-row-match td {
+  background: var(--accent-soft);
+}
+
+tr.ped-row-other {
+  opacity: 0.78;
+}
+
+.ped-dose-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ped-dose-card.age-match {
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+}
+
+.ped-dose-card.age-other {
+  opacity: 0.84;
+}
+
+.ped-calc-result {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ped-calc-main {
+  font-weight: 800;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.ped-cap-badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--watch-bg);
+  border: 1px solid var(--watch-bd);
+  color: var(--watch-fg);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ped-siro-box {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--accent-border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ped-siro-select {
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .syn-pop-switch {
+    width: 100%;
+    display: flex;
+  }
+
+  .syn-pop-switch button {
+    flex: 1 1 50%;
+    text-align: center;
+    padding: 7px 8px;
+    font-size: 13px;
+  }
+
+  .ped-clinical-bar {
+    padding: 10px 11px;
+  }
+
+  .ped-clinical-bar.mobile-detail-ctx .ped-bar-toggle-mobile,
+  .ped-clinical-bar.mobile-compact .ped-bar-toggle-mobile {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .ped-clinical-bar.mobile-compact .ped-bar-details,
+  .ped-clinical-bar.mobile-compact .ped-quick-weights {
+    display: none;
+  }
+
+  .ped-weight-input,
+  .ped-siro-select {
+    font-size: 16px;
+  }
+
+  .ped-dose-table-wrap {
+    display: none;
+  }
+
+  .ped-dose-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+

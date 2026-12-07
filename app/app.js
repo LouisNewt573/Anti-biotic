@@ -5,6 +5,7 @@
     drugs: [],
     pathogens: [],
     syndromes: [],
+    pediatrics: { ageGroups: [], ageSafetyAlerts: {}, oralSuspensions: {}, diseases: [] },
     synonyms: [],
     tiers: { checklist: [], organs: [], tiers: [] },
     learning: {
@@ -45,6 +46,16 @@
     selectedDrugId: DATA.drugs[0] ? DATA.drugs[0].id : null,
     selectedPathogenId: DATA.pathogens[0] ? DATA.pathogens[0].id : null,
     selectedSyndromeId: DATA.syndromes[0] ? DATA.syndromes[0].id : null,
+    syndromePopulation: "adult",
+    selectedPedDiseaseId:
+      DATA.pediatrics && DATA.pediatrics.diseases && DATA.pediatrics.diseases[0]
+        ? DATA.pediatrics.diseases[0].id
+        : null,
+    pedAgeGroup: "all",
+    pedWeightKg: "",
+    pedSafetyOpen: false,
+    pedBarExpandedMobile: false,
+    pedSuspensionChoice: {},
     activeTierOrgan: "all",
     tierChecklistOpen: isDesktopInitial,
     mobileDetailOpen: { drugs: false, pathogens: false, syndromes: false },
@@ -945,8 +956,583 @@
     document.getElementById("search-path-ft-btn").addEventListener("click", () => openSearchWithQuery(item.shortName));
   }
 
-  // ---------- Syndromes View ----------
+  // ---------- Syndromes & Pediatric Infectious Diseases View ----------
+  function formatPedNum(val, allowDecimal) {
+    if (!Number.isFinite(val)) return "--";
+    const nearInt = Math.abs(val - Math.round(val)) < 0.05;
+    if (nearInt || (!allowDecimal && val >= 100)) {
+      const r = Math.round(val);
+      return r.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+    const fixed = (Math.round(val * 10) / 10).toFixed(1);
+    const parts = fixed.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return parts[1] === "0" ? parts[0] : `${parts[0]},${parts[1]}`;
+  }
+
+  function formatPedRange(minVal, maxVal, unit, allowDecimal) {
+    if (!Number.isFinite(minVal) || !Number.isFinite(maxVal)) return "--";
+    const a = formatPedNum(minVal, allowDecimal);
+    const b = formatPedNum(maxVal, allowDecimal);
+    return a === b ? `${a} ${unit}` : `${a}–${b} ${unit}`;
+  }
+
+  function computePedDose(row, weightRaw) {
+    const w = parseFloat(String(weightRaw || "").replace(",", "."));
+    if (!Number.isFinite(w) || w <= 0) return null;
+    const dpd = Math.max(1, Number(row.dosesPerDay) || 1);
+
+    let singleMin;
+    let singleMax;
+    let dailyMin;
+    let dailyMax;
+
+    if (row.basis === "per_dose") {
+      singleMin = row.mgPerKgMin * w;
+      singleMax = row.mgPerKgMax * w;
+      dailyMin = singleMin * dpd;
+      dailyMax = singleMax * dpd;
+    } else {
+      dailyMin = row.mgPerKgMin * w;
+      dailyMax = row.mgPerKgMax * w;
+      singleMin = dailyMin / dpd;
+      singleMax = dailyMax / dpd;
+    }
+
+    let isCapped = false;
+    if (row.maxDailyDoseMg != null && dailyMax > row.maxDailyDoseMg) {
+      isCapped = true;
+      dailyMax = row.maxDailyDoseMg;
+      dailyMin = Math.min(dailyMin, row.maxDailyDoseMg);
+      singleMin = Math.min(singleMin, dailyMin / dpd);
+      singleMax = Math.min(singleMax, dailyMax / dpd);
+    }
+    if (row.maxSingleDoseMg != null && singleMax > row.maxSingleDoseMg) {
+      isCapped = true;
+      singleMax = row.maxSingleDoseMg;
+      singleMin = Math.min(singleMin, row.maxSingleDoseMg);
+      dailyMin = Math.min(dailyMin, singleMin * dpd);
+      dailyMax = Math.min(dailyMax, singleMax * dpd);
+    }
+
+    const singleText = formatPedRange(singleMin, singleMax, "mg/lần", false);
+    const dailyText = formatPedRange(dailyMin, dailyMax, "mg/ngày", false);
+
+    let mlText = null;
+    let suspOptions = null;
+    let suspIdx = 0;
+    let activeSusp = null;
+    const allSusp = (DATA.pediatrics && DATA.pediatrics.oralSuspensions) || {};
+    if (row.suspensionKey && Array.isArray(allSusp[row.suspensionKey]) && allSusp[row.suspensionKey].length) {
+      suspOptions = allSusp[row.suspensionKey];
+      const savedIdx = Number(state.pedSuspensionChoice[row.suspensionKey] || 0);
+      suspIdx = savedIdx >= 0 && savedIdx < suspOptions.length ? savedIdx : 0;
+      activeSusp = suspOptions[suspIdx];
+      const mlMin = singleMin / activeSusp.mgPerMl;
+      const mlMax = singleMax / activeSusp.mgPerMl;
+      mlText = formatPedRange(mlMin, mlMax, "mL/lần", true);
+    }
+
+    return {
+      weight: w,
+      singleMin,
+      singleMax,
+      dailyMin,
+      dailyMax,
+      singleText,
+      dailyText,
+      isCapped,
+      mlText,
+      suspOptions,
+      suspIdx,
+      activeSusp,
+    };
+  }
+
+  function renderPedSafetyPanel() {
+    const wrap = document.getElementById("ped-safety-wrap");
+    if (!wrap) return;
+    const ped = DATA.pediatrics || {};
+    const alertsMap = ped.ageSafetyAlerts || {};
+    const alerts = alertsMap[state.pedAgeGroup] || alertsMap.all || [];
+    const ageObj = (ped.ageGroups || []).find((a) => a.id === state.pedAgeGroup);
+    const ageTitle = ageObj ? ageObj.label : "Tất cả lứa tuổi";
+
+    wrap.innerHTML = `
+      <button type="button" class="ped-safety-toggle" id="ped-safety-toggle" aria-expanded="${state.pedSafetyOpen ? "true" : "false"}">
+        <span>⚠️ Cảnh báo an toàn kháng sinh (${escapeHtml(ageTitle)} · ${alerts.length} lưu ý)</span>
+        <span>${state.pedSafetyOpen ? "Thu gọn ▴" : "Xem lưu ý ▾"}</span>
+      </button>
+      <div class="ped-safety-body ${state.pedSafetyOpen ? "open" : ""}" id="ped-safety-body">
+        ${alerts
+          .map(
+            (a) => `
+          <div class="ped-alert-item ${a.severity === "danger" ? "ped-alert-danger" : "ped-alert-warn"}">
+            <strong>${a.severity === "danger" ? "🚫" : "⚠️"} ${escapeHtml(a.drug)}:</strong> ${escapeHtml(a.detail)}
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+
+    const toggleBtn = document.getElementById("ped-safety-toggle");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        state.pedSafetyOpen = !state.pedSafetyOpen;
+        renderPedSafetyPanel();
+      });
+    }
+  }
+
+  function renderPedClinicalBar() {
+    const bar = document.getElementById("ped-clinical-bar");
+    if (!bar) return;
+    const ped = DATA.pediatrics || {};
+    const ageGroups = ped.ageGroups || [];
+    const quickWeights = [
+      { label: "3,5 kg (Sơ sinh)", val: "3.5" },
+      { label: "8 kg (6–9th)", val: "8" },
+      { label: "12 kg (2–3t)", val: "12" },
+      { label: "18 kg (5t)", val: "18" },
+      { label: "30 kg (9–10t)", val: "30" },
+    ];
+
+    if (!bar.querySelector("#ped-weight-input")) {
+      bar.innerHTML = `
+        <div class="ped-weight-row">
+          <div class="ped-weight-input-wrap">
+            <label for="ped-weight-input" style="font-size:13px; font-weight:700;">Cân nặng (kg):</label>
+            <input id="ped-weight-input" class="ped-weight-input" type="number" min="0.5" max="120" step="0.1" placeholder="vd: 12" value="${escapeHtml(state.pedWeightKg)}" />
+          </div>
+          <button type="button" class="btn btn-sm ped-bar-toggle-mobile" id="ped-bar-expand-btn" aria-expanded="false"></button>
+          <div class="ped-quick-weights" id="ped-quick-weights">
+            ${quickWeights
+              .map(
+                (q) =>
+                  `<button type="button" class="organ-pill" data-ped-qw="${q.val}">${escapeHtml(q.label)}</button>`
+              )
+              .join("")}
+            <button type="button" class="organ-pill" id="ped-weight-clear">Xóa</button>
+          </div>
+        </div>
+        <div class="ped-bar-details">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:5px;">Nhóm tuổi bệnh nhi:</div>
+            <div class="organ-pills" id="ped-age-pills" style="margin-top:0;"></div>
+          </div>
+          <div class="ped-safety-wrap" id="ped-safety-wrap"></div>
+        </div>
+      `;
+
+      bar.querySelector("#ped-bar-expand-btn").addEventListener("click", () => {
+        state.pedBarExpandedMobile = !state.pedBarExpandedMobile;
+        renderPedClinicalBar();
+      });
+
+      bar.querySelector("#ped-weight-input").addEventListener("input", (e) => {
+        state.pedWeightKg = e.target.value;
+        syncPedQuickWeightButtons();
+        renderPediatricsListAndDetail();
+      });
+
+      bar.querySelectorAll("[data-ped-qw]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.pedWeightKg = btn.dataset.pedQw;
+          const inp = document.getElementById("ped-weight-input");
+          if (inp) inp.value = state.pedWeightKg;
+          syncPedQuickWeightButtons();
+          renderPediatricsListAndDetail();
+        });
+      });
+
+      bar.querySelector("#ped-weight-clear").addEventListener("click", () => {
+        state.pedWeightKg = "";
+        const inp = document.getElementById("ped-weight-input");
+        if (inp) inp.value = "";
+        syncPedQuickWeightButtons();
+        renderPediatricsListAndDetail();
+      });
+    } else {
+      const inp = bar.querySelector("#ped-weight-input");
+      if (inp && inp.value !== state.pedWeightKg) {
+        inp.value = state.pedWeightKg;
+      }
+    }
+
+    const inMobileDetail = Boolean(state.mobileDetailOpen && state.mobileDetailOpen.syndromes);
+    const compact = Boolean(inMobileDetail && !state.pedBarExpandedMobile);
+    bar.classList.toggle("mobile-detail-ctx", inMobileDetail);
+    bar.classList.toggle("mobile-compact", compact);
+
+    const expandBtn = bar.querySelector("#ped-bar-expand-btn");
+    if (expandBtn) {
+      const ageObj = ageGroups.find((a) => a.id === state.pedAgeGroup);
+      const shortAge = ageObj ? ageObj.short : "Tất cả";
+      const alertsMap = ped.ageSafetyAlerts || {};
+      const alertCnt = (alertsMap[state.pedAgeGroup] || alertsMap.all || []).length;
+      expandBtn.textContent = state.pedBarExpandedMobile
+        ? "Thu gọn bộ lọc ▴"
+        : `👶 ${shortAge} · ${alertCnt} cảnh báo ▾`;
+      expandBtn.setAttribute("aria-expanded", state.pedBarExpandedMobile ? "true" : "false");
+    }
+
+    syncPedQuickWeightButtons();
+
+    const agePillsEl = bar.querySelector("#ped-age-pills");
+    if (agePillsEl) {
+      agePillsEl.innerHTML = ageGroups
+        .map(
+          (ag) =>
+            `<button type="button" class="organ-pill ${state.pedAgeGroup === ag.id ? "active" : ""}" data-ped-age="${escapeHtml(ag.id)}">${escapeHtml(ag.label)}</button>`
+        )
+        .join("");
+      agePillsEl.querySelectorAll("[data-ped-age]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.pedAgeGroup = btn.dataset.pedAge;
+          if (state.pedAgeGroup !== "all") {
+            state.pedSafetyOpen = true;
+          }
+          renderPedClinicalBar();
+          renderPediatricsListAndDetail();
+        });
+      });
+    }
+
+    renderPedSafetyPanel();
+  }
+
+  function syncPedQuickWeightButtons() {
+    const cur = String(state.pedWeightKg || "").trim();
+    document.querySelectorAll("#ped-quick-weights [data-ped-qw]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.pedQw === cur);
+    });
+  }
+
+  function getFilteredPedDiseases() {
+    const ped = DATA.pediatrics || {};
+    const all = ped.diseases || [];
+    const exp = expandQuery(state.syndromeQuery, true);
+    return all.filter((d) => {
+      if (state.pedAgeGroup !== "all" && !(d.ageGroups || []).includes(state.pedAgeGroup)) {
+        return false;
+      }
+      if (exp.concepts.length === 0) return true;
+      const hay = normalizeText(
+        `${d.name} ${d.shortName} ${d.category} ${d.setting} ${d.summary} ${(d.pedDosing || []).map((r) => r.drugName).join(" ")}`
+      );
+      return exp.concepts.every((alts) => alts.some((a) => hay.includes(a)));
+    });
+  }
+
+  function renderPedDoseRegimenBlock(disease) {
+    const rows = (disease.pedDosing || []).slice();
+    const selAge = state.pedAgeGroup;
+
+    const enriched = rows.map((r, idx) => {
+      const matchesAge = selAge === "all" || !r.ageScope || r.ageScope.includes(selAge);
+      return { row: r, idx, matchesAge };
+    });
+    if (selAge !== "all") {
+      enriched.sort((a, b) => (a.matchesAge === b.matchesAge ? a.idx - b.idx : a.matchesAge ? -1 : 1));
+    }
+
+    const wNum = parseFloat(String(state.pedWeightKg || "").replace(",", "."));
+    const hasW = Number.isFinite(wNum) && wNum > 0;
+
+    const statusLine = hasW
+      ? `<span class="badge badge-aware-access">Đang tính liều cho trẻ ${escapeHtml(formatPedNum(wNum, true))} kg</span>`
+      : `<span style="font-size:12.5px; color:var(--text-muted);">Nhập cân nặng (kg) ở thanh trên để tự động tính liều mg và mL hỗn dịch uống.</span>`;
+
+    const buildSiroSelect = (r, calc) => {
+      if (!calc || !calc.suspOptions) return "";
+      return `
+        <div class="ped-siro-box">
+          <div><strong>🥄 Hỗn dịch uống:</strong> <span class="ped-calc-main">${escapeHtml(calc.mlText)}</span></div>
+          <select class="ped-siro-select" data-susp-key="${escapeHtml(r.suspensionKey)}" aria-label="Chọn nồng độ hỗn dịch ${escapeHtml(r.drugName)}">
+            ${calc.suspOptions
+              .map(
+                (opt, i) =>
+                  `<option value="${i}" ${i === calc.suspIdx ? "selected" : ""}>${escapeHtml(opt.label)}</option>`
+              )
+              .join("")}
+          </select>
+        </div>
+      `;
+    };
+
+    const tableRowsHtml = enriched
+      .map(({ row: r, matchesAge }) => {
+        const calc = computePedDose(r, state.pedWeightKg);
+        const rowCls = selAge === "all" ? "" : matchesAge ? "ped-row-match" : "ped-row-other";
+        const basisUnit = r.basis === "per_dose" ? "mg/kg/lần" : "mg/kg/ngày";
+        const mgKgLabel = r.mgPerKgMin === r.mgPerKgMax ? `${r.mgPerKgMin}` : `${r.mgPerKgMin}–${r.mgPerKgMax}`;
+        const maxInfo = [];
+        if (r.maxSingleDoseMg) maxInfo.push(`Max ${formatPedNum(r.maxSingleDoseMg, false)} mg/lần`);
+        if (r.maxDailyDoseMg) maxInfo.push(`Max ${formatPedNum(r.maxDailyDoseMg, false)} mg/ngày`);
+
+        const calcCell = calc
+          ? `<div class="ped-calc-result">
+              <div class="ped-calc-main">${escapeHtml(calc.singleText)}</div>
+              <div style="font-size:12px;">Tổng ngày: <strong>${escapeHtml(calc.dailyText)}</strong></div>
+              ${calc.isCapped ? '<span class="ped-cap-badge">Đã chặn trần liều người lớn</span>' : ""}
+              ${buildSiroSelect(r, calc)}
+            </div>`
+          : `<span style="font-size:12px; color:var(--text-muted);">Chưa nhập cân nặng</span>`;
+
+        return `
+          <tr class="${rowCls}">
+            <td>
+              <div style="font-weight:700;">
+                <button type="button" class="drug-chip-btn" style="padding:3px 9px; font-size:12px;" data-jump-drug="${escapeHtml(r.drugId)}">${escapeHtml(r.drugName)} ↗</button>
+              </div>
+              <div class="badges-row" style="margin-top:5px;">
+                <span class="badge badge-tier-1">${escapeHtml(r.line)}</span>
+                <span class="badge badge-neutral">${escapeHtml(r.route)}</span>
+              </div>
+              ${r.ageLabel ? `<div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">Tuổi: ${escapeHtml(r.ageLabel)}</div>` : ""}
+            </td>
+            <td>
+              <div><strong>${escapeHtml(mgKgLabel)} ${basisUnit}</strong></div>
+              <div style="font-size:12px; color:var(--text-secondary);">${escapeHtml(r.intervalLabel)}</div>
+              <div style="font-size:12px; color:var(--text-muted);">Thời gian: ${escapeHtml(r.duration)}</div>
+              ${maxInfo.length ? `<div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${escapeHtml(maxInfo.join(" · "))}</div>` : ""}
+              ${r.componentNote ? `<div style="font-size:11.5px; color:var(--accent); margin-top:3px;">${escapeHtml(r.componentNote)}</div>` : ""}
+            </td>
+            <td>${calcCell}</td>
+            <td style="font-size:12.5px; line-height:1.45;">${escapeHtml(r.note || "—")}</td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    const cardsHtml = enriched
+      .map(({ row: r, matchesAge }) => {
+        const calc = computePedDose(r, state.pedWeightKg);
+        const cardCls = `ped-dose-card${selAge === "all" ? "" : matchesAge ? " age-match" : " age-other"}`;
+        const basisUnit = r.basis === "per_dose" ? "mg/kg/lần" : "mg/kg/ngày";
+        const mgKgLabel = r.mgPerKgMin === r.mgPerKgMax ? `${r.mgPerKgMin}` : `${r.mgPerKgMin}–${r.mgPerKgMax}`;
+        const maxInfo = [];
+        if (r.maxSingleDoseMg) maxInfo.push(`Max ${formatPedNum(r.maxSingleDoseMg, false)} mg/lần`);
+        if (r.maxDailyDoseMg) maxInfo.push(`Max ${formatPedNum(r.maxDailyDoseMg, false)} mg/ngày`);
+
+        return `
+          <div class="${cardCls}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="drug-chip-btn" style="padding:4px 10px; font-size:12.5px;" data-jump-drug="${escapeHtml(r.drugId)}">${escapeHtml(r.drugName)} ↗</button>
+              <div class="badges-row">
+                <span class="badge badge-tier-1">${escapeHtml(r.line)}</span>
+                <span class="badge badge-neutral">${escapeHtml(r.route)}</span>
+              </div>
+            </div>
+            <div style="font-size:12.5px;">
+              <strong>Liều chuẩn:</strong> ${escapeHtml(mgKgLabel)} ${basisUnit} · ${escapeHtml(r.intervalLabel)} · <strong>${escapeHtml(r.duration)}</strong>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted);">
+              Nhóm tuổi: ${escapeHtml(r.ageLabel)}${maxInfo.length ? ` · ${escapeHtml(maxInfo.join(" · "))}` : ""}
+            </div>
+            ${r.componentNote ? `<div style="font-size:12px; color:var(--accent);">${escapeHtml(r.componentNote)}</div>` : ""}
+            ${
+              calc
+                ? `<div class="ped-calc-result">
+                    <div>
+                      <span class="ped-calc-main">${escapeHtml(calc.singleText)}</span>
+                      <span style="font-size:12px;"> (${escapeHtml(calc.dailyText)})</span>
+                      ${calc.isCapped ? '<span class="ped-cap-badge">Đã chặn trần liều người lớn</span>' : ""}
+                    </div>
+                    ${buildSiroSelect(r, calc)}
+                  </div>`
+                : ""
+            }
+            ${r.note ? `<div style="font-size:12.5px; color:var(--text-secondary); line-height:1.45;">${escapeHtml(r.note)}</div>` : ""}
+          </div>
+        `;
+      })
+      .join("");
+
+    return `
+      <div class="section-block">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 class="section-heading" style="margin:0;">Phác đồ liều theo cân nặng &amp; Hỗn dịch uống</h3>
+          ${statusLine}
+        </div>
+        <div class="ped-dose-table-wrap table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>Kháng sinh &amp; Phân tuyến</th>
+                <th>Liều chuẩn (mg/kg) &amp; Thời gian</th>
+                <th>Liều tính theo cân nặng &amp; Siro</th>
+                <th>Lưu ý lâm sàng</th>
+              </tr>
+            </thead>
+            <tbody>${tableRowsHtml}</tbody>
+          </table>
+        </div>
+        <div class="ped-dose-cards">${cardsHtml}</div>
+      </div>
+    `;
+  }
+
+  function renderPediatricsListAndDetail() {
+    const splitEl = document.getElementById("syndromes-split");
+    const listEl = document.getElementById("syndromes-list");
+    const detailEl = document.getElementById("syndrome-detail");
+    const headerEl = document.getElementById("syndromes-list-header");
+
+    const filtered = getFilteredPedDiseases();
+    if (headerEl) {
+      headerEl.textContent = `Bệnh lý Nhi khoa (${filtered.length})`;
+    }
+
+    if (filtered.length === 0) {
+      splitEl.classList.remove("mobile-show-detail");
+      listEl.innerHTML = '<div class="empty-state">Không tìm thấy bệnh lý Nhi khoa phù hợp với từ khóa hoặc nhóm tuổi đã chọn.</div>';
+      detailEl.innerHTML = "";
+      return;
+    }
+
+    if (!filtered.some((d) => d.id === state.selectedPedDiseaseId)) {
+      state.selectedPedDiseaseId = filtered[0].id;
+    }
+
+    splitEl.classList.toggle("mobile-show-detail", state.mobileDetailOpen.syndromes);
+
+    listEl.innerHTML = filtered
+      .map(
+        (d) => `
+      <button type="button" class="list-card ${d.id === state.selectedPedDiseaseId ? "selected" : ""}" data-ped-id="${escapeHtml(d.id)}">
+        <div class="list-card-title">${escapeHtml(d.name)}</div>
+        <div class="list-card-sub">${escapeHtml(d.category)} · ${escapeHtml(d.setting)} · ${(d.pedDosing || []).length} phác đồ</div>
+      </button>
+    `
+      )
+      .join("");
+
+    const item = filtered.find((d) => d.id === state.selectedPedDiseaseId) || filtered[0];
+    const bookmarked = isBookmarked("pediatric", item.id);
+    const linkedDrugs = (item.drugLinks || [])
+      .map((id) => DATA.drugs.find((d) => d.id === id))
+      .filter(Boolean);
+
+    detailEl.innerHTML = `
+      <div class="mobile-back-bar">
+        <button type="button" class="btn btn-sm" id="back-syndromes-list">← Bệnh lý Nhi khoa</button>
+        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">${escapeHtml(item.category)}</span>
+      </div>
+
+      <div class="detail-header">
+        <div>
+          <h2 class="detail-title">${escapeHtml(item.name)}</h2>
+          <p class="detail-subtitle">Nhi khoa · ${escapeHtml(item.category)} · ${escapeHtml(item.setting)}</p>
+        </div>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-sm" id="bm-ped-btn">${bookmarked ? "★ Đã lưu" : "☆ Lưu"}</button>
+          <button type="button" class="btn btn-sm btn-primary" id="search-ped-ft-btn">🔍 Tìm toàn văn</button>
+        </div>
+      </div>
+
+      <div>${escapeHtml(item.summary)}</div>
+
+      ${
+        item.redFlags && item.redFlags.length
+          ? `<div class="section-block">
+              <div class="ped-redflag-box">
+                <strong>🚨 Dấu hiệu cảnh báo nặng / Lưu ý xử trí khẩn:</strong>
+                <ul>${item.redFlags.map((rf) => `<li>${escapeHtml(rf)}</li>`).join("")}</ul>
+              </div>
+            </div>`
+          : ""
+      }
+
+      ${renderPedDoseRegimenBlock(item)}
+
+      ${
+        linkedDrugs.length
+          ? `<div class="section-block"><h3 class="section-heading">Kháng sinh liên quan (bấm xem dược lý &amp; chi tiết)</h3><div class="badges-row">${linkedDrugs
+              .map(
+                (d) =>
+                  `<button type="button" class="drug-chip-btn" data-jump-drug="${escapeHtml(d.id)}">${escapeHtml(d.name)}</button>`
+              )
+              .join("")}</div></div>`
+          : ""
+      }
+
+      <div class="section-block">
+        <h3 class="section-heading">Tóm tắt theo từng tài liệu hướng dẫn</h3>
+        ${(item.guidelines || [])
+          .map(
+            (g) => `
+          <div class="source-card">
+            <div class="source-card-head">
+              <span class="source-title">${escapeHtml(g.source)}</span>
+              <div class="badges-row">
+                ${yearBadgeHtml(g.year)}
+                ${g.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(g.docId)}" data-anchor="${escapeHtml(g.searchAnchor || item.shortName)}">Đọc tài liệu gốc</button>` : ""}
+              </div>
+            </div>
+            <div class="source-body">
+              <ul>${(g.regimens || []).map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
+            </div>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+
+    const backBtn = document.getElementById("back-syndromes-list");
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        state.mobileDetailOpen.syndromes = false;
+        state.pedBarExpandedMobile = false;
+        renderPedClinicalBar();
+        renderPediatricsListAndDetail();
+        scrollPageTopIfMobile();
+      });
+    }
+    detailEl.querySelectorAll("[data-jump-drug]").forEach((btn) => {
+      btn.addEventListener("click", () => openDrugById(btn.dataset.jumpDrug));
+    });
+    detailEl.querySelectorAll(".open-doc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => openDocAt(btn.dataset.docId, btn.dataset.anchor));
+    });
+    detailEl.querySelectorAll("select.ped-siro-select").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        state.pedSuspensionChoice[sel.dataset.suspKey] = Number(sel.value);
+        renderPediatricsListAndDetail();
+      });
+    });
+    document.getElementById("bm-ped-btn").addEventListener("click", () => toggleBookmark("pediatric", item.id, `👶 ${item.name}`));
+    document.getElementById("search-ped-ft-btn").addEventListener("click", () => openSearchWithQuery(item.shortName));
+  }
+
   function renderSyndromesView() {
+    const isPed = state.syndromePopulation === "pediatric";
+    const adultBtn = document.getElementById("syn-mode-adult");
+    const pedBtn = document.getElementById("syn-mode-ped");
+    const filterInput = document.getElementById("syndrome-filter-input");
+    const pedBar = document.getElementById("ped-clinical-bar");
+    const headerEl = document.getElementById("syndromes-list-header");
+
+    if (adultBtn) adultBtn.classList.toggle("active", !isPed);
+    if (pedBtn) pedBtn.classList.toggle("active", isPed);
+    if (filterInput) {
+      filterInput.placeholder = isPed
+        ? "Lọc bệnh nhi khoa (vd: viêm tai giữa, sơ sinh, ho gà, amoxicillin)..."
+        : "Lọc bệnh lý người lớn (vd: viêm phổi, tiết niệu, màng não)...";
+    }
+    if (pedBar) {
+      pedBar.style.display = isPed ? "flex" : "none";
+    }
+
+    if (isPed) {
+      renderPedClinicalBar();
+      renderPediatricsListAndDetail();
+      return;
+    }
+
+    if (headerEl) headerEl.textContent = "Hội chứng & Cơ quan";
     const splitEl = document.getElementById("syndromes-split");
     const listEl = document.getElementById("syndromes-list");
     const detailEl = document.getElementById("syndrome-detail");
@@ -1606,6 +2192,9 @@
     const topSyn = DATA.syndromes
       .filter((s) => matchObj(normalizeText(`${s.name} ${s.shortName} ${s.category}`)))
       .slice(0, 4);
+    const topPed = ((DATA.pediatrics && DATA.pediatrics.diseases) || [])
+      .filter((p) => matchObj(normalizeText(`${p.name} ${p.shortName} ${p.category} ${p.summary}`)))
+      .slice(0, 5);
 
     let html = "";
     if (topDrugs.length) {
@@ -1631,12 +2220,23 @@
         .join("");
     }
     if (topSyn.length) {
-      html += '<div class="dropdown-group-title">Bệnh lý &amp; Phác đồ</div>';
+      html += '<div class="dropdown-group-title">Bệnh lý Người lớn</div>';
       html += topSyn
         .map(
           (s) => `<button type="button" class="dropdown-item" data-dd-syn="${escapeHtml(s.id)}">
             <span><strong>${escapeHtml(s.name)}</strong></span>
             <span class="badge badge-neutral">${escapeHtml(s.category)}</span>
+          </button>`
+        )
+        .join("");
+    }
+    if (topPed.length) {
+      html += '<div class="dropdown-group-title">👶 Bệnh lý Nhi khoa</div>';
+      html += topPed
+        .map(
+          (p) => `<button type="button" class="dropdown-item" data-dd-ped="${escapeHtml(p.id)}">
+            <span><strong>${escapeHtml(p.name)}</strong></span>
+            <span class="badge badge-tier-2">👶 Nhi khoa</span>
           </button>`
         )
         .join("");
@@ -1663,8 +2263,23 @@
     dd.querySelectorAll("[data-dd-syn]").forEach((b) =>
       b.addEventListener("click", () => {
         dd.classList.remove("open");
+        state.syndromePopulation = "adult";
         state.selectedSyndromeId = b.dataset.ddSyn;
         state.mobileDetailOpen.syndromes = true;
+        switchTab("syndromes");
+      })
+    );
+    dd.querySelectorAll("[data-dd-ped]").forEach((b) =>
+      b.addEventListener("click", () => {
+        dd.classList.remove("open");
+        state.syndromePopulation = "pediatric";
+        state.selectedPedDiseaseId = b.dataset.ddPed;
+        state.pedAgeGroup = "all";
+        state.syndromeQuery = "";
+        const sf = document.getElementById("syndrome-filter-input");
+        if (sf) sf.value = "";
+        state.mobileDetailOpen.syndromes = true;
+        state.pedBarExpandedMobile = false;
         switchTab("syndromes");
       })
     );
@@ -1704,7 +2319,15 @@
           state.selectedPathogenId = b.id;
           state.mobileDetailOpen.pathogens = true;
           switchTab("pathogens");
+        } else if (b.type === "pediatric" || (b.type === "syndrome" && b.id === "pediatrics-neonatal")) {
+          state.syndromePopulation = "pediatric";
+          state.selectedPedDiseaseId = b.id === "pediatrics-neonatal" ? "ped-neonatal-sepsis" : b.id;
+          state.pedAgeGroup = "all";
+          state.mobileDetailOpen.syndromes = true;
+          state.pedBarExpandedMobile = false;
+          switchTab("syndromes");
         } else if (b.type === "syndrome") {
+          state.syndromePopulation = "adult";
           state.selectedSyndromeId = b.id;
           state.mobileDetailOpen.syndromes = true;
           switchTab("syndromes");
@@ -2774,6 +3397,16 @@
       renderPathogensView();
     });
     document.getElementById("syndromes-list").addEventListener("click", (e) => {
+      const pedBtn = e.target.closest("[data-ped-id]");
+      if (pedBtn) {
+        state.selectedPedDiseaseId = pedBtn.dataset.pedId;
+        state.mobileDetailOpen.syndromes = true;
+        state.pedBarExpandedMobile = false;
+        renderPedClinicalBar();
+        renderPediatricsListAndDetail();
+        scrollPageTopIfMobile();
+        return;
+      }
       const btn = e.target.closest("[data-syndrome-id]");
       if (btn) {
         state.selectedSyndromeId = btn.dataset.syndromeId;
@@ -2781,6 +3414,17 @@
         renderSyndromesView();
         scrollPageTopIfMobile();
       }
+    });
+    document.querySelectorAll("[data-syn-pop]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextPop = btn.dataset.synPop;
+        if (nextPop !== state.syndromePopulation) {
+          state.syndromePopulation = nextPop;
+          state.mobileDetailOpen.syndromes = false;
+          state.pedBarExpandedMobile = false;
+          renderSyndromesView();
+        }
+      });
     });
     document.getElementById("syndrome-filter-input").addEventListener("input", (e) => {
       state.syndromeQuery = e.target.value;
@@ -2879,9 +3523,14 @@
   }
 
   function init() {
+    const pedCount = (DATA.pediatrics && DATA.pediatrics.diseases) ? DATA.pediatrics.diseases.length : 0;
     document.getElementById("count-drugs").textContent = String(DATA.drugs.length);
     document.getElementById("count-pathogens").textContent = String(DATA.pathogens.length);
-    document.getElementById("count-syndromes").textContent = String(DATA.syndromes.length);
+    document.getElementById("count-syndromes").textContent = String(DATA.syndromes.length + pedCount);
+    const adultCountEl = document.getElementById("count-syn-adult");
+    const pedCountEl = document.getElementById("count-syn-ped");
+    if (adultCountEl) adultCountEl.textContent = String(DATA.syndromes.length);
+    if (pedCountEl) pedCountEl.textContent = String(pedCount);
     document.getElementById("count-docs").textContent = String(DATA.docs.length);
 
     applyTheme(state.theme);

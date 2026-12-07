@@ -92,6 +92,62 @@ DOC_META = {
         "priority": 11,
         "description": "Tài liệu chuyên môn khung toàn quốc (333 trang). Lưu ý niên đại 2015 khi áp dụng cho các tác nhân đa kháng.",
     },
+    "VN_BV_Nhi_Trung_Uong_Nhiem_Khuan_Nhi_Khoa": {
+        "title": "BV Nhi Trung ương (2018): Hướng dẫn Chẩn đoán & Điều trị Nhiễm khuẩn Trẻ em",
+        "category": "Việt Nam · Nhi khoa",
+        "year": 2018,
+        "priority": 12,
+        "description": "Trích xuất đầy đủ các chương nhiễm khuẩn trọng tâm (Sơ sinh, Viêm phổi, VMN, NKH, Ho gà, Tiêu chảy, NKTN, Tai Mũi Họng, Viêm xương, Da liễu) và nguyên tắc tính liều Nhi khoa.",
+    },
+    "IDSA_PIDS_2023_Pediatric_Bacterial_Arthritis": {
+        "title": "PIDS / IDSA 2023 Guideline: Acute Bacterial Arthritis in Pediatrics",
+        "category": "Quốc tế · Nhi khoa (IDSA/PIDS)",
+        "year": 2023,
+        "priority": 13,
+        "description": "Hướng dẫn chẩn đoán, dẫn lưu dịch khớp, lựa chọn kháng sinh (S. aureus, Kingella) và rút ngắn thời gian điều trị 10–14 ngày viêm khớp nhiễm khuẩn trẻ em.",
+    },
+    "IDSA_PIDS_2021_Pediatric_Osteomyelitis": {
+        "title": "PIDS / IDSA 2021 Guideline: Acute Hematogenous Osteomyelitis in Pediatrics",
+        "category": "Quốc tế · Nhi khoa (IDSA/PIDS)",
+        "year": 2021,
+        "priority": 14,
+        "description": "Hướng dẫn điều trị viêm xương tủy cấp đường máu ở trẻ em, chuyển đổi kháng sinh uống sớm và thời gian 3–4 tuần.",
+    },
+    "Pediatric_Pertussis_Consensus_2024": {
+        "title": "Expert Consensus for Pertussis in Children (2024) & Antimicrobial Care",
+        "category": "Quốc tế · Nhi khoa",
+        "year": 2024,
+        "priority": 15,
+        "description": "Đồng thuận 2024 về xử trí Ho gà trẻ em (Azithromycin ở trẻ <1 tháng, TMP-SMX/Beta-lactam khi kháng macrolide).",
+    },
+    "AAP_IDSA_Pediatric_Sinusitis": {
+        "title": "AAP & IDSA Review: Acute Bacterial Rhinosinusitis (ABRS) in Children",
+        "category": "Quốc tế · Nhi khoa (AAP/IDSA)",
+        "year": 2020,
+        "priority": 16,
+        "description": "Tiêu chuẩn chẩn đoán viêm mũi xoang vi khuẩn trẻ em và phác đồ Amoxicillin-clavulanate / Amoxicillin.",
+    },
+    "AAP_Pediatric_UTI_Review": {
+        "title": "AAP Pediatric UTI Management Review (2–24 Months & Older Children)",
+        "category": "Quốc tế · Nhi khoa (AAP)",
+        "year": 2020,
+        "priority": 17,
+        "description": "Tổng quan thực hành chuẩn AAP trong chẩn đoán, cấy nước tiểu và kháng sinh điều trị NKTN trẻ em.",
+    },
+    "AAP_Acute_Otitis_Media_Children": {
+        "title": "AAP / AAFP Clinical Practice Guideline: Acute Otitis Media in Children",
+        "category": "Quốc tế · Nhi khoa (AAP)",
+        "year": 2013,
+        "priority": 18,
+        "description": "Tiêu chuẩn theo dõi 48–72h vs kháng sinh ngay, Amoxicillin liều cao 80–90 mg/kg/ngày và phác đồ thất bại điều trị AOM.",
+    },
+    "IDSA_GAS_Pharyngitis": {
+        "title": "IDSA Guideline: Group A Streptococcal (GAS) Pharyngitis",
+        "category": "Quốc tế · Nhi khoa (IDSA)",
+        "year": 2012,
+        "priority": 19,
+        "description": "Hướng dẫn chẩn đoán viêm họng Liên cầu nhóm A và phác đồ Penicillin/Amoxicillin 10 ngày phòng thấp tim.",
+    },
 }
 
 
@@ -210,6 +266,12 @@ def build():
     synonyms = load_json("synonyms.json")
     tiers = load_json("tiers.json")
     learning = load_json("learning.json")
+    pediatrics = load_json("pediatrics.json")
+
+    md_files = sorted(DOCS_DIR.glob("*.md"))
+    if not md_files:
+        raise FileNotFoundError(f"No .md files found in {DOCS_DIR}")
+    doc_stems = {p.stem for p in md_files}
 
     drug_ids = {d["id"] for d in drugs}
     target_ids = {t["id"] for t in learning.get("targets", [])}
@@ -219,6 +281,9 @@ def build():
         ph = d.get("pharmacology")
         if not ph or ph.get("targetId") not in target_ids:
             raise ValueError(f"Drug {d['id']} has missing/invalid pharmacology targetId")
+        for ds in d.get("dosingSources", []):
+            if ds.get("docId") and ds["docId"] not in doc_stems:
+                raise ValueError(f"Drug {d['id']} references unknown docId: {ds['docId']}")
     for t_obj in tiers.get("tiers", []):
         for organ_id, organ_data in t_obj.get("byOrgan", {}).items():
             for ref in organ_data.get("gramNegDrugs", []) + organ_data.get("gramPosOtherDrugs", []):
@@ -233,12 +298,32 @@ def build():
             if did not in drug_ids:
                 raise ValueError(f"learning.json matrix row {row['group']} references unknown drug: {did}")
 
+    for syn in syndromes:
+        for g in syn.get("guidelines", []):
+            if g.get("docId") and g["docId"] not in doc_stems:
+                raise ValueError(f"syndromes.json {syn['id']} references unknown docId: {g['docId']}")
+
+    susp_keys = set(pediatrics.get("oralSuspensions", {}).keys())
+    age_ids = {a["id"] for a in pediatrics.get("ageGroups", [])}
+    for pd in pediatrics.get("diseases", []):
+        for did in pd.get("drugLinks", []):
+            if did not in drug_ids:
+                raise ValueError(f"pediatrics.json {pd['id']} drugLinks references unknown drug: {did}")
+        for ag in pd.get("ageGroups", []):
+            if ag not in age_ids:
+                raise ValueError(f"pediatrics.json {pd['id']} references unknown ageGroup: {ag}")
+        for row in pd.get("pedDosing", []):
+            if row.get("drugId") not in drug_ids:
+                raise ValueError(f"pediatrics.json {pd['id']} pedDosing references unknown drug: {row.get('drugId')}")
+            sk = row.get("suspensionKey")
+            if sk and sk not in susp_keys:
+                raise ValueError(f"pediatrics.json {pd['id']} references unknown suspensionKey: {sk}")
+        for g in pd.get("guidelines", []):
+            if g.get("docId") and g["docId"] not in doc_stems:
+                raise ValueError(f"pediatrics.json {pd['id']} references unknown docId: {g['docId']}")
+
     docs_meta = []
     all_chunks = []
-
-    md_files = sorted(DOCS_DIR.glob("*.md"))
-    if not md_files:
-        raise FileNotFoundError(f"No .md files found in {DOCS_DIR}")
 
     for path in md_files:
         doc_id = path.stem
@@ -282,6 +367,7 @@ def build():
         "drugs": drugs,
         "pathogens": pathogens,
         "syndromes": syndromes,
+        "pediatrics": pediatrics,
         "synonyms": synonyms,
         "tiers": tiers,
         "learning": learning,
@@ -310,7 +396,8 @@ def build():
     print(f"Tiers      : {len(tiers.get('tiers', []))}")
     print(f"Learn      : {len(learning.get('classes', []))} classes, {len(learning.get('flashcards', []))} flashcards, {len(learning.get('quiz', []))} quiz")
     print(f"Pathogens  : {len(pathogens)}")
-    print(f"Syndromes  : {len(syndromes)}")
+    print(f"Syndromes  : {len(syndromes)} adult")
+    print(f"Pediatrics : {len(pediatrics.get('diseases', []))} diseases")
     print(f"Synonyms   : {len(synonyms)} groups")
     print(f"Documents  : {len(docs_meta)}")
     print(f"Chunks     : {len(all_chunks)}")

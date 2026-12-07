@@ -2199,5 +2199,413 @@
       "mechanism": "Gắn thuận nghịch tiểu đơn vị 30S ngăn gắn aminoacyl-tRNA; thấm nội bào rất tốt nên hiệu quả cao với Chlamydia, Rickettsia, không điển hình.",
       "keyAdr": "Loét thực quản (uống nhiều nước, ngồi thẳng ≥30p), nhạy cảm ánh sáng, biến màu răng ở trẻ <8 tuổi."
     }
+  },
+  {
+    "id": "amoxicillin",
+    "name": "Amoxicillin",
+    "vnName": "Amoxicillin (đơn độc)",
+    "group": "Penicillin phổ mở rộng",
+    "tier": 1,
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Streptococcus spp. (bao gồm S. pneumoniae nhạy/giảm nhạy với liều cao, liên cầu nhóm A), Enterococcus faecalis, một số H. influenzae không sinh beta-lactamase.",
+    "dosingSources": [
+      {
+        "source": "WHO Children Update & AAP",
+        "year": 2024,
+        "adult": "500 mg PO mỗi 8 giờ (hoặc 875 mg mỗi 12 giờ).",
+        "pediatric": "Viêm phổi trẻ 2–59 tháng / Viêm tai giữa cấp (liều cao): 80–90 mg/kg/ngày chia 2 lần (40–45 mg/kg/lần mỗi 12h, tối đa 3.000 mg/ngày; BV Nhi TW cho phép tới 4.000 mg/ngày).\nViêm họng do GAS: 50 mg/kg/ngày 1 lần/ngày (tối đa 1.000 mg/ngày) x 10 ngày.",
+        "docId": "WHO_AWaRe_Update_Children_2024",
+        "searchAnchor": "Table 3. Pneumonia"
+      },
+      {
+        "source": "BV Nhi TW (2018) & Bộ Y tế QĐ 708",
+        "year": 2018,
+        "adult": "500 mg x 3 lần/ngày (CAP ngoại trú, BYT 2015).",
+        "pediatric": "Viêm phổi cộng đồng trẻ em: 90–100 mg/kg/24h chia 2–3 lần (tối đa 4 g/ngày).",
+        "docId": "VN_BV_Nhi_Trung_Uong_Nhiem_Khuan_Nhi_Khoa",
+        "searchAnchor": "Amoxicillin 90-100mg/kg/24"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "500 mg mỗi 8 giờ",
+      "crcl_20_50": "500 mg mỗi 12 giờ (khi CrCl 10–30 mL/ph)",
+      "crcl_10_20": "500 mg mỗi 12 giờ",
+      "crcl_lt_10": "500 mg mỗi 24 giờ",
+      "hd": "500 mg mỗi 24 giờ (bù 1 liều sau lọc máu)",
+      "pd": "250 mg mỗi 12 giờ",
+      "cvvh": "500 mg mỗi 12 giờ",
+      "source": "QĐ 708/BYT & Dược thư Quốc gia VN"
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Lựa chọn đầu tay (WHO Access) cho viêm phổi cộng đồng nhẹ-vừa, viêm tai giữa cấp và viêm họng liên cầu nhóm A ở trẻ em.",
+      "Dùng liều cao 80–90 mg/kg/ngày giúp vượt qua tình trạng S. pneumoniae giảm nhạy cảm penicillin tại cộng đồng."
+    ],
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP / Transpeptidase)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Gắn vào enzyme PBP ngăn liên kết chéo peptidoglycan thành tế bào vi khuẩn; dạng uống hấp thu tốt hơn Ampicillin (>75–90%) và không bị ảnh hưởng bởi thức ăn.",
+      "keyAdr": "Phát ban (đặc biệt ban sần nếu nhầm với tăng bạch cầu đơn nhân nhiễm khuẩn EBV), tiêu chảy nhẹ, quá mẫn penicillin."
+    }
+  },
+  {
+    "id": "ampicillin",
+    "name": "Ampicillin",
+    "vnName": "Ampicillin (tiêm TM/TB)",
+    "group": "Penicillin phổ mở rộng",
+    "tier": 1,
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Listeria monocytogenes, Streptococcus nhóm B (S. agalactiae), Enterococcus faecalis, liên cầu nhóm A, một số trực khuẩn Gram âm không sinh beta-lactamase.",
+    "dosingSources": [
+      {
+        "source": "WHO Children Update (0–59 ngày)",
+        "year": 2024,
+        "adult": "2 g IV mỗi 4 giờ (viêm màng não do Listeria, kết hợp Gentamicin).",
+        "pediatric": "Sơ sinh 0–6 ngày: 50 mg/kg/liều IV/IM mỗi 12h.\nSơ sinh 7–59 ngày: 50 mg/kg/liều IV/IM mỗi 8h.\nViêm màng não sơ sinh / >1 tháng: 100 mg/kg/liều (hoặc 200–300 mg/kg/ngày chia 4–6 lần, tối đa 12 g/ngày).",
+        "docId": "WHO_AWaRe_Update_Children_2024",
+        "searchAnchor": "Table 2. Serious bacterial infections"
+      },
+      {
+        "source": "WHO Meningitis 2025 & BV Nhi TW",
+        "year": 2025,
+        "adult": "2 g IV mỗi 4h khi có yếu tố nguy cơ Listeria (>60 tuổi hoặc suy giảm miễn dịch).",
+        "pediatric": "Trẻ >1 tháng viêm phổi nặng: 150–200 mg/kg/ngày chia 4 lần IV chậm (BV Nhi TW).",
+        "docId": "WHO_AWaRe_Update_Meningitis_2025",
+        "searchAnchor": "Listeria"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "1–2 g IV mỗi 6 giờ",
+      "crcl_20_50": "1–2 g IV mỗi 8 giờ",
+      "crcl_10_20": "1–2 g IV mỗi 8–12 giờ",
+      "crcl_lt_10": "1–2 g IV mỗi 12 giờ",
+      "hd": "1–2 g IV mỗi 12 giờ (bù liều sau HD)",
+      "pd": "1–2 g IV mỗi 12–24 giờ",
+      "cvvh": "1–2 g IV mỗi 6–8 giờ",
+      "source": "VNACCM 2020 & BV Nhi TW"
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Kháng sinh BẮT BUỘC phải thêm vào phác đồ viêm màng não ở trẻ sơ sinh / nhũ nhi <3 tháng và người >60 tuổi để phủ Listeria monocytogenes.",
+      "Cặp bài trùng kinh điển Ampicillin + Gentamicin là phác đồ đầu tay (WHO 2024) cho nhiễm khuẩn huyết và viêm phổi sơ sinh 0–59 ngày."
+    ],
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP / Transpeptidase)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Aminopenicillin gắn chọn lọc PBP ức chế tổng hợp peptidoglycan; có ái lực tốt với PBP của Listeria và Enterococcus faecalis (vượt trội cephalosporin).",
+      "keyAdr": "Phát ban sẩn, dị ứng/sốc phản vệ penicillin, tiêu chảy; tiêm tĩnh mạch nhanh liều rất cao có thể gây co giật."
+    }
+  },
+  {
+    "id": "penicillin-g-v",
+    "name": "Penicillin G / Benzathine / Penicillin V",
+    "vnName": "Penicillin G · Benzathine Penicillin · Penicillin V",
+    "group": "Penicillin tự nhiên",
+    "tier": 1,
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Streptococcus pyogenes (GAS — hầu như chưa kháng), S. agalactiae (GBS), Treponema pallidum (giang mai), Streptococcus pneumoniae còn nhạy, một số kỵ khí vùng miệng.",
+    "dosingSources": [
+      {
+        "source": "IDSA GAS Pharyngitis & WHO STI 2024",
+        "year": 2024,
+        "adult": "Viêm họng GAS: Penicillin V 500 mg PO mỗi 12h x 10 ngày hoặc Benzathine penicillin G 1,2 triệu UI IM 1 liều.\nGiang mai sớm: Benzathine penicillin G 2,4 triệu UI IM 1 liều.",
+        "pediatric": "Viêm họng GAS: Penicillin V 250 mg PO x 2–3 lần/ngày (<27 kg) hoặc 500 mg x 2 lần/ngày (≥27 kg) x 10 ngày; HOẶC Benzathine penicillin G IM 1 liều duy nhất (<27 kg: 600.000 UI; ≥27 kg: 1.200.000 UI).",
+        "docId": "IDSA_GAS_Pharyngitis",
+        "searchAnchor": "Table 2."
+      },
+      {
+        "source": "VNACCM 2020 (Trang 16–20)",
+        "year": 2020,
+        "adult": "Penicillin G 2–4 triệu UI IV mỗi 4 giờ trong viêm nội tâm mạc hoặc giang mai thần kinh.",
+        "pediatric": "Trẻ <40 kg: 75.000–150.000 UI/kg/ngày IV chia 4–6 lần (viêm màng não/GBS có thể tới 250.000–400.000 UI/kg/ngày).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh",
+        "searchAnchor": "75.000-150.000"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "Liều chuẩn theo chỉ định",
+      "crcl_20_50": "75% liều chuẩn mỗi 4–6h",
+      "crcl_10_20": "50% liều chuẩn mỗi 6h",
+      "crcl_lt_10": "20–50% liều chuẩn mỗi 6–8h (tránh >10 triệu UI/ngày)",
+      "hd": "500.000 UI–2 triệu UI mỗi 6–8h sau HD",
+      "pd": "Giảm liều ~50–75%",
+      "cvvh": "75% liều chuẩn",
+      "source": "VNACCM 2020 & BYT QĐ 708"
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Benzathine penicillin G tiêm bắp 1 liều duy nhất đảm bảo tuân thủ 100% để điều trị viêm họng GAS và dự phòng thấp tim cấp/tái phát.",
+      "KHÔNG BAO GIỜ tiêm tĩnh mạch Benzathine penicillin G (chỉ tiêm bắp sâu) vì có thể gây thuyên tắc tử vong."
+    ],
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP / Transpeptidase)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Penicillin tự nhiên gắn ái lực cao vào PBP của liên cầu và xoắn khuẩn, nhưng dễ bị penicillinase của tụ cầu vàng thủy phân.",
+      "keyAdr": "Phản ứng quá mẫn / sốc phản vệ, phản ứng Jarisch-Herxheimer khi điều trị giang mai, co giật nếu truyền IV quá liều ở bệnh nhân suy thận."
+    }
+  },
+  {
+    "id": "oxacillin-cloxacillin",
+    "name": "Oxacillin / Cloxacillin",
+    "vnName": "Oxacillin · Cloxacillin (Kháng tụ cầu MSSA)",
+    "group": "Penicillin kháng tụ cầu",
+    "tier": 1,
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Đặc hiệu Staphylococcus aureus nhạy methicillin (MSSA) sinh penicillinase và Streptococcus pyogenes; KHÔNG phủ MRSA, Enterococcus hay Gram âm.",
+    "dosingSources": [
+      {
+        "source": "WHO Children Update (0–59 ngày) & BV Nhi TW",
+        "year": 2024,
+        "adult": "Oxacillin/Cloxacillin 2 g IV mỗi 4–6 giờ (nhiễm khuẩn huyết, viêm nội tâm mạc, viêm xương tủy MSSA).",
+        "pediatric": "Sơ sinh 0–59 ngày nghi tụ cầu (WHO 2024): Cloxacillin 50 mg/kg/liều IV/IM (mỗi 12h tuần đầu; mỗi 8h sau tuần đầu).\nTrẻ >1 tháng NKH/Viêm xương tủy/Viêm khớp MSSA: Oxacillin/Cloxacillin 100–200 mg/kg/ngày IV chia 4 lần (tối đa 12 g/ngày).",
+        "docId": "WHO_AWaRe_Update_Children_2024",
+        "searchAnchor": "Cloxacillin"
+      },
+      {
+        "source": "Bộ Y tế – QĐ 708/QĐ-BYT",
+        "year": 2015,
+        "adult": "Oxacillin 1–2 g IV mỗi 4–6h; Cloxacillin uống 500 mg mỗi 6h.",
+        "pediatric": "Trẻ em 100–200 mg/kg/ngày chia 4–6 lần IV trong viêm xương khớp/SSTI do tụ cầu.",
+        "docId": "VN_BYT_QD708_2015_Huong_dan_su_dung_khang_sinh",
+        "searchAnchor": "Oxacillin"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "Không cần chỉnh liều",
+      "crcl_20_50": "Không cần chỉnh liều",
+      "crcl_10_20": "Không cần chỉnh liều",
+      "crcl_lt_10": "Dùng giới hạn dưới của khoảng liều (giảm nhẹ nếu kèm suy gan)",
+      "hd": "Không cần bù liều sau HD",
+      "pd": "Không cần chỉnh liều",
+      "cvvh": "Không cần chỉnh liều",
+      "source": "IDSA / Dược thư Lâm sàng (thải qua cả mật & thận)"
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Nếu cấy ra MSSA, bắt buộc xuống thang từ Vancomycin về Oxacillin/Cloxacillin hoặc Cefazolin vì tỷ lệ diệt khuẩn và sống còn vượt trội hơn hẳn.",
+      "Không cần chỉnh liều phức tạp ở bệnh nhân suy thận nhẹ-trung bình nhưng cần lưu ý tăng men gan hoặc viêm thận kẽ dị ứng."
+    ],
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP / Transpeptidase)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Chuỗi nhánh cồng kềnh isoxazolyl bảo vệ vòng beta-lactam khỏi penicillinase của tụ cầu vàng, cho phép gắn PBP diệt MSSA hiệu quả.",
+      "keyAdr": "Viêm tĩnh mạch nơi tiêm, tăng men gan/viêm gan ứ mật, giảm bạch cầu trung tính, viêm thận kẽ cấp."
+    }
+  },
+  {
+    "id": "cephalexin",
+    "name": "Cephalexin",
+    "vnName": "Cephalexin (TH1 uống)",
+    "group": "Cephalosporin thế hệ 1",
+    "tier": 1,
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "MSSA, Streptococcus pyogenes (GAS), một phần E. coli / Klebsiella / P. mirabilis không kháng thuốc trong đường tiểu dưới.",
+    "dosingSources": [
+      {
+        "source": "IDSA/PIDS 2021–2023 (AHO/ABA) & IDSA GAS",
+        "year": 2023,
+        "adult": "500 mg PO mỗi 6–12 giờ (viêm bàng quang, da mô mềm nhẹ).",
+        "pediatric": "NKTN / Da mô mềm nhẹ: 25–50 mg/kg/ngày PO chia 2–4 lần (tối đa 2 g/ngày).\nChuyển tiếp đường uống Viêm xương tủy (AHO) / Viêm khớp (ABA) do MSSA: 75–100 mg/kg/ngày (tới 100–150 mg/kg/ngày) chia 3–4 lần (tối đa 4 g/ngày).",
+        "docId": "IDSA_PIDS_2021_Pediatric_Osteomyelitis",
+        "searchAnchor": "oral"
+      },
+      {
+        "source": "Bộ Y tế – QĐ 708/QĐ-BYT",
+        "year": 2015,
+        "adult": "500 mg x 2 lần/ngày x 5 ngày (viêm bàng quang cấp).",
+        "pediatric": "25–50 mg/kg/ngày chia 2–4 lần (NKTN, chốc lở, viêm họng dị ứng penicillin không quá mẫn type I).",
+        "docId": "VN_BYT_QD708_2015_Huong_dan_su_dung_khang_sinh",
+        "searchAnchor": "Cephalexin"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "500 mg mỗi 6–8 giờ",
+      "crcl_20_50": "500 mg mỗi 8–12 giờ",
+      "crcl_10_20": "250–500 mg mỗi 12 giờ",
+      "crcl_lt_10": "250 mg mỗi 12–24 giờ",
+      "hd": "250–500 mg sau mỗi buổi HD",
+      "pd": "250 mg mỗi 12–24 giờ",
+      "cvvh": "500 mg mỗi 8–12 giờ",
+      "source": "Dược thư Lâm sàng Thận"
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Kháng sinh uống WHO Access chủ lực trong chuyển tiếp đường uống (IV → PO step-down) cho viêm xương tủy/viêm khớp trẻ em do MSSA và điều trị chốc/viêm mô tế bào nhẹ.",
+      "Có thể thay thế khi trẻ dị ứng nhẹ với penicillin (không sốc phản vệ) trong viêm họng liên cầu nhóm A (20 mg/kg/lần x 2 lần/ngày)."
+    ],
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Cephalosporin thế hệ 1 gắn vào PBP của cầu khuẩn Gram dương (MSSA, liên cầu); bền vững với penicillinase tụ cầu nhưng dễ bị beta-lactamase Gram âm phá hủy.",
+      "keyAdr": "Rối loạn tiêu hóa nhẹ, buồn nôn, tiêu chảy, phát ban dị ứng."
+    }
+  },
+  {
+    "id": "cefixime",
+    "name": "Cefixime",
+    "vnName": "Cefixime (TH3 uống)",
+    "group": "Cephalosporin thế hệ 3",
+    "tier": 1,
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Enterobacterales (E. coli, Klebsiella, Proteus, Shigella, Salmonella không ESBL), H. influenzae, M. catarrhalis, N. gonorrhoeae; YẾU trên tụ cầu (MSSA) và KHÔNG phủ Pseudomonas.",
+    "dosingSources": [
+      {
+        "source": "WHO Children Update (Tiêu chảy phân máu) & AAP UTI",
+        "year": 2024,
+        "adult": "400 mg/ngày PO (chia 1–2 lần); lậu cầu hàng 2: 800 mg PO liều đơn (WHO STI 2024).",
+        "pediatric": "Nhiễm khuẩn tiết niệu (UTI) >2 tháng / Viêm thận bể thận đường uống: 8 mg/kg/ngày 1 lần/ngày (hoặc ngày đầu 16 mg/kg chia 2 rồi 8 mg/kg/ngày, tối đa 400 mg/ngày).\nTiêu chảy phân máu (WHO 2024): 10 mg/kg mỗi 24h PO x 5 ngày (BV Nhi TW: 8–10 mg/kg/ngày).",
+        "docId": "WHO_AWaRe_Update_Children_2024",
+        "searchAnchor": "Cefixime"
+      },
+      {
+        "source": "BV Nhi TW (2018)",
+        "year": 2018,
+        "adult": "400 mg/ngày uống.",
+        "pediatric": "Shigella/lỵ: 8–10 mg/kg/ngày chia 2 lần x 3–5 ngày.",
+        "docId": "VN_BV_Nhi_Trung_Uong_Nhiem_Khuan_Nhi_Khoa",
+        "searchAnchor": "cefixim"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "400 mg mỗi 24 giờ",
+      "crcl_20_50": "300 mg mỗi 24 giờ (hoặc 75% liều)",
+      "crcl_10_20": "200 mg mỗi 24 giờ (50% liều)",
+      "crcl_lt_10": "200 mg mỗi 24 giờ",
+      "hd": "200–300 mg mỗi 24 giờ",
+      "pd": "200 mg mỗi 24 giờ",
+      "cvvh": "300 mg mỗi 24 giờ",
+      "source": "Dược thư & AAP Pediatric Renal"
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Rất tốt cho nhiễm khuẩn tiết niệu và lỵ trẻ em nhưng KHÔNG dùng trị nhiễm khuẩn da-mô mềm hay nghi tụ cầu vàng (hoạt tính trên MSSA rất kém).",
+      "Nên hạn chế lạm dụng cho viêm họng/viêm hô hấp nhẹ vì thuộc nhóm WHO Watch dễ chọn lọc vi khuẩn sinh ESBL."
+    ],
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Cephalosporin thế hệ 3 đường uống gắn ái lực cao vào PBP của trực khuẩn Gram âm đường ruột và đường hô hấp, nhưng ái lực rất yếu trên tụ cầu vàng.",
+      "keyAdr": "Tiêu chảy (khá thường gặp ở trẻ em), đau bụng, phân lỏng, rối loạn hệ vi khuẩn đường ruột."
+    }
+  },
+  {
+    "id": "clindamycin",
+    "name": "Clindamycin",
+    "vnName": "Clindamycin",
+    "group": "Lincosamide",
+    "tier": 1,
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Cầu khuẩn Gram dương (MSSA, một phần CA-MRSA, Streptococcus pyogenes, S. pneumoniae nhạy) và vi khuẩn kỵ khí trên cơ hoành. KHÔNG phủ Gram âm hiếu khí.",
+    "dosingSources": [
+      {
+        "source": "IDSA GAS Pharyngitis & PIDS/IDSA AHO/ABA",
+        "year": 2023,
+        "adult": "Uống: 300–450 mg mỗi 6–8h.\nTiêm TM: 600 mg mỗi 8h (hoặc 900 mg mỗi 8h trong nhiễm khuẩn nặng/viêm cân cơ hoại tử).",
+        "pediatric": "Viêm họng GAS dị ứng penicillin / Viêm tai giữa dị ứng nặng: 20–30 mg/kg/ngày chia 3 lần PO (GAS: 21 mg/kg/ngày, tối đa 300 mg/lần x 10 ngày).\nDa-mô mềm (CA-MRSA) / Viêm xương tủy (AHO) / Viêm khớp (ABA): 30–40 mg/kg/ngày chia 3–4 lần (tối đa PO 1.800 mg/ngày; IV 2.700 mg/ngày).",
+        "docId": "IDSA_GAS_Pharyngitis",
+        "searchAnchor": "Clindamycin"
+      },
+      {
+        "source": "BV Nhi TW (2018)",
+        "year": 2018,
+        "adult": "600 mg IV mỗi 8h.",
+        "pediatric": "Viêm phổi hít / Nghi tụ cầu dị ứng beta-lactam / Áp xe phổi: 30–40 mg/kg/ngày chia 3–4 lần (tối đa 1,8 g/ngày uống).",
+        "docId": "VN_BV_Nhi_Trung_Uong_Nhiem_Khuan_Nhi_Khoa",
+        "searchAnchor": "Clindamycin: 30- 40 mg/kg"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "Không cần chỉnh liều",
+      "crcl_20_50": "Không cần chỉnh liều",
+      "crcl_10_20": "Không cần chỉnh liều",
+      "crcl_lt_10": "Không cần chỉnh liều (thải chủ yếu qua gan mật)",
+      "hd": "Không cần chỉnh liều",
+      "pd": "Không cần chỉnh liều",
+      "cvvh": "Không cần chỉnh liều",
+      "source": "BV Nhi TW & Dược thư Quốc gia"
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Luôn kiểm tra test D-zone trước khi dùng Clindamycin điều trị tụ cầu/liên cầu đã kháng Erythromycin (nguy cơ kháng cảm ứng gen erm).",
+      "Ức chế sản xuất ngoại độc tố tại Ribosome 50S nên đặc biệt hữu ích trong viêm cân cơ hoại tử, hội chứng sốc nhiễm độc hoặc viêm phổi tụ cầu PVL+."
+    ],
+    "pharmacology": {
+      "targetSite": "Tiểu đơn vị Ribosome 50S",
+      "targetId": "ribosome-50s",
+      "actionType": "Kìm khuẩn (ức chế ngoại độc tố mạnh)",
+      "pkpd": "AUC0–24 / MIC",
+      "mechanism": "Gắn vào vị trí 23S rRNA của tiểu đơn vị Ribosome 50S ngăn kéo dài chuỗi peptide; thấm rất tốt vào mô xương, áp xe và kẽ tế bào.",
+      "keyAdr": "Tiêu chảy và viêm đại tràng giả mạc do Clostridioides difficile (nguy cơ cao nhất trong các kháng sinh thường dùng), vị đắng khó uống ở dạng hỗn dịch."
+    }
+  },
+  {
+    "id": "clarithromycin",
+    "name": "Clarithromycin",
+    "vnName": "Clarithromycin",
+    "group": "Macrolide",
+    "tier": 1,
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Vi khuẩn không điển hình (Mycoplasma pneumoniae, Chlamydophila pneumoniae, Legionella), Bordetella pertussis, H. pylori, liên cầu còn nhạy.",
+    "dosingSources": [
+      {
+        "source": "IDSA GAS Pharyngitis & CDC Pertussis",
+        "year": 2024,
+        "adult": "500 mg PO mỗi 12 giờ (hoặc 250 mg mỗi 12h trong GAS/CAP nhẹ).",
+        "pediatric": "Trẻ ≥1 tháng: 15 mg/kg/ngày PO chia 2 lần mỗi 12h (tối đa 500 mg/lần = 1.000 mg/ngày).\nHo gà (≥1 tháng): 7 ngày.\nViêm họng GAS dị ứng penicillin: 10 ngày.\nCHỐNG CHỈ ĐỊNH tương đối ở trẻ <1 tháng tuổi (nguy cơ hẹp phì đại môn vị IHPS — ưu tiên Azithromycin).",
+        "docId": "IDSA_GAS_Pharyngitis",
+        "searchAnchor": "Clarithromycin"
+      },
+      {
+        "source": "Bộ Y tế – QĐ 708/QĐ-BYT & BV Nhi TW",
+        "year": 2018,
+        "adult": "500 mg x 2 lần/ngày (CAP ngoại trú).",
+        "pediatric": "Viêm phổi không điển hình trẻ em: 15 mg/kg/ngày chia 2 lần PO x 7–14 ngày.",
+        "docId": "VN_BV_Nhi_Trung_Uong_Nhiem_Khuan_Nhi_Khoa",
+        "searchAnchor": "Clarithromycin"
+      }
+    ],
+    "renal": {
+      "crcl_50_80": "500 mg mỗi 12 giờ",
+      "crcl_20_50": "500 mg mỗi 12–24 giờ (giảm 50% khi CrCl <30)",
+      "crcl_10_20": "250 mg mỗi 12 giờ hoặc 500 mg mỗi 24 giờ",
+      "crcl_lt_10": "250 mg mỗi 24 giờ",
+      "hd": "250 mg mỗi 24 giờ sau HD",
+      "pd": "250 mg mỗi 24 giờ",
+      "cvvh": "250–500 mg mỗi 12–24 giờ",
+      "source": "Dược thư & QĐ 708/BYT"
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Ở trẻ <1 tháng bị ho gà hoặc Chlamydia, TRÁNH dùng Erythromycin và Clarithromycin vì tăng nguy cơ hẹp phì đại cơ môn vị ở trẻ sơ sinh (IHPS); chọn Azithromycin.",
+      "Ức chế mạnh enzym CYP3A4 — lưu ý tương tác với thuốc chống động kinh, tacrolimus, statin và kéo dài QTc."
+    ],
+    "pharmacology": {
+      "targetSite": "Tiểu đơn vị Ribosome 50S",
+      "targetId": "ribosome-50s",
+      "actionType": "Kìm khuẩn",
+      "pkpd": "AUC0–24 / MIC",
+      "mechanism": "Gắn thuận nghịch vào vị trí 23S rRNA tiểu đơn vị 50S chặn đường hầm thoát chuỗi peptide mới tổng hợp, nồng độ nội bào trong đại thực bào phế nang rất cao.",
+      "keyAdr": "Ức chế mạnh CYP3A4 (gây nhiều tương tác thuốc hơn Azithromycin), vị kim loại/đắng, đau bụng, kéo dài QTc, nguy cơ IHPS nếu dùng ở trẻ <1 tháng."
+    }
   }
 ]

@@ -1,66 +1,476 @@
 [
-  ["viem phoi", "pneumonia", "cap", "hap", "vap", "l-rti", "viem phoi cong dong", "viem phoi benh vien", "viem phoi tho may"],
-  ["nhiem khuan tiet nieu", "nhiem trung tiet nieu", "nhiem trung tieu", "uti", "uuti", "cuti", "viem bang quang", "cystitis", "viem dai be than", "viem than be than", "pyelonephritis", "urinary tract infection"],
-  ["nhiem khuan huyet", "nhiem trung huyet", "bsi", "bacteremia", "bloodstream infection", "sepsis", "soc nhiem khuan", "septic shock"],
-  ["viem mang nao", "viem mang nao mu", "meningitis", "cns", "he than kinh trung uong", "brain", "csf"],
-  ["nhiem khuan o bung", "nhiem trung o bung", "iai", "intra-abdominal", "viem phuc mac", "peritonitis", "dich bang", "sbp", "viem tuy cap", "nhiem trung duong tieu hoa"],
-  ["da mo mem", "nhiem khuan da", "nhiem trung da", "ssti", "viem mo te bao", "cellulitis", "skin and soft tissue"],
-  ["tre em", "nhi khoa", "pediatric", "children", "infant", "so sinh", "neonatal", "neonate"],
-  ["tinh duc", "sti", "lau", "benh lau", "gonorrhoeae", "gonococcal", "giang mai", "syphilis", "chlamydia", "trichomonas", "vaginalis"],
-  ["tieu chay", "diarrhoea", "diarrhea", "phan mau", "ly truc khuan"],
-  ["esbl", "esbl-e", "extended-spectrum beta-lactamase", "sinh esbl"],
-  ["ampc", "ampc-e", "enterobacter cloacae", "klebsiella aerogenes", "citrobacter freundii", "hafnia alvei"],
-  ["cre", "carbapenem-resistant enterobacterales", "khang carbapenem", "sieu khuan", "kpc", "ndm", "oxa-48", "mbl", "metallo-beta-lactamase"],
-  ["pseudomonas", "pseudomonas aeruginosa", "truc khuan mu xanh", "dtr", "crpa", "dtr p. aeruginosa"],
-  ["acinetobacter", "acinetobacter baumannii", "crab", "carbapenem-resistant acinetobacter"],
-  ["stenotrophomonas", "stenotrophomonas maltophilia", "s. maltophilia"],
-  ["mrsa", "tu cau vang", "staphylococcus aureus", "mssa", "tu cau khang methicillin"],
-  ["vre", "enterococcus", "khang vancomycin", "vrsa"],
-  ["amikacin", "amk"],
-  ["gentamicin", "gentamycin"],
-  ["tobramycin", "tobramicin"],
-  ["plazomicin", "zemdri"],
-  ["ciprofloxacin", "ciprofloxacine", "cip"],
-  ["levofloxacin", "levo"],
-  ["moxifloxacin", "moxi"],
-  ["meropenem", "mero", "mem"],
-  ["imipenem", "imipenem-cilastatin", "imp", "imi"],
-  ["ertapenem", "ert"],
-  ["doripenem", "dori"],
-  ["piperacillin-tazobactam", "piperacillin", "tazobactam", "pip-tazo", "piptazo", "piperacilin-tazobactam"],
-  ["ampicillin-sulbactam", "ampicilin-sulbactam", "sulbactam", "unasyn"],
-  ["amoxicillin-clavulanate", "amoxicillin-clavulanic", "amox-clav", "augmentin", "amoxicilin-clavulanat"],
-  ["cefoperazone-sulbactam", "cefoperazon-sulbactam", "cefoperazon/sulbactam", "sulperazon"],
-  ["ceftazidime", "ceftazidim", "caz"],
-  ["cefepime", "cefepim", "cef"],
-  ["cefotaxime", "cefotaxim"],
-  ["ceftriaxone", "ceftriaxon"],
-  ["cefuroxime", "cefuroxim"],
-  ["cefazolin", "cefazol"],
-  ["ceftazidime-avibactam", "ceftazidim-avibactam", "caz-avi", "zavicefta"],
-  ["ceftolozane-tazobactam", "ceftolozan-tazobactam", "zerbaxa"],
-  ["imipenem-cilastatin-relebactam", "imipenem-relebactam", "imi-rel", "recarbrio"],
-  ["meropenem-vaborbactam", "mem-vab", "vabomere"],
-  ["aztreonam-avibactam", "atm-avi", "emblaveo"],
-  ["cefepime-enmetazobactam", "exblifep"],
-  ["cefiderocol", "fetcroja"],
-  ["sulbactam-durlobactam", "xacduro"],
-  ["colistin", "polymyxin", "polymyxin b", "polymyxin e", "colistimethate"],
-  ["vancomycin", "vanco", "tdm vancomycin", "auc/mic"],
-  ["teicoplanin", "targocid"],
-  ["linezolid", "zyvox", "oxazolidinone"],
-  ["daptomycin", "lipopeptide"],
-  ["tigecycline", "tigecyclin", "tygacil"],
-  ["eravacycline", "eravacyclin", "xerava"],
-  ["minocycline", "minocyclin"],
-  ["fosfomycin", "fosfomycin iv", "fosfomycin uong", "monurol"],
-  ["trimethoprim-sulfamethoxazole", "tmp-smx", "cotrimoxazole", "bactrim", "sulfamethoxazole-trimethoprim"],
-  ["nitrofurantoin", "macrobid"],
-  ["gepotidacin", "pivmecillinam", "mecillinam", "sulopenem", "sulopenem etzadroxil"],
-  ["metronidazole", "metronidazol", "tinidazole"],
-  ["azithromycin", "clarithromycin", "macrolide"],
-  ["suy than", "crcl", "clcr", "egfr", "chinh lieu than", "renal", "loc mau", "hd", "pd", "cvvh", "arc", "tang thanh thai than"],
-  ["truyen keo dai", "extended infusion", "tkd", "pk/pd", "y-site"],
-  ["du phong phau thuat", "surgical prophylaxis", "khang sinh du phong"],
-  ["thai ky", "phu nu co thai", "pregnancy", "cho con bu", "breastfeeding"]
+  [
+    "viem phoi",
+    "pneumonia",
+    "cap",
+    "hap",
+    "vap",
+    "l-rti",
+    "viem phoi cong dong",
+    "viem phoi benh vien",
+    "viem phoi tho may"
+  ],
+  [
+    "nhiem khuan tiet nieu",
+    "nhiem trung tiet nieu",
+    "nhiem trung tieu",
+    "uti",
+    "uuti",
+    "cuti",
+    "viem bang quang",
+    "cystitis",
+    "viem dai be than",
+    "viem than be than",
+    "pyelonephritis",
+    "urinary tract infection"
+  ],
+  [
+    "nhiem khuan huyet",
+    "nhiem trung huyet",
+    "bsi",
+    "bacteremia",
+    "bloodstream infection",
+    "sepsis",
+    "soc nhiem khuan",
+    "septic shock"
+  ],
+  [
+    "viem mang nao",
+    "viem mang nao mu",
+    "meningitis",
+    "cns",
+    "he than kinh trung uong",
+    "brain",
+    "csf"
+  ],
+  [
+    "nhiem khuan o bung",
+    "nhiem trung o bung",
+    "iai",
+    "intra-abdominal",
+    "viem phuc mac",
+    "peritonitis",
+    "dich bang",
+    "sbp",
+    "viem tuy cap",
+    "nhiem trung duong tieu hoa"
+  ],
+  [
+    "da mo mem",
+    "nhiem khuan da",
+    "nhiem trung da",
+    "ssti",
+    "viem mo te bao",
+    "cellulitis",
+    "skin and soft tissue"
+  ],
+  [
+    "tre em",
+    "nhi khoa",
+    "pediatric",
+    "children",
+    "infant",
+    "so sinh",
+    "neonatal",
+    "neonate"
+  ],
+  [
+    "tinh duc",
+    "sti",
+    "lau",
+    "benh lau",
+    "gonorrhoeae",
+    "gonococcal",
+    "giang mai",
+    "syphilis",
+    "chlamydia",
+    "trichomonas",
+    "vaginalis"
+  ],
+  [
+    "tieu chay",
+    "diarrhoea",
+    "diarrhea",
+    "phan mau",
+    "ly truc khuan"
+  ],
+  [
+    "esbl",
+    "esbl-e",
+    "extended-spectrum beta-lactamase",
+    "sinh esbl"
+  ],
+  [
+    "ampc",
+    "ampc-e",
+    "enterobacter cloacae",
+    "klebsiella aerogenes",
+    "citrobacter freundii",
+    "hafnia alvei"
+  ],
+  [
+    "cre",
+    "carbapenem-resistant enterobacterales",
+    "khang carbapenem",
+    "sieu khuan",
+    "kpc",
+    "ndm",
+    "oxa-48",
+    "mbl",
+    "metallo-beta-lactamase"
+  ],
+  [
+    "pseudomonas",
+    "pseudomonas aeruginosa",
+    "truc khuan mu xanh",
+    "dtr",
+    "crpa",
+    "dtr p. aeruginosa"
+  ],
+  [
+    "acinetobacter",
+    "acinetobacter baumannii",
+    "crab",
+    "carbapenem-resistant acinetobacter"
+  ],
+  [
+    "stenotrophomonas",
+    "stenotrophomonas maltophilia",
+    "s. maltophilia"
+  ],
+  [
+    "mrsa",
+    "tu cau vang",
+    "staphylococcus aureus",
+    "mssa",
+    "tu cau khang methicillin"
+  ],
+  [
+    "vre",
+    "enterococcus",
+    "khang vancomycin",
+    "vrsa"
+  ],
+  [
+    "amikacin",
+    "amk"
+  ],
+  [
+    "gentamicin",
+    "gentamycin"
+  ],
+  [
+    "tobramycin",
+    "tobramicin"
+  ],
+  [
+    "plazomicin",
+    "zemdri"
+  ],
+  [
+    "ciprofloxacin",
+    "ciprofloxacine",
+    "cip"
+  ],
+  [
+    "levofloxacin",
+    "levo"
+  ],
+  [
+    "moxifloxacin",
+    "moxi"
+  ],
+  [
+    "meropenem",
+    "mero",
+    "mem"
+  ],
+  [
+    "imipenem",
+    "imipenem-cilastatin",
+    "imp",
+    "imi"
+  ],
+  [
+    "ertapenem",
+    "ert"
+  ],
+  [
+    "doripenem",
+    "dori"
+  ],
+  [
+    "piperacillin-tazobactam",
+    "piperacillin",
+    "tazobactam",
+    "pip-tazo",
+    "piptazo",
+    "piperacilin-tazobactam"
+  ],
+  [
+    "ampicillin-sulbactam",
+    "ampicilin-sulbactam",
+    "sulbactam",
+    "unasyn"
+  ],
+  [
+    "amoxicillin-clavulanate",
+    "amoxicillin-clavulanic",
+    "amox-clav",
+    "augmentin",
+    "amoxicilin-clavulanat"
+  ],
+  [
+    "cefoperazone-sulbactam",
+    "cefoperazon-sulbactam",
+    "cefoperazon/sulbactam",
+    "sulperazon"
+  ],
+  [
+    "ceftazidime",
+    "ceftazidim",
+    "caz"
+  ],
+  [
+    "cefepime",
+    "cefepim",
+    "cef"
+  ],
+  [
+    "cefotaxime",
+    "cefotaxim"
+  ],
+  [
+    "ceftriaxone",
+    "ceftriaxon"
+  ],
+  [
+    "cefuroxime",
+    "cefuroxim"
+  ],
+  [
+    "cefazolin",
+    "cefazol"
+  ],
+  [
+    "ceftazidime-avibactam",
+    "ceftazidim-avibactam",
+    "caz-avi",
+    "zavicefta"
+  ],
+  [
+    "ceftolozane-tazobactam",
+    "ceftolozan-tazobactam",
+    "zerbaxa"
+  ],
+  [
+    "imipenem-cilastatin-relebactam",
+    "imipenem-relebactam",
+    "imi-rel",
+    "recarbrio"
+  ],
+  [
+    "meropenem-vaborbactam",
+    "mem-vab",
+    "vabomere"
+  ],
+  [
+    "aztreonam-avibactam",
+    "atm-avi",
+    "emblaveo"
+  ],
+  [
+    "cefepime-enmetazobactam",
+    "exblifep"
+  ],
+  [
+    "cefiderocol",
+    "fetcroja"
+  ],
+  [
+    "sulbactam-durlobactam",
+    "xacduro"
+  ],
+  [
+    "colistin",
+    "polymyxin",
+    "polymyxin b",
+    "polymyxin e",
+    "colistimethate"
+  ],
+  [
+    "vancomycin",
+    "vanco",
+    "tdm vancomycin",
+    "auc/mic"
+  ],
+  [
+    "teicoplanin",
+    "targocid"
+  ],
+  [
+    "linezolid",
+    "zyvox",
+    "oxazolidinone"
+  ],
+  [
+    "daptomycin",
+    "lipopeptide"
+  ],
+  [
+    "tigecycline",
+    "tigecyclin",
+    "tygacil"
+  ],
+  [
+    "eravacycline",
+    "eravacyclin",
+    "xerava"
+  ],
+  [
+    "minocycline",
+    "minocyclin"
+  ],
+  [
+    "fosfomycin",
+    "fosfomycin iv",
+    "fosfomycin uong",
+    "monurol"
+  ],
+  [
+    "trimethoprim-sulfamethoxazole",
+    "tmp-smx",
+    "cotrimoxazole",
+    "bactrim",
+    "sulfamethoxazole-trimethoprim"
+  ],
+  [
+    "nitrofurantoin",
+    "macrobid"
+  ],
+  [
+    "gepotidacin",
+    "pivmecillinam",
+    "mecillinam",
+    "sulopenem",
+    "sulopenem etzadroxil"
+  ],
+  [
+    "metronidazole",
+    "metronidazol",
+    "tinidazole"
+  ],
+  [
+    "azithromycin",
+    "clarithromycin",
+    "macrolide"
+  ],
+  [
+    "suy than",
+    "crcl",
+    "clcr",
+    "egfr",
+    "chinh lieu than",
+    "renal",
+    "loc mau",
+    "hd",
+    "pd",
+    "cvvh",
+    "arc",
+    "tang thanh thai than"
+  ],
+  [
+    "truyen keo dai",
+    "extended infusion",
+    "tkd",
+    "pk/pd",
+    "y-site"
+  ],
+  [
+    "du phong phau thuat",
+    "surgical prophylaxis",
+    "khang sinh du phong"
+  ],
+  [
+    "thai ky",
+    "phu nu co thai",
+    "pregnancy",
+    "cho con bu",
+    "breastfeeding"
+  ],
+  [
+    "nhi khoa",
+    "pediatric",
+    "pediatrics",
+    "tre em",
+    "so sinh",
+    "nhu nhi",
+    "neonatal",
+    "children"
+  ],
+  [
+    "viem tai giua",
+    "otitis media",
+    "aom",
+    "acute otitis media",
+    "otitis"
+  ],
+  [
+    "viem hong",
+    "viem amidan",
+    "pharyngitis",
+    "tonsillitis",
+    "gas",
+    "lien cau nhom a",
+    "strep throat"
+  ],
+  [
+    "viem xoang",
+    "viem mui xoang",
+    "sinusitis",
+    "rhinosinusitis",
+    "abrs"
+  ],
+  [
+    "viem xuong tuy",
+    "viem xuong",
+    "osteomyelitis",
+    "aho"
+  ],
+  [
+    "viem khop nhiem khuan",
+    "viem khop mu",
+    "septic arthritis",
+    "bacterial arthritis",
+    "aba"
+  ],
+  [
+    "ho ga",
+    "pertussis",
+    "whooping cough",
+    "bordetella"
+  ],
+  [
+    "choc lo",
+    "choc",
+    "impetigo",
+    "viem mo te bao",
+    "ssti"
+  ],
+  [
+    "amoxicillin",
+    "amox",
+    "amoxycillin",
+    "ampicillin",
+    "penicillin",
+    "benzathine",
+    "oxacillin",
+    "cloxacillin"
+  ],
+  [
+    "cephalexin",
+    "cefixime",
+    "clindamycin",
+    "clarithromycin"
+  ]
 ]
