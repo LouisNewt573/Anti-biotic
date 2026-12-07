@@ -4,9 +4,10 @@ Kho lưu trữ các tài liệu hướng dẫn sử dụng kháng sinh mới nh�
 
 ## 0. Sử dụng Hệ thống Tra cứu Kháng sinh Offline ([`index.html`](index.html))
 
-- **Mở trực tiếp offline:** Tải/mở file [`index.html`](index.html) bằng mọi trình duyệt trên máy tính hoặc điện thoại (`file://`), không cần cài đặt hay chạy server, không cần kết nối Internet.
+- **Mở trực tiếp offline hoặc trên điện thoại:** Mở [`index.html`](index.html) bằng trình duyệt hoặc qua GitHub Pages. Tối ưu giao diện cảm ứng một tay trên điện thoại (Bottom Navigation Bar, tách màn hình Danh sách ↔ Chi tiết, bảng chỉnh thận dọc 2 cột, hỗ trợ **"Thêm vào màn hình chính" trên iPhone**).
 - **Tính năng chính:**
-  - **Thuốc & Liều dùng (49 kháng sinh):** Đối chiếu liều IDSA 2026 vs VNACCM 2020 vs BV Bệnh Nhiệt đới, gắn nhãn **WHO AWaRe** (`Access`/`Watch`/`Reserve`) và **Bộ Y tế QĐ 5631/2115** (`Nhóm 1`/`Nhóm 2`), bảng chỉnh liều suy thận (7 mức) và điểm gãy nhạy cảm **CLSI 2026**.
+  - **Thuốc & Liều dùng (49 kháng sinh):** Đối chiếu liều IDSA 2026 vs VNACCM 2020 vs BV Bệnh Nhiệt đới, gắn nhãn **Bậc 1–4**, **WHO AWaRe** (`Access`/`Watch`/`Reserve`) và **Bộ Y tế QĐ 5631/2115** (`Nhóm 1`/`Nhóm 2`), bảng chỉnh liều suy thận và điểm gãy nhạy cảm **CLSI 2026**.
+  - **Phân bậc Kháng sinh (4 Bậc):** Sơ đồ leo thang từ Cộng đồng (Bậc 1) → Phủ ESBL (Bậc 2) → Phổ rộng ICU (Bậc 3) → Cứu cánh siêu kháng (Bậc 4), lọc theo 6 hệ cơ quan kèm Checklist 5 bước kiểm tra trước khi leo thang.
   - **Vi khuẩn đa kháng (8 tác nhân):** ESBL-E, AmpC-E, CRE (KPC / NDM / OXA-48), DTR *P. aeruginosa*, CRAB, *S. maltophilia*, MRSA, VRE.
   - **Bệnh lý & Phác đồ (8 hội chứng):** Sắp xếp nguồn mới nhất ở trên kèm cảnh báo niên đại rõ ràng với BYT QĐ 708/2015.
   - **Máy tính CrCl / eGFR / IBW:** Hỗ trợ `µmol/L` và `mg/dL` (Cockcroft-Gault & CKD-EPI 2021), áp dụng trực tiếp để tự động highlight mức liều chỉnh thận phù hợp trên toàn hệ thống.

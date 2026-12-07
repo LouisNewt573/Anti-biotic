@@ -52,7 +52,8 @@
       "IDSA 2026 nhấn mạnh dùng AdjBW cho bệnh nhân ≥125% cân nặng lý tưởng (IBW).",
       "Nếu dự kiến điều trị ≥72 giờ cần làm TDM (mục tiêu Ctrough <5 mg/L hoặc AUC0–24 200–300 mg·h/L).",
       "Nguy cơ độc thận và độc tai tăng theo thời gian dùng."
-    ]
+    ],
+    "tier": 3
   },
   {
     "id": "amoxicillin-clavulanate",
@@ -82,7 +83,8 @@
     "clinicalPearls": [
       "IDSA 2026 khuyến cáo không dùng amoxicillin-clavulanat cho nhiễm khuẩn tiết niệu do ESBL-E ngay cả khi kháng sinh đồ còn nhạy in vitro.",
       "Chú ý giới hạn liều tối đa của thành phần acid clavulanic (≤1,2 g/ngày ở người lớn) để tránh độc gan ứ mật."
-    ]
+    ],
+    "tier": 1
   },
   {
     "id": "ampicillin-sulbactam",
@@ -136,7 +138,8 @@
     "clinicalPearls": [
       "Đối với CRAB, cần phân biệt rõ liều thường quy (tối đa 4 g sulbactam/ngày) và liều cao đặc hiệu CRAB (9 g sulbactam = 27 g ampicillin-sulbactam/ngày).",
       "Chú ý pha loãng ở nồng độ tối đa cho phép theo tờ hướng dẫn khi truyền liều cao."
-    ]
+    ],
+    "tier": 1
   },
   {
     "id": "azithromycin",
@@ -172,7 +175,8 @@
     "clinicalPearls": [
       "WHO 2024 nâng liều azithromycin lên 2 g PO khi phối hợp điều trị lậu cầu để đối phó gia tăng MIC.",
       "Theo dõi khoảng QT khi phối hợp với fluoroquinolon hoặc các thuốc kéo dài QT."
-    ]
+    ],
+    "tier": 1
   },
   {
     "id": "aztreonam",
@@ -218,7 +222,8 @@
     "clinicalPearls": [
       "An toàn cho bệnh nhân dị ứng nặng với penicillin/cephalosporin (trừ trường hợp dị ứng chéo hiếm gặp với ceftazidime do giống chuỗi nhánh).",
       "Theo dõi men gan hàng tuần nếu dùng aztreonam liều 6–8 g/ngày."
-    ]
+    ],
+    "tier": 3
   },
   {
     "id": "aztreonam-avibactam",
@@ -248,7 +253,8 @@
     "clinicalPearls": [
       "Là chế phẩm cố định được FDA phê duyệt mới (có trong IDSA 2026) để điều trị CRE sinh NDM và lựa chọn thay thế cho S. maltophilia.",
       "Giảm nguy cơ quá tải thể tích/sai sót pha truyền so với truyền đồng thời hai chai ceftazidime-avibactam + aztreonam."
-    ]
+    ],
+    "tier": 4
   },
   {
     "id": "cefazolin",
@@ -272,7 +278,8 @@
     "clinicalPearls": [
       "Lựa chọn ưu tiên hàng đầu điều trị nhiễm khuẩn huyết/viêm nội tâm mạc do MSSA (vượt trội hơn vancomycin).",
       "Kháng sinh chuẩn trong dự phòng phẫu thuật sạch và sạch-nhiễm."
-    ]
+    ],
+    "tier": 1
   },
   {
     "id": "cefepime",
@@ -319,7 +326,8 @@
       "Là lựa chọn ưu tiên của IDSA 2026 cho AmpC-E (E. cloacae, K. aerogenes, C. freundii, H. alvei) khi MIC ≤8 µg/mL.",
       "IDSA 2026 khuyến cáo tránh dùng cefepime cho cUTI hoặc nhiễm khuẩn ngoài đường tiểu do ESBL-E kể cả khi in vitro nhạy cảm.",
       "Bắt buộc chỉnh liều thận để phòng ngừa bệnh não do cefepime."
-    ]
+    ],
+    "tier": 3
   },
   {
     "id": "cefepime-enmetazobactam",
@@ -354,7 +362,8 @@
     "clinicalPearls": [
       "Chiến lược tiết kiệm carbapenem mới (carbapenem-sparing) cho nhiễm khuẩn do ESBL-E.",
       "Cần kéo dài thời gian truyền lên 4 giờ khi bệnh nhân có tăng thanh thải thận (CrCL ≥130 mL/ph)."
-    ]
+    ],
+    "tier": 2
   },
   {
     "id": "cefiderocol",
@@ -390,7 +399,8 @@
       "Cập nhật IDSA 2026: Được chỉ định là đơn trị liệu ƯU TIÊN cho nhiễm khuẩn xâm lấn do S. maltophilia.",
       "Ưu tiên cho NDM-CRE và DTR P. aeruginosa sinh MBL (NDM/VIM/IMP).",
       "Trong CRAB, IDSA 2026 xếp cefiderocol (phối hợp ≥1 thuốc khác) là lựa chọn thay thế khi không có sulbactam-durlobactam."
-    ]
+    ],
+    "tier": 4
   },
   {
     "id": "cefotaxime",
@@ -429,7 +439,8 @@
     "clinicalPearls": [
       "An toàn hơn ceftriaxone ở trẻ sơ sinh có tăng bilirubin máu.",
       "IDSA 2026 khuyến cáo không dùng cefotaxim cho nhiễm khuẩn xâm lấn do AmpC-E (nguy cơ chọn lọc đột biến kháng cảm ứng)."
-    ]
+    ],
+    "tier": 1
   },
   {
     "id": "ceftazidime",
@@ -469,7 +480,8 @@
     "clinicalPearls": [
       "Kháng sinh chủ lực điều trị bệnh Melioidosis (Whitmore - Burkholderia pseudomallei) giai đoạn tấn công.",
       "Tuyệt đối không dùng điều trị Stenotrophomonas maltophilia."
-    ]
+    ],
+    "tier": 3
   },
   {
     "id": "ceftazidime-avibactam",
@@ -505,7 +517,8 @@
     "clinicalPearls": [
       "Lựa chọn ưu tiên cho CRE sinh OXA-48 và KPC (nhưng tỷ lệ đột biến kháng khi điều trị KPC ~10%, cao hơn meropenem-vaborbactam và imipenem-relebactam <3%).",
       "Phối hợp ceftazidime-avibactam + aztreonam (Y-site) là phác đồ thay thế chuẩn cho CRE sinh NDM khi chưa có aztreonam-avibactam."
-    ]
+    ],
+    "tier": 4
   },
   {
     "id": "ceftolozane-tazobactam",
@@ -541,7 +554,8 @@
     "clinicalPearls": [
       "IDSA 2026 ưu tiên ceftolozane-tazobactam (liều 3 g mỗi 8h) cho viêm phổi bệnh viện/thở máy do DTR P. aeruginosa.",
       "Tỷ lệ xuất hiện kháng thuốc trong quá trình điều trị DTR P. aeruginosa khoảng 20% với các beta-lactam mới."
-    ]
+    ],
+    "tier": 4
   },
   {
     "id": "ceftriaxone",
@@ -571,7 +585,8 @@
     "clinicalPearls": [
       "Không cần chỉnh liều ở bệnh nhân suy thận đơn thuần (thải trừ kép qua thận và mật).",
       "IDSA 2026: E. coli, K. pneumoniae, K. oxytoca có MIC ceftriaxone ≥4 µg/mL được coi là dấu chỉ điểm sinh ESBL. Không dùng ceftriaxone cho nhiễm khuẩn xâm lấn do nhóm AmpC nguy cơ trung bình."
-    ]
+    ],
+    "tier": 1
   },
   {
     "id": "cefuroxime",
@@ -604,7 +619,8 @@
     "clsi2026": null,
     "clinicalPearls": [
       "Thuốc đường uống/tiêm phổ biến cho nhiễm khuẩn hô hấp, tiết niệu, da-mô mềm mức độ nhẹ-trung bình (nhóm nguy cơ thấp VNACCM)."
-    ]
+    ],
+    "tier": 1
   },
   {
     "id": "ciprofloxacin",
@@ -650,7 +666,8 @@
     "clinicalPearls": [
       "Sinh khả dụng đường uống rất cao (~70–80%), lý tưởng để chuyển đổi IV sang PO khi bệnh nhân ổn định và vi khuẩn còn nhạy.",
       "Thuộc Nhóm 2 cần giám sát theo BYT QĐ 5631/2115 để tránh lạm dụng trong viêm bàng quang đơn thuần hoặc nhiễm khuẩn hô hấp cộng đồng."
-    ]
+    ],
+    "tier": 2
   },
   {
     "id": "colistin",
@@ -697,7 +714,8 @@
       "Bắt buộc dùng liều nạp (loading dose) cho mọi mức chức năng thận khi điều trị nhiễm khuẩn nặng.",
       "Độc tính thận rất cao — theo dõi creatinin hàng ngày, tránh phối hợp thuốc độc thận khác nếu có thể.",
       "Colistin dạng tiền chất (CMS) đạt nồng độ nước tiểu cao nên được ưu tiên hơn polymyxin B nếu buộc phải dùng polymyxin trị UTI."
-    ]
+    ],
+    "tier": 4
   },
   {
     "id": "daptomycin",
@@ -720,7 +738,8 @@
     "clinicalPearls": [
       "CHỐNG CHỈ ĐỊNH trong viêm phổi vì bị chất hoạt diện phế nang (surfactant) bất hoạt.",
       "Theo dõi men cơ CPK hàng tuần (ngừng thuốc nếu tăng CPK kèm triệu chứng cơ)."
-    ]
+    ],
+    "tier": 4
   },
   {
     "id": "eravacycline",
@@ -749,7 +768,8 @@
     "clinicalPearls": [
       "IDSA 2026: KHÔNG khuyến cáo đơn trị liệu cho nhiễm khuẩn huyết hoặc nhiễm khuẩn đường tiết niệu do nồng độ huyết thanh và nước tiểu thấp.",
       "Không cần chỉnh liều ở bệnh nhân suy thận."
-    ]
+    ],
+    "tier": 4
   },
   {
     "id": "ertapenem",
@@ -796,7 +816,8 @@
     "clinicalPearls": [
       "Carbapenem nhóm 1 ưu tiên trong chiến lược tiết kiệm carbapenem kháng Pseudomonas (dùng cho ESBL-E khi không nghi P. aeruginosa).",
       "IDSA 2026: Ở bệnh nhân hồi sức nặng hoặc giảm albumin máu nên ưu tiên meropenem hoặc imipenem hơn ertapenem vì ertapenem gắn protein huyết tương rất cao."
-    ]
+    ],
+    "tier": 2
   },
   {
     "id": "fosfomycin",
@@ -831,7 +852,8 @@
     "clinicalPearls": [
       "Fosfomycin đường uống không khuyến cáo cho nhiễm khuẩn ngoài E. coli hoặc viêm đài bể thận (nồng độ nhu mô thận thấp).",
       "Fosfomycin truyền TM có hàm lượng natri rất cao — thận trọng ở người cao tuổi và bệnh nhân suy tim."
-    ]
+    ],
+    "tier": 2
   },
   {
     "id": "gentamicin",
@@ -877,7 +899,8 @@
     "clinicalPearls": [
       "Dùng AdjBW nếu bệnh nhân ≥125% IBW.",
       "Theo dõi nồng độ đáy <1 mg/L nếu truyền đa liều ≥72 giờ."
-    ]
+    ],
+    "tier": 1
   },
   {
     "id": "gepotidacin",
@@ -906,7 +929,8 @@
     "clinicalPearls": [
       "Không bị kháng chéo với đột biến đơn điểm gây kháng ciprofloxacin/levofloxacin.",
       "Tác dụng phụ hay gặp nhất là tiêu chảy nhẹ đến trung bình. Lưu ý thuốc có hoạt tính trên N. gonorrhoeae nên tránh lạm dụng."
-    ]
+    ],
+    "tier": 2
   },
   {
     "id": "imipenem-cilastatin",
@@ -955,7 +979,8 @@
     "clinicalPearls": [
       "Nguy cơ co giật cao hơn meropenem — tránh dùng cho viêm màng não hoặc bệnh nhân có ngưỡng co giật thấp/suy thận nặng không chỉnh liều.",
       "Giảm nồng độ acid valproic trong máu mạnh tương tự các carbapenem khác."
-    ]
+    ],
+    "tier": 3
   },
   {
     "id": "imipenem-cilastatin-relebactam",
@@ -984,7 +1009,8 @@
     "clinicalPearls": [
       "Một trong 3 lựa chọn ưu tiên cho KPC-CRE (cùng meropenem-vaborbactam và ceftazidime-avibactam).",
       "Truyền 30 phút (không cần truyền 3 giờ như meropenem-vaborbactam)."
-    ]
+    ],
+    "tier": 4
   },
   {
     "id": "levofloxacin",
@@ -1029,7 +1055,8 @@
     "clinicalPearls": [
       "Sinh khả dụng đường uống ~99% — thuận tiện xuống thang từ IV sang PO.",
       "Là thành phần trong phác đồ phối hợp thay thế cho S. maltophilia (IDSA 2026), cần theo dõi nguy cơ đứt gân, kéo dài QT và che lấp chẩn đoán lao."
-    ]
+    ],
+    "tier": 2
   },
   {
     "id": "linezolid",
@@ -1060,7 +1087,8 @@
       "Không cần chỉnh liều theo chức năng thận.",
       "Theo dõi công thức máu hàng tuần khi dùng >10–14 ngày (nguy cơ ức chế tủy xương, giảm tiểu cầu).",
       "Ức chế MAO yếu — thận trọng tương tác hội chứng serotonin với thuốc chống trầm cảm SSRI/SNRI."
-    ]
+    ],
+    "tier": 3
   },
   {
     "id": "meropenem",
@@ -1109,7 +1137,8 @@
     "clinicalPearls": [
       "Liều đầu tiên cần truyền nhanh 30–60 phút để đạt nồng độ đỉnh sớm, các liều duy trì truyền kéo dài 3 giờ trong NaCl 0,9%.",
       "IDSA 2026 & BVBND đều khẳng định: phối hợp Colistin + Meropenem liều cao KHÔNG cải thiện hiệu quả với CRAB so với các lựa chọn khác."
-    ]
+    ],
+    "tier": 3
   },
   {
     "id": "meropenem-vaborbactam",
@@ -1139,7 +1168,8 @@
     "clinicalPearls": [
       "Được IDSA 2026 ưu tiên hàng đầu cho KPC-CRE nhờ tỷ lệ phát sinh kháng thuốc trong điều trị thấp hơn ceftazidime-avibactam.",
       "Vaborbactam không ức chế được OXA-48 hoặc MBL (NDM)."
-    ]
+    ],
+    "tier": 4
   },
   {
     "id": "metronidazole",
@@ -1169,7 +1199,8 @@
     "clinicalPearls": [
       "Phổ kỵ khí kết hợp rất tốt với ceftriaxone/cefepime trong nhiễm khuẩn ổ bụng (chú ý không cần phối hợp thêm nếu đã dùng carbapenem hoặc piperacillin-tazobactam).",
       "Tránh rượu bia trong khi dùng thuốc và ít nhất 48h sau ngừng thuốc."
-    ]
+    ],
+    "tier": 1
   },
   {
     "id": "minocycline",
@@ -1198,7 +1229,8 @@
     "clinicalPearls": [
       "IDSA 2026: Dùng liều cao 200 mg mỗi 12h trong phác đồ phối hợp cho CRAB hoặc S. maltophilia.",
       "Không dùng đơn trị liệu trong nhiễm khuẩn tiết niệu do nồng độ nước tiểu thấp."
-    ]
+    ],
+    "tier": 3
   },
   {
     "id": "nitrofurantoin",
@@ -1233,7 +1265,8 @@
     "clinicalPearls": [
       "Chỉ dùng cho viêm bàng quang cấp (uUTI); KHÔNG dùng cho viêm đài bể thận (cUTI) hay nhiễm khuẩn huyết vì không đạt nồng độ mô.",
       "Thận trọng/tránh dùng nếu CrCL <30 mL/ph do giảm hiệu quả tại nước tiểu và tăng nguy cơ độc tính."
-    ]
+    ],
+    "tier": 1
   },
   {
     "id": "piperacillin-tazobactam",
@@ -1279,7 +1312,8 @@
     "clinicalPearls": [
       "Nếu đã khởi trị kinh nghiệm cho viêm bàng quang do ESBL-E và bệnh nhân cải thiện thì không cần đổi thuốc; nhưng với nhiễm khuẩn huyết do ESBL-E cần chuyển sang carbapenem.",
       "Thận trọng tăng nguy cơ tổn thương thận cấp khi phối hợp với vancomycin."
-    ]
+    ],
+    "tier": 3
   },
   {
     "id": "pivmecillinam",
@@ -1307,7 +1341,8 @@
     },
     "clinicalPearls": [
       "Là lựa chọn ưu tiên mới của IDSA 2026 cho viêm bàng quang không biến chứng do ESBL-E."
-    ]
+    ],
+    "tier": 2
   },
   {
     "id": "plazomicin",
@@ -1335,7 +1370,8 @@
     },
     "clinicalPearls": [
       "Cảnh báo: Nhiều chủng CRE sinh NDM mang đồng thời gen methyltransferase nên kháng tất cả aminoglycoside kể cả plazomicin."
-    ]
+    ],
+    "tier": 4
   },
   {
     "id": "polymyxin-b",
@@ -1370,7 +1406,8 @@
     "clinicalPearls": [
       "Được ưa chuộng hơn colistin cho nhiễm khuẩn toàn thân ngoài đường niệu vì nồng độ huyết tương dễ dự đoán và ít độc thận hơn.",
       "Không dùng điều trị nhiễm khuẩn tiết niệu vì thải trừ qua thận ở dạng hoạt tính rất thấp."
-    ]
+    ],
+    "tier": 4
   },
   {
     "id": "sulbactam-durlobactam",
@@ -1405,7 +1442,8 @@
     "clinicalPearls": [
       "IDSA 2026 & BVBND đều xếp sulbactam-durlobactam + carbapenem (meropenem hoặc imipenem) là lựa chọn ƯU TIÊN SỐ 1 cho nhiễm khuẩn xâm lấn do CRAB.",
       "Cẩn thận khi kê đơn/pha chế vì đóng gói phối hợp nhiều lọ riêng biệt (1 lọ 1 g sulbactam + 2 lọ 0,5 g durlobactam)."
-    ]
+    ],
+    "tier": 4
   },
   {
     "id": "sulopenem",
@@ -1434,7 +1472,8 @@
     "clinicalPearls": [
       "Lựa chọn ưu tiên đường uống mới cho ESBL-E uUTI (và dùng chuyển tiếp đường uống cho ESBL-E cUTI sau khi đã cải thiện với kháng sinh IV ban đầu).",
       "Thành phần probenecid ức chế bài tiết ở ống thận, có thể làm tăng nồng độ methotrexate, piperacillin, sulfonamide."
-    ]
+    ],
+    "tier": 2
   },
   {
     "id": "teicoplanin",
@@ -1457,7 +1496,8 @@
     "clsi2026": null,
     "clinicalPearls": [
       "Bắt buộc dùng đủ 3 liều nạp mỗi 12h để nhanh chóng đạt nồng độ điều trị (thường sau 3–4 ngày mới đạt ổn định nếu không nạp)."
-    ]
+    ],
+    "tier": 3
   },
   {
     "id": "tigecycline",
@@ -1499,7 +1539,8 @@
     "clinicalPearls": [
       "KHÔNG khuyến cáo cho nhiễm khuẩn huyết hoặc nhiễm khuẩn đường tiết niệu (nồng độ máu và nước tiểu thấp, tăng nguy cơ tử vong).",
       "Trong điều trị nhiễm khuẩn nặng/VAP/đa kháng do CRE hoặc CRAB, IDSA 2026 & BVBND dùng chế độ liều cao (200 mg tải → 100 mg mỗi 12h)."
-    ]
+    ],
+    "tier": 4
   },
   {
     "id": "tobramycin",
@@ -1538,7 +1579,8 @@
     "clinicalPearls": [
       "Dùng AdjBW nếu bệnh nhân ≥125% IBW.",
       "IDSA 2026: Có thể chọn làm thuốc thay thế đơn trị (1 lần/ngày) cho cUTI do DTR P. aeruginosa."
-    ]
+    ],
+    "tier": 3
   },
   {
     "id": "tmp-smx",
@@ -1573,7 +1615,8 @@
     "clinicalPearls": [
       "Sinh khả dụng đường uống rất tốt; là thuốc hàng đầu để xuống thang đường uống trong ESBL-E/CRE cUTI nếu còn nhạy.",
       "Theo dõi điện giải (tăng K+ máu), creatinin (lưu ý tăng giả creatinin do ức chế bài tiết ống thận) và công thức máu khi dùng liều cao."
-    ]
+    ],
+    "tier": 1
   },
   {
     "id": "vancomycin",
@@ -1614,7 +1657,8 @@
     "clinicalPearls": [
       "Hiện nay khuyến cáo TDM theo AUC0–24/MIC (400–600 mg·h/L) thay vì chỉ dựa vào Ctrough 15–20 mg/L để giảm nguy cơ độc thận.",
       "Theo dõi sát chức năng thận, đặc biệt khi phối hợp với piperacillin-tazobactam hoặc aminoglycoside."
-    ]
+    ],
+    "tier": 3
   },
   {
     "id": "cefoperazone-sulbactam",
@@ -1644,7 +1688,8 @@
     "clinicalPearls": [
       "Cefoperazon có chuỗi nhánh N-methylthiotetrazole (NMTT) có thể gây giảm prothrombin/chảy máu và phản ứng giống disulfiram với rượu.",
       "Cần chỉnh liều thành phần sulbactam nếu CrCL <30 mL/ph."
-    ]
+    ],
+    "tier": 3
   },
   {
     "id": "cefoxitin",
@@ -1676,7 +1721,8 @@
     "clsi2026": null,
     "clinicalPearls": [
       "Là chất cảm ứng mạnh men AmpC — không dùng cho các chủng thuộc nhóm AmpC-E."
-    ]
+    ],
+    "tier": 1
   },
   {
     "id": "doripenem",
@@ -1699,7 +1745,8 @@
     "clinicalPearls": [
       "Thuộc danh mục kháng sinh ưu tiên quản lý (Nhóm 1) theo BYT QĐ 5631/2115.",
       "Ít được dùng hơn meropenem/imipenem trong viêm phổi thở máy do dữ liệu thử nghiệm lâm sàng hạn chế."
-    ]
+    ],
+    "tier": 3
   },
   {
     "id": "moxifloxacin",
@@ -1728,7 +1775,8 @@
     "clinicalPearls": [
       "Không cần chỉnh liều suy thận; nhưng KHÔNG dùng điều trị nhiễm khuẩn tiết niệu vì thải trừ qua nước tiểu dạng hoạt tính rất thấp.",
       "Có hoạt tính trên Mycobacterium tuberculosis — cần loại trừ lao phổi trước khi kê đơn viêm phổi cộng đồng."
-    ]
+    ],
+    "tier": 2
   },
   {
     "id": "doxycycline",
@@ -1757,6 +1805,7 @@
     "clinicalPearls": [
       "IDSA 2026: Tránh dùng doxycycline điều trị ESBL-E uUTI vì chỉ 35–60% thuốc bài tiết qua nước tiểu dưới dạng không đổi.",
       "Uống với nhiều nước và giữ tư thế thẳng ít nhất 30 phút để tránh loét thực quản."
-    ]
+    ],
+    "tier": 1
   }
 ]

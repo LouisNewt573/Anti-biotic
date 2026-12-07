@@ -6,6 +6,7 @@
     pathogens: [],
     syndromes: [],
     synonyms: [],
+    tiers: { checklist: [], organs: [], tiers: [] },
     docs: [],
     chunks: [],
   };
@@ -27,11 +28,17 @@
     },
   };
 
+  const isDesktopInitial = typeof window !== "undefined" ? window.innerWidth > 768 : true;
+
   const state = {
     activeTab: "drugs",
     selectedDrugId: DATA.drugs[0] ? DATA.drugs[0].id : null,
     selectedPathogenId: DATA.pathogens[0] ? DATA.pathogens[0].id : null,
     selectedSyndromeId: DATA.syndromes[0] ? DATA.syndromes[0].id : null,
+    activeTierOrgan: "all",
+    tierChecklistOpen: isDesktopInitial,
+    mobileDetailOpen: { drugs: false, pathogens: false, syndromes: false },
+    mobileFiltersOpen: false,
     activeDocId: "",
     ftQuery: "",
     ftUseSynonyms: true,
@@ -39,10 +46,10 @@
     readerDocId: null,
     readerFocusChunkId: null,
     readerHighlightTerms: [],
-    patientRenal: null, // { crcl, egfr, ibw, adjbw, band, arcLevel, label }
+    patientRenal: null,
     bookmarks: store.get("abx_bookmarks_v1", []),
     theme: store.get("abx_theme_v1", "light"),
-    drugFilters: { q: "", group: "", aware: "", byt: "", renalOnly: false },
+    drugFilters: { q: "", tier: "", group: "", aware: "", byt: "", renalOnly: false },
     pathogenQuery: "",
     syndromeQuery: "",
     indexReady: false,
@@ -73,7 +80,6 @@
     return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
 
-  // Build normalized synonym groups sorted by phrase length descending for greedy phrase matching
   const SYN_GROUPS = (DATA.synonyms || []).map((grp) =>
     grp.map((t) => ({ raw: t, norm: normalizeText(t) })).filter((t) => t.norm.length > 0)
   );
@@ -103,12 +109,10 @@
     const concepts = [];
     const matchedSyns = new Set();
 
-    // Greedy longest-phrase matching against synonym groups
     for (const p of ALL_SYN_PHRASES) {
       if (p.norm.length < 2) continue;
       const idx = remaining.indexOf(p.norm);
       if (idx !== -1) {
-        // Check word boundaries around match
         const beforeOk = idx === 0 || remaining[idx - 1] === " ";
         const afterPos = idx + p.norm.length;
         const afterOk = afterPos === remaining.length || remaining[afterPos] === " ";
@@ -185,7 +189,6 @@
     const crcl = (((140 - a) * weightUsed) / (72 * scrMg)) * sexFactorCG;
     const crclActual = (((140 - a) * w) / (72 * scrMg)) * sexFactorCG;
 
-    // CKD-EPI 2021 (Race-free)
     const k = sex === "F" ? 0.7 : 0.9;
     const alpha = sex === "F" ? -0.241 : -0.302;
     const sexFactorCKD = sex === "F" ? 1.012 : 1.0;
@@ -239,7 +242,6 @@
     };
   }
 
-  // Expose helper for automated verification
   window.__ABX_UTIL__ = { normalizeText, expandQuery, calcRenalMetrics };
 
   // ---------- UI Helpers ----------
@@ -249,6 +251,12 @@
     el.classList.add("show");
     clearTimeout(showToast._t);
     showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+
+  function scrollPageTopIfMobile() {
+    if (typeof window !== "undefined" && window.innerWidth <= 768 && window.scrollTo) {
+      window.scrollTo(0, 0);
+    }
   }
 
   function awareBadgeHtml(aware) {
@@ -264,6 +272,17 @@
     if (byt === "Nhóm 1") return '<span class="badge badge-byt1">BYT QĐ 5631: Nhóm 1 (Ưu tiên QL)</span>';
     if (byt === "Nhóm 2") return '<span class="badge badge-byt2">BYT QĐ 5631: Nhóm 2 (Theo dõi)</span>';
     return `<span class="badge badge-neutral">${escapeHtml(byt)}</span>`;
+  }
+
+  function tierBadgeHtml(tier) {
+    if (!tier) return "";
+    const labels = {
+      1: "Bậc 1",
+      2: "Bậc 2",
+      3: "Bậc 3",
+      4: "Bậc 4",
+    };
+    return `<span class="badge badge-tier-${tier}">${labels[tier] || `Bậc ${tier}`}</span>`;
   }
 
   function yearBadgeHtml(year) {
@@ -300,14 +319,19 @@
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.tab === tab);
     });
+    document.querySelectorAll(".bottom-nav-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.tab === tab);
+    });
     document.querySelectorAll(".view-panel").forEach((panel) => {
       panel.classList.toggle("active", panel.id === `view-${tab}`);
     });
     renderCurrentView();
+    scrollPageTopIfMobile();
   }
 
   function renderCurrentView() {
     if (state.activeTab === "drugs") renderDrugsView();
+    else if (state.activeTab === "tiers") renderTiersView();
     else if (state.activeTab === "pathogens") renderPathogensView();
     else if (state.activeTab === "syndromes") renderSyndromesView();
     else if (state.activeTab === "calculator") renderCalculator();
@@ -319,6 +343,7 @@
 
   function openDrugById(drugId) {
     state.selectedDrugId = drugId;
+    state.mobileDetailOpen.drugs = true;
     switchTab("drugs");
   }
 
@@ -368,6 +393,7 @@
     const f = state.drugFilters;
     const exp = expandQuery(f.q, true);
     return DATA.drugs.filter((d) => {
+      if (f.tier && String(d.tier) !== String(f.tier)) return false;
       if (f.group && d.group !== f.group) return false;
       if (f.aware) {
         if (f.aware === "Mới") {
@@ -398,12 +424,27 @@
   }
 
   function renderDrugsView() {
+    const splitEl = document.getElementById("drugs-split");
     const listEl = document.getElementById("drugs-list");
     const detailEl = document.getElementById("drug-detail");
+
+    // Sync mobile filter button badge & open state
+    const f = state.drugFilters;
+    const advCount = [f.tier, f.group, f.aware, f.byt, f.renalOnly ? "1" : ""].filter(Boolean).length;
+    const toggleBtn = document.getElementById("toggle-drug-filters");
+    const advEl = document.getElementById("drug-advanced-filters");
+    if (toggleBtn && advEl) {
+      toggleBtn.textContent = advCount > 0 ? `⚙ Bộ lọc (${advCount})` : "⚙ Bộ lọc";
+      toggleBtn.classList.toggle("btn-primary", advCount > 0 || state.mobileFiltersOpen);
+      toggleBtn.setAttribute("aria-expanded", String(state.mobileFiltersOpen));
+      advEl.classList.toggle("open", state.mobileFiltersOpen);
+    }
+
     const filtered = getFilteredDrugs();
     document.getElementById("drugs-list-header").textContent = `Danh sách kháng sinh (${filtered.length}/${DATA.drugs.length})`;
 
     if (filtered.length === 0) {
+      splitEl.classList.remove("mobile-show-detail");
       listEl.innerHTML = '<div class="empty-state">Không tìm thấy thuốc phù hợp bộ lọc.</div>';
       detailEl.innerHTML = '<div class="empty-state">Chọn hoặc thay đổi điều kiện lọc để xem chi tiết kháng sinh.</div>';
       return;
@@ -413,6 +454,8 @@
       state.selectedDrugId = filtered[0].id;
     }
 
+    splitEl.classList.toggle("mobile-show-detail", state.mobileDetailOpen.drugs);
+
     listEl.innerHTML = filtered
       .map(
         (d) => `
@@ -420,6 +463,7 @@
         <div class="list-card-title">${escapeHtml(d.name)}</div>
         <div class="list-card-sub">${escapeHtml(d.group)}</div>
         <div class="badges-row">
+          ${tierBadgeHtml(d.tier)}
           ${awareBadgeHtml(d.aware)}
           ${d.bytStewardship ? `<span class="badge ${d.bytStewardship === "Nhóm 1" ? "badge-byt1" : "badge-byt2"}">${escapeHtml(d.bytStewardship)}</span>` : ""}
           ${d.renal ? '<span class="badge badge-neutral">Chỉnh thận</span>' : ""}
@@ -475,17 +519,39 @@
           ${r.arc_high ? `<div class="outdated-banner ${activeCol === "arc_high" ? "renal-cell-active" : ""}" style="background:var(--new-bg); border-color:var(--new-bd); color:var(--new-fg);">⚡ <strong>Tăng thanh thải thận (ARC):</strong> ${escapeHtml(r.arc_high)} ${activeCol === "arc_high" ? '<span class="renal-active-tag">Phù hợp CrCl BN</span>' : ""}</div>` : ""}
           ${
             hasTableCols
-              ? `<div class="table-wrap"><table class="clinical-table"><thead><tr>${cols
-                  .map(
-                    (c) =>
-                      `<th class="${activeCol === c.key ? "renal-cell-active" : ""}">${escapeHtml(c.label)}${activeCol === c.key ? '<br><span class="renal-active-tag">CrCl BN</span>' : ""}</th>`
-                  )
-                  .join("")}</tr></thead><tbody><tr>${cols
-                  .map(
-                    (c) =>
-                      `<td class="${activeCol === c.key ? "renal-cell-active" : ""}">${escapeHtml(r[c.key] || "—")}</td>`
-                  )
-                  .join("")}</tr></tbody></table></div>`
+              ? `
+                <div class="table-wrap renal-desktop-wrap">
+                  <table class="clinical-table">
+                    <thead><tr>${cols
+                      .map(
+                        (c) =>
+                          `<th class="${activeCol === c.key ? "renal-cell-active" : ""}">${escapeHtml(c.label)}${activeCol === c.key ? '<br><span class="renal-active-tag">CrCl BN</span>' : ""}</th>`
+                      )
+                      .join("")}</tr></thead>
+                    <tbody><tr>${cols
+                      .map(
+                        (c) =>
+                          `<td class="${activeCol === c.key ? "renal-cell-active" : ""}">${escapeHtml(r[c.key] || "—")}</td>`
+                      )
+                      .join("")}</tr></tbody>
+                  </table>
+                </div>
+                <div class="table-wrap renal-mobile-list">
+                  <table class="clinical-table">
+                    <thead><tr><th>Mức chức năng thận</th><th>Liều gợi ý</th></tr></thead>
+                    <tbody>
+                      ${cols
+                        .map(
+                          (c) => `<tr class="${activeCol === c.key ? "renal-row-active" : ""}">
+                            <td><strong>${escapeHtml(c.label)}</strong>${activeCol === c.key ? '<span class="renal-active-tag">CrCl BN</span>' : ""}</td>
+                            <td>${escapeHtml(r[c.key] || "—")}</td>
+                          </tr>`
+                        )
+                        .join("")}
+                    </tbody>
+                  </table>
+                </div>
+              `
               : ""
           }
           ${r.note ? `<div style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">Ghi chú: ${escapeHtml(r.note)}</div>` : ""}
@@ -532,11 +598,17 @@
     }
 
     detailEl.innerHTML = `
+      <div class="mobile-back-bar">
+        <button type="button" class="btn btn-sm" id="back-drugs-list">← Danh sách thuốc</button>
+        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">${escapeHtml(drug.group)}</span>
+      </div>
+
       <div class="detail-header">
         <div>
           <h2 class="detail-title">${escapeHtml(drug.name)}</h2>
           <p class="detail-subtitle">${escapeHtml(drug.vnName && drug.vnName !== drug.name ? `Tên VN: ${drug.vnName} · ` : "")}${escapeHtml(drug.group)}</p>
           <div class="badges-row" style="margin-top:8px;">
+            ${tierBadgeHtml(drug.tier)}
             ${awareBadgeHtml(drug.aware)}
             ${bytBadgeHtml(drug.bytStewardship)}
           </div>
@@ -567,13 +639,22 @@
       }
     `;
 
+    const backBtn = document.getElementById("back-drugs-list");
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        state.mobileDetailOpen.drugs = false;
+        renderDrugsView();
+        scrollPageTopIfMobile();
+      });
+    }
     detailEl.querySelectorAll(".open-doc-btn").forEach((btn) => {
       btn.addEventListener("click", () => openDocAt(btn.dataset.docId, btn.dataset.anchor));
     });
     document.getElementById("bm-drug-btn").addEventListener("click", () => toggleBookmark("drug", drug.id, drug.name));
     document.getElementById("search-drug-ft-btn").addEventListener("click", () => openSearchWithQuery(drug.name.split(" ")[0]));
     document.getElementById("copy-drug-btn").addEventListener("click", () => {
-      const txt = `${drug.name} (${drug.group})\n` +
+      const txt =
+        `${drug.name} (${drug.group} · Bậc ${drug.tier})\n` +
         (drug.dosingSources || []).map((s) => `[${s.source}] ${s.adult || s.notes || ""}`).join("\n");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(() => showToast("Đã sao chép tóm tắt liều dùng"));
@@ -583,8 +664,110 @@
     });
   }
 
+  // ---------- 4-Tier Antibiotic Escalation Ladder View ----------
+  function renderTiersView() {
+    const tiersData = DATA.tiers || { checklist: [], organs: [], tiers: [] };
+    const organPillsEl = document.getElementById("tier-organ-pills");
+    const checklistToggle = document.getElementById("tier-checklist-toggle");
+    const checklistBody = document.getElementById("tier-checklist-body");
+    const checklistArrow = document.getElementById("tier-checklist-arrow");
+    const ladderEl = document.getElementById("tiers-ladder");
+
+    organPillsEl.innerHTML = (tiersData.organs || [])
+      .map(
+        (org) =>
+          `<button type="button" class="organ-pill ${state.activeTierOrgan === org.id ? "active" : ""}" data-organ-id="${escapeHtml(org.id)}">${escapeHtml(org.label)}</button>`
+      )
+      .join("");
+
+    organPillsEl.querySelectorAll("[data-organ-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeTierOrgan = btn.dataset.organId;
+        renderTiersView();
+      });
+    });
+
+    checklistToggle.setAttribute("aria-expanded", String(state.tierChecklistOpen));
+    checklistArrow.textContent = state.tierChecklistOpen ? "Thu gọn ▴" : "Xem chi tiết ▾";
+    checklistBody.classList.toggle("open", state.tierChecklistOpen);
+    checklistBody.innerHTML = `<div class="checklist-grid">${(tiersData.checklist || [])
+      .map(
+        (c) => `<div class="checklist-item">
+          <div class="checklist-step">Bước ${c.step}. ${escapeHtml(c.title)}</div>
+          <div>${escapeHtml(c.detail)}</div>
+        </div>`
+      )
+      .join("")}</div>`;
+
+    const drugMap = {};
+    DATA.drugs.forEach((d) => (drugMap[d.id] = d));
+
+    const renderDrugChips = (ids) => {
+      if (!ids || ids.length === 0) return '<span style="font-size:12.5px; color:var(--text-muted);">Không cần / Theo tình huống cụ thể</span>';
+      return `<div class="badges-row">${ids
+        .map((id) => {
+          const d = drugMap[id];
+          if (!d) return "";
+          return `<button type="button" class="drug-chip-btn" data-tier-drug="${escapeHtml(d.id)}">${escapeHtml(d.name)}</button>`;
+        })
+        .join("")}</div>`;
+    };
+
+    const tiers = tiersData.tiers || [];
+    ladderEl.innerHTML = tiers
+      .map((t, idx) => {
+        const org = (t.byOrgan && t.byOrgan[state.activeTierOrgan]) || (t.byOrgan && t.byOrgan.all) || {};
+        const nextArrow =
+          idx < tiers.length - 1
+            ? `<div class="tier-arrow">
+                <span>⬇️ <strong>Khi không đáp ứng sau 48–72h:</strong> ${escapeHtml(org.escalateWhen || "")}</span>
+                <span>⬆️ <em>Xuống thang khi có KSĐ</em></span>
+              </div>`
+            : "";
+
+        return `
+          <article class="tier-card ${escapeHtml(t.colorClass || `tier-${t.level}`)}">
+            <div class="tier-card-head">
+              <div>
+                <h3 class="tier-title">${escapeHtml(t.title)}</h3>
+                <div class="tier-sub">${escapeHtml(t.subtitle)}</div>
+              </div>
+              <span class="badge badge-neutral">${escapeHtml(t.stewardshipNote)}</span>
+            </div>
+            <div class="tier-card-body">
+              <div style="font-size:13.5px;">
+                <strong>Bối cảnh chỉ định:</strong> ${escapeHtml(org.context || "")}<br>
+                <strong>Tác nhân đích:</strong> ${escapeHtml(org.targets || "")}
+              </div>
+              <div class="tier-meta-grid">
+                <div class="tier-subbox">
+                  <div class="tier-subbox-label">Nhánh Gram âm / Phác đồ chính (bấm xem liều)</div>
+                  ${renderDrugChips(org.gramNegDrugs)}
+                </div>
+                <div class="tier-subbox">
+                  <div class="tier-subbox-label">Gram dương (MRSA/VRE) / Phối hợp bổ sung</div>
+                  ${renderDrugChips(org.gramPosOtherDrugs)}
+                </div>
+              </div>
+              <div class="pearls-box" style="margin:0;">
+                <strong>Lưu ý thực hành:</strong> ${escapeHtml(org.regimenNote || "")}
+                ${idx === tiers.length - 1 && org.escalateWhen ? `<div style="margin-top:4px;"><strong>Xử trí bậc dự trữ:</strong> ${escapeHtml(org.escalateWhen)}</div>` : ""}
+              </div>
+            </div>
+          </article>
+          ${nextArrow}
+        `;
+      })
+      .join("");
+
+    ladderEl.querySelectorAll("[data-tier-drug]").forEach((btn) => {
+      btn.addEventListener("click", () => openDrugById(btn.dataset.tierDrug));
+    });
+  }
+
   // ---------- Pathogens View ----------
   function renderPathogensView() {
+    const splitEl = document.getElementById("pathogens-split");
     const listEl = document.getElementById("pathogens-list");
     const detailEl = document.getElementById("pathogen-detail");
     const exp = expandQuery(state.pathogenQuery, true);
@@ -596,6 +779,7 @@
     });
 
     if (filtered.length === 0) {
+      splitEl.classList.remove("mobile-show-detail");
       listEl.innerHTML = '<div class="empty-state">Không tìm thấy vi khuẩn phù hợp.</div>';
       detailEl.innerHTML = "";
       return;
@@ -604,6 +788,8 @@
     if (!filtered.some((p) => p.id === state.selectedPathogenId)) {
       state.selectedPathogenId = filtered[0].id;
     }
+
+    splitEl.classList.toggle("mobile-show-detail", state.mobileDetailOpen.pathogens);
 
     listEl.innerHTML = filtered
       .map(
@@ -623,6 +809,11 @@
       .filter(Boolean);
 
     detailEl.innerHTML = `
+      <div class="mobile-back-bar">
+        <button type="button" class="btn btn-sm" id="back-pathogens-list">← Danh sách vi khuẩn</button>
+        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">${escapeHtml(item.gram)}</span>
+      </div>
+
       <div class="detail-header">
         <div>
           <h2 class="detail-title">${escapeHtml(item.name)}</h2>
@@ -676,6 +867,14 @@
       }
     `;
 
+    const backBtn = document.getElementById("back-pathogens-list");
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        state.mobileDetailOpen.pathogens = false;
+        renderPathogensView();
+        scrollPageTopIfMobile();
+      });
+    }
     detailEl.querySelectorAll("[data-jump-drug]").forEach((btn) => {
       btn.addEventListener("click", () => openDrugById(btn.dataset.jumpDrug));
     });
@@ -688,6 +887,7 @@
 
   // ---------- Syndromes View ----------
   function renderSyndromesView() {
+    const splitEl = document.getElementById("syndromes-split");
     const listEl = document.getElementById("syndromes-list");
     const detailEl = document.getElementById("syndrome-detail");
     const exp = expandQuery(state.syndromeQuery, true);
@@ -699,6 +899,7 @@
     });
 
     if (filtered.length === 0) {
+      splitEl.classList.remove("mobile-show-detail");
       listEl.innerHTML = '<div class="empty-state">Không tìm thấy hội chứng bệnh lý phù hợp.</div>';
       detailEl.innerHTML = "";
       return;
@@ -707,6 +908,8 @@
     if (!filtered.some((s) => s.id === state.selectedSyndromeId)) {
       state.selectedSyndromeId = filtered[0].id;
     }
+
+    splitEl.classList.toggle("mobile-show-detail", state.mobileDetailOpen.syndromes);
 
     listEl.innerHTML = filtered
       .map(
@@ -726,6 +929,11 @@
       .filter(Boolean);
 
     detailEl.innerHTML = `
+      <div class="mobile-back-bar">
+        <button type="button" class="btn btn-sm" id="back-syndromes-list">← Danh sách bệnh lý</button>
+        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">${escapeHtml(item.category)}</span>
+      </div>
+
       <div class="detail-header">
         <div>
           <h2 class="detail-title">${escapeHtml(item.name)}</h2>
@@ -778,6 +986,14 @@
       </div>
     `;
 
+    const backBtn = document.getElementById("back-syndromes-list");
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        state.mobileDetailOpen.syndromes = false;
+        renderSyndromesView();
+        scrollPageTopIfMobile();
+      });
+    }
     detailEl.querySelectorAll("[data-jump-drug]").forEach((btn) => {
       btn.addEventListener("click", () => openDrugById(btn.dataset.jumpDrug));
     });
@@ -848,7 +1064,6 @@
       </div>
     `;
 
-    // Build quick renal dosing summary table for all drugs with renal table
     let colKey = res.band;
     if (colKey === "arc_130" || colKey === "arc_120") colKey = "arc_high";
     const renalDrugs = DATA.drugs.filter((d) => d.renal);
@@ -861,7 +1076,7 @@
             <tr>
               <th>Kháng sinh</th>
               <th>Mức liều gợi ý theo CrCl hiện tại</th>
-              <th>Thao tác</th>
+              <th>Chi tiết</th>
             </tr>
           </thead>
           <tbody>
@@ -878,7 +1093,7 @@
                 return `<tr>
                   <td><strong>${escapeHtml(d.name)}</strong></td>
                   <td class="${colKey !== "normal" ? "renal-cell-active" : ""}">${escapeHtml(rec)}</td>
-                  <td><button type="button" class="btn btn-sm" data-jump-drug="${escapeHtml(d.id)}">Chi tiết</button></td>
+                  <td><button type="button" class="btn btn-sm" data-jump-drug="${escapeHtml(d.id)}">Xem</button></td>
                 </tr>`;
               })
               .join("")}
@@ -897,7 +1112,7 @@
     if (!res) return;
     state.patientRenal = res;
     const chip = document.getElementById("active-renal-chip");
-    document.getElementById("active-renal-text").textContent = `CrCl: ${res.crcl.toFixed(1)} mL/ph`;
+    document.getElementById("active-renal-text").textContent = `CrCl: ${res.crcl.toFixed(1)}`;
     chip.classList.add("active");
     showToast(`Đã áp dụng CrCl ${res.crcl.toFixed(1)} mL/ph vào tất cả bảng chỉnh liều`);
   }
@@ -916,7 +1131,6 @@
     const sorted = Array.from(new Set(terms.filter((t) => t.length >= 2))).sort((a, b) => b.length - a.length).slice(0, 14);
     if (sorted.length === 0) return safe;
 
-    // Also match common Vietnamese accented characters lazily by checking normalized positions when simple regex misses
     const pattern = new RegExp(`(${sorted.map(escapeRegExp).join("|")})`, "gi");
     return safe.replace(pattern, "<mark>$1</mark>");
   }
@@ -957,7 +1171,6 @@
       synBar.innerHTML = "";
     }
 
-    // Score chunks if query provided; else list document summaries
     const docCounts = {};
     DATA.docs.forEach((d) => (docCounts[d.id] = 0));
 
@@ -999,7 +1212,6 @@
       matches.sort((a, b) => b.score - a.score);
     }
 
-    // Render sidebar doc filter
     const sidebarEl = document.getElementById("doc-filter-list");
     const totalAll = exp.concepts.length > 0 ? Object.values(docCounts).reduce((a, b) => a + b, 0) : DATA.docs.length;
     sidebarEl.innerHTML = `
@@ -1032,7 +1244,7 @@
     const loadMoreBtn = document.getElementById("ft-load-more");
 
     if (exp.concepts.length === 0) {
-      statusEl.textContent = `Kho lưu trữ gồm ${DATA.docs.length} tài liệu Markdown (${DATA.chunks.length} phân đoạn đã lập chỉ mục). Nhập từ khóa hoặc chọn tài liệu bên trái để đọc.`;
+      statusEl.textContent = `Kho lưu trữ gồm ${DATA.docs.length} tài liệu Markdown (${DATA.chunks.length} phân đoạn đã lập chỉ mục). Nhập từ khóa hoặc chọn tài liệu bên trên để đọc.`;
       const visibleDocs = state.activeDocId ? DATA.docs.filter((d) => d.id === state.activeDocId) : DATA.docs;
       listEl.innerHTML = visibleDocs
         .map(
@@ -1092,22 +1304,18 @@
   // ---------- Built-in Safe Markdown Renderer ----------
   function renderInlineMd(safeLine, highlightTerms) {
     let out = safeLine;
-    // Linked image from BVBND: [![alt](url)](url) -> clean offline-safe external card link
     out = out.replace(
       /\[!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)\]\((https?:\/\/[^\s)]+)\)/g,
       '<a class="ext-img-card" href="$3" target="_blank" rel="noopener noreferrer">🖼️ Xem lưu đồ/bảng gốc ($1) trên emed.bvbnd.vn ↗</a>'
     );
-    // Standalone image ![alt](url)
     out = out.replace(
       /!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g,
       '<a class="ext-img-card" href="$2" target="_blank" rel="noopener noreferrer">🖼️ Xem ảnh gốc ($1) ↗</a>'
     );
-    // Standard markdown link [text](url)
     out = out.replace(
       /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
       '<a href="$2" target="_blank" rel="noopener noreferrer">$1 ↗</a>'
     );
-    // Inline code, bold, italic
     out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
     out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
@@ -1115,7 +1323,6 @@
     if (highlightTerms && highlightTerms.length > 0) {
       const usable = highlightTerms.filter((t) => t.length >= 2).slice(0, 12);
       if (usable.length > 0) {
-        // Only highlight outside HTML tags
         const rx = new RegExp(`(${usable.map(escapeRegExp).join("|")})`, "gi");
         out = out.replace(/(<[^>]+>)|([^<]+)/g, (_, tag, txt) => (tag ? tag : txt.replace(rx, "<mark>$1</mark>")));
       }
@@ -1311,7 +1518,7 @@
       const target = document.getElementById(`chunk-${state.readerFocusChunkId}`);
       if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
     } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.scrollTo) window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
 
@@ -1346,7 +1553,7 @@
       html += topDrugs
         .map(
           (d) => `<button type="button" class="dropdown-item" data-dd-drug="${escapeHtml(d.id)}">
-            <span><strong>${escapeHtml(d.name)}</strong> <small style="color:var(--text-muted);">· ${escapeHtml(d.group)}</small></span>
+            <span><strong>${escapeHtml(d.name)}</strong> <small style="color:var(--text-muted);">· Bậc ${d.tier}</small></span>
             ${awareBadgeHtml(d.aware)}
           </button>`
         )
@@ -1389,6 +1596,7 @@
       b.addEventListener("click", () => {
         dd.classList.remove("open");
         state.selectedPathogenId = b.dataset.ddPath;
+        state.mobileDetailOpen.pathogens = true;
         switchTab("pathogens");
       })
     );
@@ -1396,6 +1604,7 @@
       b.addEventListener("click", () => {
         dd.classList.remove("open");
         state.selectedSyndromeId = b.dataset.ddSyn;
+        state.mobileDetailOpen.syndromes = true;
         switchTab("syndromes");
       })
     );
@@ -1433,9 +1642,11 @@
         if (b.type === "drug") openDrugById(b.id);
         else if (b.type === "pathogen") {
           state.selectedPathogenId = b.id;
+          state.mobileDetailOpen.pathogens = true;
           switchTab("pathogens");
         } else if (b.type === "syndrome") {
           state.selectedSyndromeId = b.id;
+          state.mobileDetailOpen.syndromes = true;
           switchTab("syndromes");
         }
       });
@@ -1463,11 +1674,15 @@
     document.documentElement.setAttribute("data-theme", theme);
     store.set("abx_theme_v1", theme);
     document.getElementById("theme-toggle").textContent = theme === "dark" ? "☀️ Ban ngày" : "🌙 Trực đêm";
+    const metaTheme = document.getElementById("meta-theme-color");
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#0b1220" : "#0f766e");
+    }
   }
 
   function bindEvents() {
-    // Tabs
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
+    // Desktop Tabs + Mobile Bottom Nav
+    document.querySelectorAll(".tab-btn, .bottom-nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
@@ -1503,7 +1718,6 @@
       }
     });
 
-    // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -1522,8 +1736,14 @@
       const btn = e.target.closest("[data-drug-id]");
       if (btn) {
         state.selectedDrugId = btn.dataset.drugId;
+        state.mobileDetailOpen.drugs = true;
         renderDrugsView();
+        scrollPageTopIfMobile();
       }
+    });
+    document.getElementById("toggle-drug-filters").addEventListener("click", () => {
+      state.mobileFiltersOpen = !state.mobileFiltersOpen;
+      renderDrugsView();
     });
     let dTimer = null;
     document.getElementById("drug-filter-input").addEventListener("input", (e) => {
@@ -1532,6 +1752,10 @@
         state.drugFilters.q = e.target.value;
         renderDrugsView();
       }, 120);
+    });
+    document.getElementById("drug-tier-select").addEventListener("change", (e) => {
+      state.drugFilters.tier = e.target.value;
+      renderDrugsView();
     });
     document.getElementById("drug-group-select").addEventListener("change", (e) => {
       state.drugFilters.group = e.target.value;
@@ -1551,12 +1775,20 @@
       renderDrugsView();
     });
 
+    // Tiers checklist toggle
+    document.getElementById("tier-checklist-toggle").addEventListener("click", () => {
+      state.tierChecklistOpen = !state.tierChecklistOpen;
+      renderTiersView();
+    });
+
     // Pathogens & Syndromes
     document.getElementById("pathogens-list").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-pathogen-id]");
       if (btn) {
         state.selectedPathogenId = btn.dataset.pathogenId;
+        state.mobileDetailOpen.pathogens = true;
         renderPathogensView();
+        scrollPageTopIfMobile();
       }
     });
     document.getElementById("pathogen-filter-input").addEventListener("input", (e) => {
@@ -1567,7 +1799,9 @@
       const btn = e.target.closest("[data-syndrome-id]");
       if (btn) {
         state.selectedSyndromeId = btn.dataset.syndromeId;
+        state.mobileDetailOpen.syndromes = true;
         renderSyndromesView();
+        scrollPageTopIfMobile();
       }
     });
     document.getElementById("syndrome-filter-input").addEventListener("input", (e) => {
@@ -1679,7 +1913,6 @@
     renderDrugsView();
     renderCalculator();
 
-    // Warm search index asynchronously so initial paint stays instant
     setTimeout(ensureSearchIndex, 40);
   }
 

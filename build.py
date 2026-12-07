@@ -208,6 +208,17 @@ def build():
     pathogens = load_json("pathogens.json")
     syndromes = load_json("syndromes.json")
     synonyms = load_json("synonyms.json")
+    tiers = load_json("tiers.json")
+
+    drug_ids = {d["id"] for d in drugs}
+    for d in drugs:
+        if d.get("tier") not in (1, 2, 3, 4):
+            raise ValueError(f"Drug {d['id']} has invalid or missing tier: {d.get('tier')}")
+    for t_obj in tiers.get("tiers", []):
+        for organ_id, organ_data in t_obj.get("byOrgan", {}).items():
+            for ref in organ_data.get("gramNegDrugs", []) + organ_data.get("gramPosOtherDrugs", []):
+                if ref not in drug_ids:
+                    raise ValueError(f"tiers.json tier {t_obj['level']} ({organ_id}) references unknown drug: {ref}")
 
     docs_meta = []
     all_chunks = []
@@ -259,6 +270,7 @@ def build():
         "pathogens": pathogens,
         "syndromes": syndromes,
         "synonyms": synonyms,
+        "tiers": tiers,
         "docs": docs_meta,
         "chunks": all_chunks,
     }
@@ -281,6 +293,7 @@ def build():
     print("=== BUILD SUCCESS ===")
     print(f"Output     : {OUT_HTML} ({size_kb:,.1f} KB)")
     print(f"Drugs      : {len(drugs)}")
+    print(f"Tiers      : {len(tiers.get('tiers', []))}")
     print(f"Pathogens  : {len(pathogens)}")
     print(f"Syndromes  : {len(syndromes)}")
     print(f"Synonyms   : {len(synonyms)} groups")
