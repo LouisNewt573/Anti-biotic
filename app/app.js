@@ -319,6 +319,55 @@
     return `<span class="badge badge-tier-${tier}">${labels[tier] || `Bậc ${tier}`}</span>`;
   }
 
+  function getEscPriorityLevel(lineText) {
+    const s = String(lineText || "").toLowerCase();
+    if (!s) return "rec1";
+    if (s.includes("tránh") || s.includes("chống chỉ định") || s.includes("không khuyến cáo")) {
+      return "rec4";
+    }
+    if (
+      s.includes("dị ứng") ||
+      s.includes("thất bại") ||
+      s.includes("nôn nhiều") ||
+      s.includes("đa kháng") ||
+      s.includes("esbl") ||
+      s.includes("sốc") ||
+      s.includes("giảm bc") ||
+      s.includes("bệnh viện") ||
+      s.includes("cứu cánh") ||
+      s.includes("nặng / kháng") ||
+      s.includes("thay thế dị ứng") ||
+      s.includes("thay thế icu")
+    ) {
+      return "rec3";
+    }
+    if (
+      s.includes("nguy cơ") ||
+      s.includes("hàng 2") ||
+      s.includes("thay thế") ||
+      s.includes("chuyển tiếp") ||
+      s.includes("có mủ") ||
+      s.includes("nghi tụ cầu") ||
+      s.includes("phối hợp") ||
+      s.includes("theo ksđ")
+    ) {
+      return "rec2";
+    }
+    return "rec1";
+  }
+
+  function escPriorityLegendHtml() {
+    return `
+      <div class="esc-legend-bar" aria-label="Chú giải mức ưu tiên ESC 2026">
+        <span style="font-weight:700; color:var(--text);">Quy ước mức ưu tiên:</span>
+        <span class="esc-legend-item"><span class="esc-swatch rec1"></span>Ưu tiên Hàng 1</span>
+        <span class="esc-legend-item"><span class="esc-swatch rec2"></span>Cân nhắc / Hàng 2 / Có nguy cơ</span>
+        <span class="esc-legend-item"><span class="esc-swatch rec3"></span>Thay thế / Dị ứng / Leo thang</span>
+        <span class="esc-legend-item"><span class="esc-swatch rec4"></span>Cảnh báo / Tránh dùng</span>
+      </div>
+    `;
+  }
+
   function yearBadgeHtml(year) {
     if (!year) return "";
     if (year >= 2024) return `<span class="badge badge-year-new">Năm ${year}</span>`;
@@ -664,11 +713,11 @@
         <div class="detail-actions">
           <button type="button" class="btn btn-sm" id="bm-drug-btn">${bookmarked ? "★ Đã lưu" : "☆ Lưu"}</button>
           <button type="button" class="btn btn-sm" id="copy-drug-btn">📋 Sao chép liều</button>
-          <button type="button" class="btn btn-sm btn-primary" id="search-drug-ft-btn">🔍 Tìm trong 11 tài liệu</button>
+          <button type="button" class="btn btn-sm btn-primary" id="search-drug-ft-btn">🔍 Tìm trong ${DATA.docs.length} tài liệu</button>
         </div>
       </div>
 
-      <div><strong>Phổ tác dụng chính:</strong> ${escapeHtml(drug.spectrum)}</div>
+      <div class="esc-key-box"><div class="esc-key-label">Phổ tác dụng &amp; Định vị lâm sàng</div><div>${escapeHtml(drug.spectrum)}</div></div>
 
       ${
         drug.pharmacology
@@ -700,7 +749,7 @@
 
       ${
         drug.clinicalPearls && drug.clinicalPearls.length
-          ? `<div class="section-block"><h3 class="section-heading">Lưu ý lâm sàng quan trọng</h3><div class="pearls-box"><ul>${drug.clinicalPearls
+          ? `<div class="section-block"><h3 class="section-heading">Lưu ý lâm sàng quan trọng · Key Practice Points</h3><div class="pearls-box"><ul>${drug.clinicalPearls
               .map((p) => `<li>${escapeHtml(p)}</li>`)
               .join("")}</ul></div></div>`
           : ""
@@ -785,51 +834,56 @@
     };
 
     const tiers = tiersData.tiers || [];
-    ladderEl.innerHTML = tiers
-      .map((t, idx) => {
-        const org = (t.byOrgan && t.byOrgan[state.activeTierOrgan]) || (t.byOrgan && t.byOrgan.all) || {};
-        const nextArrow =
-          idx < tiers.length - 1
-            ? `<div class="tier-arrow">
-                <span>⬇️ <strong>Khi không đáp ứng sau 48–72h:</strong> ${escapeHtml(org.escalateWhen || "")}</span>
-                <span>⬆️ <em>Xuống thang khi có KSĐ</em></span>
-              </div>`
-            : "";
+    ladderEl.innerHTML =
+      escPriorityLegendHtml() +
+      tiers
+        .map((t, idx) => {
+          const org = (t.byOrgan && t.byOrgan[state.activeTierOrgan]) || (t.byOrgan && t.byOrgan.all) || {};
+          const nextArrow =
+            idx < tiers.length - 1
+              ? `<div class="tier-arrow">
+                  <span>⬇️ <strong>Khi không đáp ứng sau 48–72h:</strong> ${escapeHtml(org.escalateWhen || "")}</span>
+                  <span>⬆️ <em>Xuống thang khi có KSĐ</em></span>
+                </div>`
+              : "";
 
-        return `
-          <article class="tier-card ${escapeHtml(t.colorClass || `tier-${t.level}`)}">
-            <div class="tier-card-head">
-              <div>
-                <h3 class="tier-title">${escapeHtml(t.title)}</h3>
-                <div class="tier-sub">${escapeHtml(t.subtitle)}</div>
-              </div>
-              <span class="badge badge-neutral">${escapeHtml(t.stewardshipNote)}</span>
-            </div>
-            <div class="tier-card-body">
-              <div style="font-size:13.5px;">
-                <strong>Bối cảnh chỉ định:</strong> ${escapeHtml(org.context || "")}<br>
-                <strong>Tác nhân đích:</strong> ${escapeHtml(org.targets || "")}
-              </div>
-              <div class="tier-meta-grid">
-                <div class="tier-subbox">
-                  <div class="tier-subbox-label">Nhánh Gram âm / Phác đồ chính (bấm xem liều)</div>
-                  ${renderDrugChips(org.gramNegDrugs)}
+          return `
+            <article class="tier-card ${escapeHtml(t.colorClass || `tier-${t.level}`)}">
+              <div class="tier-card-head">
+                <div class="tier-head-left">
+                  <span class="tier-step-num">0${escapeHtml(String(t.level))}</span>
+                  <div>
+                    <h3 class="tier-title">${escapeHtml(t.title)}</h3>
+                    <div class="tier-sub">${escapeHtml(t.subtitle)}</div>
+                  </div>
                 </div>
-                <div class="tier-subbox">
-                  <div class="tier-subbox-label">Gram dương (MRSA/VRE) / Phối hợp bổ sung</div>
-                  ${renderDrugChips(org.gramPosOtherDrugs)}
+                <span class="badge badge-neutral">${escapeHtml(t.stewardshipNote)}</span>
+              </div>
+              <div class="tier-card-body">
+                <div style="font-size:13.5px;">
+                  <strong>Bối cảnh chỉ định:</strong> ${escapeHtml(org.context || "")}<br>
+                  <strong>Tác nhân đích:</strong> ${escapeHtml(org.targets || "")}
+                </div>
+                <div class="tier-meta-grid">
+                  <div class="tier-subbox">
+                    <div class="tier-subbox-label">Nhánh Gram âm / Phác đồ chính (bấm xem liều)</div>
+                    ${renderDrugChips(org.gramNegDrugs)}
+                  </div>
+                  <div class="tier-subbox">
+                    <div class="tier-subbox-label">Gram dương (MRSA/VRE) / Phối hợp bổ sung</div>
+                    ${renderDrugChips(org.gramPosOtherDrugs)}
+                  </div>
+                </div>
+                <div class="pearls-box" style="margin:0;">
+                  <strong>Lưu ý thực hành:</strong> ${escapeHtml(org.regimenNote || "")}
+                  ${idx === tiers.length - 1 && org.escalateWhen ? `<div style="margin-top:4px;"><strong>Xử trí bậc dự trữ:</strong> ${escapeHtml(org.escalateWhen)}</div>` : ""}
                 </div>
               </div>
-              <div class="pearls-box" style="margin:0;">
-                <strong>Lưu ý thực hành:</strong> ${escapeHtml(org.regimenNote || "")}
-                ${idx === tiers.length - 1 && org.escalateWhen ? `<div style="margin-top:4px;"><strong>Xử trí bậc dự trữ:</strong> ${escapeHtml(org.escalateWhen)}</div>` : ""}
-              </div>
-            </div>
-          </article>
-          ${nextArrow}
-        `;
-      })
-      .join("");
+            </article>
+            ${nextArrow}
+          `;
+        })
+        .join("");
 
     ladderEl.querySelectorAll("[data-tier-drug]").forEach((btn) => {
       btn.addEventListener("click", () => openDrugById(btn.dataset.tierDrug));
@@ -896,7 +950,7 @@
         </div>
       </div>
 
-      <div>${escapeHtml(item.summary)}</div>
+      <div class="esc-key-box"><div class="esc-key-label">Điểm cốt lõi lâm sàng · Key Messages</div><div>${escapeHtml(item.summary)}</div></div>
 
       ${
         linkedDrugs.length
@@ -933,7 +987,7 @@
 
       ${
         item.avoidNotes
-          ? `<div class="section-block"><h3 class="section-heading">Cảnh báo &amp; Kháng sinh cần tránh</h3><div class="outdated-banner">${escapeHtml(item.avoidNotes)}</div></div>`
+          ? `<div class="section-block"><div class="esc-danger-box"><div class="esc-danger-label">⛔ Cảnh báo đề kháng &amp; Kháng sinh cần tránh</div><div>${escapeHtml(item.avoidNotes)}</div></div></div>`
           : ""
       }
     `;
@@ -1241,7 +1295,7 @@
     const hasW = Number.isFinite(wNum) && wNum > 0;
 
     const statusLine = hasW
-      ? `<span class="badge badge-aware-access">Đang tính liều cho trẻ ${escapeHtml(formatPedNum(wNum, true))} kg</span>`
+      ? `<span class="badge badge-esc-rec1">Đang tính liều cho trẻ ${escapeHtml(formatPedNum(wNum, true))} kg</span>`
       : `<span style="font-size:12.5px; color:var(--text-muted);">Nhập cân nặng (kg) ở thanh trên để tự động tính liều mg và mL hỗn dịch uống.</span>`;
 
     const buildSiroSelect = (r, calc) => {
@@ -1264,7 +1318,10 @@
     const tableRowsHtml = enriched
       .map(({ row: r, matchesAge }) => {
         const calc = computePedDose(r, state.pedWeightKg);
-        const rowCls = selAge === "all" ? "" : matchesAge ? "ped-row-match" : "ped-row-other";
+        const prio = getEscPriorityLevel(r.line);
+        const rowCls = [selAge === "all" ? "" : matchesAge ? "ped-row-match" : "ped-row-other", `esc-row-${prio}`]
+          .filter(Boolean)
+          .join(" ");
         const basisUnit = r.basis === "per_dose" ? "mg/kg/lần" : "mg/kg/ngày";
         const mgKgLabel = r.mgPerKgMin === r.mgPerKgMax ? `${r.mgPerKgMin}` : `${r.mgPerKgMin}–${r.mgPerKgMax}`;
         const maxInfo = [];
@@ -1287,8 +1344,9 @@
                 <button type="button" class="drug-chip-btn" style="padding:3px 9px; font-size:12px;" data-jump-drug="${escapeHtml(r.drugId)}">${escapeHtml(r.drugName)} ↗</button>
               </div>
               <div class="badges-row" style="margin-top:5px;">
-                <span class="badge badge-tier-1">${escapeHtml(r.line)}</span>
+                <span class="badge badge-esc-${prio}">${escapeHtml(r.line)}</span>
                 <span class="badge badge-neutral">${escapeHtml(r.route)}</span>
+                ${selAge !== "all" && matchesAge ? '<span class="badge badge-new">Phù hợp tuổi</span>' : ""}
               </div>
               ${r.ageLabel ? `<div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">Tuổi: ${escapeHtml(r.ageLabel)}</div>` : ""}
             </td>
@@ -1309,7 +1367,8 @@
     const cardsHtml = enriched
       .map(({ row: r, matchesAge }) => {
         const calc = computePedDose(r, state.pedWeightKg);
-        const cardCls = `ped-dose-card${selAge === "all" ? "" : matchesAge ? " age-match" : " age-other"}`;
+        const prio = getEscPriorityLevel(r.line);
+        const cardCls = `ped-dose-card esc-card-${prio}${selAge === "all" ? "" : matchesAge ? " age-match" : " age-other"}`;
         const basisUnit = r.basis === "per_dose" ? "mg/kg/lần" : "mg/kg/ngày";
         const mgKgLabel = r.mgPerKgMin === r.mgPerKgMax ? `${r.mgPerKgMin}` : `${r.mgPerKgMin}–${r.mgPerKgMax}`;
         const maxInfo = [];
@@ -1321,8 +1380,9 @@
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
               <button type="button" class="drug-chip-btn" style="padding:4px 10px; font-size:12.5px;" data-jump-drug="${escapeHtml(r.drugId)}">${escapeHtml(r.drugName)} ↗</button>
               <div class="badges-row">
-                <span class="badge badge-tier-1">${escapeHtml(r.line)}</span>
+                <span class="badge badge-esc-${prio}">${escapeHtml(r.line)}</span>
                 <span class="badge badge-neutral">${escapeHtml(r.route)}</span>
+                ${selAge !== "all" && matchesAge ? '<span class="badge badge-new">Phù hợp tuổi</span>' : ""}
               </div>
             </div>
             <div style="font-size:12.5px;">
@@ -1353,9 +1413,10 @@
     return `
       <div class="section-block">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h3 class="section-heading" style="margin:0;">Phác đồ liều theo cân nặng &amp; Hỗn dịch uống</h3>
+          <h3 class="section-heading" style="margin:0; flex:1 1 auto;">Phác đồ liều theo cân nặng &amp; Hỗn dịch uống</h3>
           ${statusLine}
         </div>
+        ${escPriorityLegendHtml()}
         <div class="ped-dose-table-wrap table-wrap">
           <table class="clinical-table">
             <thead>
@@ -1432,13 +1493,13 @@
         </div>
       </div>
 
-      <div>${escapeHtml(item.summary)}</div>
+      <div class="esc-key-box"><div class="esc-key-label">Điểm cốt lõi Nhi khoa · Key Messages</div><div>${escapeHtml(item.summary)}</div></div>
 
       ${
         item.redFlags && item.redFlags.length
           ? `<div class="section-block">
-              <div class="ped-redflag-box">
-                <strong>🚨 Dấu hiệu cảnh báo nặng / Lưu ý xử trí khẩn:</strong>
+              <div class="ped-redflag-box esc-danger-box">
+                <div class="esc-danger-label">🚨 Dấu hiệu cảnh báo nặng / Xử trí khẩn</div>
                 <ul>${item.redFlags.map((rf) => `<li>${escapeHtml(rf)}</li>`).join("")}</ul>
               </div>
             </div>`
@@ -1591,7 +1652,7 @@
         </div>
       </div>
 
-      <div>${escapeHtml(item.summary)}</div>
+      <div class="esc-key-box"><div class="esc-key-label">Điểm cốt lõi lâm sàng · Key Messages</div><div>${escapeHtml(item.summary)}</div></div>
 
       ${
         linkedDrugs.length
@@ -2422,15 +2483,15 @@
             <svg viewBox="0 0 420 268" width="420" height="268" role="img" aria-label="Sơ đồ cấu trúc tế bào vi khuẩn và 5 đích tác động kháng sinh" style="width:100%; max-width:420px; height:auto; display:block; margin:0 auto;">
               <!-- 1. Thành tế bào (Peptidoglycan) -->
               <g class="${zoneCls("cell-wall")}" data-cell-target="cell-wall" role="button" tabindex="0" aria-label="Đích 1: Thành tế bào Peptidoglycan">
-                <rect x="16" y="20" width="388" height="222" rx="108" fill="rgba(13, 148, 136, 0.14)" stroke="#0f766e" stroke-width="6" stroke-dasharray="10 4" />
-                <rect x="122" y="8" width="176" height="24" rx="12" fill="#0f766e" />
+                <rect x="16" y="20" width="388" height="222" rx="108" fill="rgba(0, 56, 118, 0.12)" stroke="#003876" stroke-width="6" stroke-dasharray="10 4" />
+                <rect x="122" y="8" width="176" height="24" rx="12" fill="#003876" />
                 <text x="210" y="24" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">1. Thành tế bào (PBP / D-Ala)</text>
               </g>
 
               <!-- 2. Màng tế bào chất -->
               <g class="${zoneCls("membrane")}" data-cell-target="membrane" role="button" tabindex="0" aria-label="Đích 2: Màng tế bào chất">
-                <rect x="34" y="38" width="352" height="186" rx="92" fill="rgba(217, 119, 6, 0.10)" stroke="#d97706" stroke-width="4" />
-                <rect x="142" y="212" width="136" height="24" rx="12" fill="#b45309" />
+                <rect x="34" y="38" width="352" height="186" rx="92" fill="rgba(180, 83, 9, 0.11)" stroke="#b45309" stroke-width="4" />
+                <rect x="142" y="212" width="136" height="24" rx="12" fill="#9a5a06" />
                 <text x="210" y="228" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">2. Màng tế bào chất</text>
               </g>
 
@@ -2439,8 +2500,8 @@
 
               <!-- 3. Ribosome 30S -->
               <g class="${zoneCls("ribosome-30s")}" data-cell-target="ribosome-30s" role="button" tabindex="0" aria-label="Đích 3: Ribosome 30S">
-                <ellipse cx="106" cy="118" rx="44" ry="30" fill="rgba(37, 99, 235, 0.18)" stroke="#2563eb" stroke-width="2.5" />
-                <path d="M74 140 Q106 154 138 140" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3" />
+                <ellipse cx="106" cy="118" rx="44" ry="30" fill="rgba(29, 78, 216, 0.16)" stroke="#1d4ed8" stroke-width="2.5" />
+                <path d="M74 140 Q106 154 138 140" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 3" />
                 <rect x="60" y="152" width="94" height="22" rx="11" fill="#1d4ed8" />
                 <text x="106" y="122" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="800">30S</text>
                 <text x="107" y="167" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3. Ribosome 30S</text>
@@ -2448,16 +2509,16 @@
 
               <!-- 5. Nhân DNA / RNA & Folate -->
               <g class="${zoneCls("nucleic-folate")}" data-cell-target="nucleic-folate" role="button" tabindex="0" aria-label="Đích 5: Nhân DNA RNA và tổng hợp Folate">
-                <ellipse cx="212" cy="130" rx="48" ry="44" fill="rgba(220, 38, 38, 0.14)" stroke="#dc2626" stroke-width="2.5" />
-                <path d="M182 118 C194 98, 224 106, 212 126 C196 146, 236 152, 240 124 C244 104, 200 132, 184 142" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round" />
-                <rect x="150" y="64" width="124" height="22" rx="11" fill="#b91c1c" />
+                <ellipse cx="212" cy="130" rx="48" ry="44" fill="rgba(200, 16, 46, 0.13)" stroke="#c8102e" stroke-width="2.5" />
+                <path d="M182 118 C194 98, 224 106, 212 126 C196 146, 236 152, 240 124 C244 104, 200 132, 184 142" fill="none" stroke="#c8102e" stroke-width="2.4" stroke-linecap="round" />
+                <rect x="150" y="64" width="124" height="22" rx="11" fill="#c8102e" />
                 <text x="212" y="79" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">5. DNA / RNA / Folate</text>
               </g>
 
               <!-- 4. Ribosome 50S -->
               <g class="${zoneCls("ribosome-50s")}" data-cell-target="ribosome-50s" role="button" tabindex="0" aria-label="Đích 4: Ribosome 50S">
-                <path d="M276 116 C276 86, 352 86, 352 116 C352 134, 338 144, 314 144 C290 144, 276 134, 276 116 Z" fill="rgba(14, 116, 144, 0.18)" stroke="#0e7490" stroke-width="2.5" />
-                <rect x="267" y="152" width="94" height="22" rx="11" fill="#0e7490" />
+                <path d="M276 116 C276 86, 352 86, 352 116 C352 134, 338 144, 314 144 C290 144, 276 134, 276 116 Z" fill="rgba(21, 128, 61, 0.15)" stroke="#15803d" stroke-width="2.5" />
+                <rect x="267" y="152" width="94" height="22" rx="11" fill="#15803d" />
                 <text x="314" y="121" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="800">50S</text>
                 <text x="314" y="167" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4. Ribosome 50S</text>
               </g>
@@ -2475,7 +2536,7 @@
 
         <div class="card">
           <div class="badges-row" style="margin-bottom:8px;">
-            <span class="badge badge-aware-access">${escapeHtml(activeTarget.actionType)}</span>
+            <span class="badge badge-access">${escapeHtml(activeTarget.actionType)}</span>
             <span class="badge badge-tier-2">PK/PD: ${escapeHtml(activeTarget.pkpd)}</span>
           </div>
           <h3 style="margin:0 0 8px 0; font-size:18px;">${escapeHtml(activeTarget.name)}</h3>
@@ -2532,13 +2593,13 @@
           <h3 class="section-heading">Phân biệt nhanh: Diệt khuẩn (Bactericidal) vs Kìm khuẩn (Bacteriostatic)</h3>
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px;">
             <div style="border:1px solid var(--border); border-radius:8px; padding:12px; background:var(--bg-soft, var(--surface-alt, transparent));">
-              <div style="font-weight:700; color:var(--accent, #0f766e); margin-bottom:6px;">⚔️ Kháng sinh Diệt khuẩn</div>
+              <div style="font-weight:700; color:var(--accent); margin-bottom:6px;">⚔️ Kháng sinh Diệt khuẩn</div>
               <ul style="margin:0; padding-left:18px; font-size:13px; line-height:1.55;">
                 ${(bvs.bactericidal || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
               </ul>
             </div>
             <div style="border:1px solid var(--border); border-radius:8px; padding:12px; background:var(--bg-soft, var(--surface-alt, transparent));">
-              <div style="font-weight:700; color:#b45309; margin-bottom:6px;">⏸️ Kháng sinh Kìm khuẩn</div>
+              <div style="font-weight:700; color:var(--esc-rec2-fg); margin-bottom:6px;">⏸️ Kháng sinh Kìm khuẩn</div>
               <ul style="margin:0; padding-left:18px; font-size:13px; line-height:1.55;">
                 ${(bvs.bacteriostatic || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
               </ul>
@@ -2664,7 +2725,7 @@
               </div>
               <div class="badges-row">
                 <span class="badge badge-tier-1">${escapeHtml(c.targetLabel)}</span>
-                <span class="badge badge-aware-access">${escapeHtml(c.actionType)}</span>
+                <span class="badge badge-access">${escapeHtml(c.actionType)}</span>
                 <span class="badge badge-tier-2">${escapeHtml(c.pkpd)}</span>
               </div>
               <div style="font-size:13px; line-height:1.5;"><strong>Cơ chế:</strong> ${escapeHtml(c.mechanism)}</div>
@@ -2914,7 +2975,7 @@
               <span class="badge badge-tier-2">${escapeHtml(TOPIC_LABELS[current.topic] || current.topic)}</span>
               <span style="font-size:12.5px; color:var(--text-muted); font-weight:600;">
                 Thẻ ${state.fcIndex + 1} / ${deck.length}
-                ${masteredSet.has(current.id) ? ' · <strong style="color:var(--accent, #0f766e);">✓ Đã thuộc</strong>' : ""}
+                ${masteredSet.has(current.id) ? ' · <strong style="color:var(--accent);">✓ Đã thuộc</strong>' : ""}
               </span>
             </div>
 
@@ -2929,7 +2990,7 @@
             `
                 : `
               <div style="padding:10px 4px;">
-                <div class="flashcard-face-label" style="color:var(--accent, #0f766e); margin-bottom:6px;">Mặt sau · Đáp án chuẩn</div>
+                <div class="flashcard-face-label" style="color:var(--accent); margin-bottom:6px;">Mặt sau · Đáp án chuẩn</div>
                 <div class="flashcard-main" style="margin-bottom:12px;">${escapeHtml(current.back)}</div>
                 ${
                   current.tip
@@ -2992,7 +3053,7 @@
           `
           <div class="quiz-card" style="text-align:center;">
             <h3 style="margin:0 0 8px 0;">Kết quả bài kiểm tra</h3>
-            <div style="font-size:28px; font-weight:800; color:var(--accent, #0f766e); margin-bottom:6px;">${correctCount} / ${questions.length} câu đúng (${pct}%)</div>
+            <div style="font-size:28px; font-weight:800; color:var(--accent); margin-bottom:6px;">${correctCount} / ${questions.length} câu đúng (${pct}%)</div>
             <p style="margin:0 0 14px 0; color:var(--text-muted); font-size:13.5px;">
               ${pct >= 80 ? "Xuất sắc! Bạn đã nắm vững cơ chế và phổ kháng sinh." : pct >= 50 ? "Khá tốt! Ôn thêm các câu giải thích bên dưới để chắc kiến thức hơn." : "Hãy ôn lại Sơ đồ tế bào và Ma trận phổ tác dụng rồi thử làm lại nhé!"}
             </p>
@@ -3006,11 +3067,11 @@
                 return `
                   <div class="card" style="margin-bottom:10px;">
                     <div style="font-weight:700; font-size:13.5px; margin-bottom:6px;">
-                      Câu ${idx + 1}: ${isRight ? '<span style="color:#15803d;">✓ Đúng</span>' : '<span style="color:#b91c1c;">✕ Sai</span>'} — ${escapeHtml(q.question)}
+                      Câu ${idx + 1}: ${isRight ? '<span style="color:var(--esc-rec1-fg);">✓ Đúng</span>' : '<span style="color:var(--esc-rec4-fg);">✕ Sai</span>'} — ${escapeHtml(q.question)}
                     </div>
                     <div style="font-size:13px; margin-bottom:6px;">
                       <strong>Đáp án đúng:</strong> ${escapeHtml(q.options[q.answerIndex])}
-                      ${!isRight && userAns !== undefined ? ` · <span style="color:#b91c1c;">Bạn chọn: ${escapeHtml(q.options[userAns])}</span>` : ""}
+                      ${!isRight && userAns !== undefined ? ` · <span style="color:var(--esc-rec4-fg);">Bạn chọn: ${escapeHtml(q.options[userAns])}</span>` : ""}
                     </div>
                     <div class="quiz-explain">${escapeHtml(q.explanation)}</div>
                   </div>
@@ -3247,12 +3308,16 @@
   // ---------- Theme & Initialization ----------
   function applyTheme(theme) {
     state.theme = theme;
-    document.documentElement.setAttribute("data-theme", theme);
+    const root = document.documentElement;
+    root.classList.add("theme-switching");
+    root.setAttribute("data-theme", theme);
+    void root.offsetHeight;
+    root.classList.remove("theme-switching");
     store.set("abx_theme_v1", theme);
     document.getElementById("theme-toggle").textContent = theme === "dark" ? "☀️ Ban ngày" : "🌙 Trực đêm";
     const metaTheme = document.getElementById("meta-theme-color");
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "dark" ? "#0b1220" : "#0f766e");
+      metaTheme.setAttribute("content", theme === "dark" ? "#071120" : "#002B5C");
     }
   }
 
