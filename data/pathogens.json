@@ -5,8 +5,22 @@
     "shortName": "ESBL-E",
     "gram": "Gram âm",
     "species": "Escherichia coli, Klebsiella pneumoniae, Klebsiella oxytoca, Proteus mirabilis",
-    "summary": "Sinh beta-lactamase phổ rộng (CTX-M, biến thể TEM/SHV) bất hoạt penicillin, cephalosporin và aztreonam; vẫn nhạy với carbapenem. Theo IDSA 2026, E. coli / K. pneumoniae / K. oxytoca có MIC ceftriaxone ≥4 µg/mL được coi là dấu hiệu nghi ngờ sinh ESBL.",
-    "drugLinks": ["nitrofurantoin", "tmp-smx", "pivmecillinam", "gepotidacin", "sulopenem", "fosfomycin", "ertapenem", "meropenem", "imipenem-cilastatin", "cefepime-enmetazobactam", "ciprofloxacin", "levofloxacin", "amikacin"],
+    "summary": "Sinh beta-lactamase phổ rộng phá hủy penicillin, cephalosporin và aztreonam; vẫn nhạy với carbapenem.\nDấu hiệu nghi ngờ (IDSA 2026): E. coli / K. pneumoniae / K. oxytoca có MIC Ceftriaxone ≥4 µg/mL.\nƯu tiên ngoài đường tiểu: Carbapenem (Ertapenem nếu ổn định; Meropenem/Imipenem nếu hồi sức nặng).",
+    "drugLinks": [
+      "nitrofurantoin",
+      "tmp-smx",
+      "pivmecillinam",
+      "gepotidacin",
+      "sulopenem",
+      "fosfomycin",
+      "ertapenem",
+      "meropenem",
+      "imipenem-cilastatin",
+      "cefepime-enmetazobactam",
+      "ciprofloxacin",
+      "levofloxacin",
+      "amikacin"
+    ],
     "guidelines": [
       {
         "source": "IDSA 2026 AMR Guidance",
@@ -40,8 +54,20 @@
     "shortName": "AmpC-E",
     "gram": "Gram âm",
     "species": "Enterobacter cloacae complex, Klebsiella aerogenes, Citrobacter freundii, Hafnia alvei (mới bổ sung 2026)",
-    "summary": "Mang gen ampC trên nhiễm sắc thể có khả năng cảm ứng tăng biểu hiện mạnh khi tiếp xúc với một số beta-lactam (như ceftriaxone, cefotaxime, ceftazidime, pip-tazo), dẫn đến thất bại điều trị dù kết quả kháng sinh đồ ban đầu còn nhạy.",
-    "drugLinks": ["cefepime", "meropenem", "imipenem-cilastatin", "ertapenem", "ciprofloxacin", "levofloxacin", "tmp-smx", "gepotidacin", "pivmecillinam", "sulopenem", "cefepime-enmetazobactam"],
+    "summary": "4 tác nhân nguy cơ trung bình cảm ứng AmpC (IDSA 2026): Enterobacter cloacae complex, Klebsiella aerogenes, Citrobacter freundii và Hafnia alvei.\nCơ chế nguy hiểm: Tiết AmpC cảm ứng khi tiếp xúc Ceftriaxone/Ceftazidime/Pip-tazo gây kháng ngay trong điều trị.\nƯu tiên xâm lấn: Cefepime (MIC ≤8 µg/mL, truyền 3h khi MIC 4–8) hoặc Carbapenem.",
+    "drugLinks": [
+      "cefepime",
+      "meropenem",
+      "imipenem-cilastatin",
+      "ertapenem",
+      "ciprofloxacin",
+      "levofloxacin",
+      "tmp-smx",
+      "gepotidacin",
+      "pivmecillinam",
+      "sulopenem",
+      "cefepime-enmetazobactam"
+    ],
     "guidelines": [
       {
         "source": "IDSA 2026 AMR Guidance",
@@ -64,8 +90,25 @@
     "shortName": "CRE",
     "gram": "Gram âm (Siêu kháng)",
     "species": "Klebsiella pneumoniae, E. coli, Enterobacter spp. đề kháng Imipenem/Meropenem/Ertapenem",
-    "summary": "Lựa chọn kháng sinh phụ thuộc quyết định vào cơ chế kháng thuốc: không sinh carbapenemase, sinh KPC (nhóm A), sinh NDM/VIM/IMP (metallo-beta-lactamase nhóm B), hay sinh OXA-48-like (nhóm D).",
-    "drugLinks": ["aztreonam-avibactam", "ceftazidime-avibactam", "aztreonam", "meropenem-vaborbactam", "imipenem-cilastatin-relebactam", "cefiderocol", "meropenem", "tigecycline", "eravacycline", "colistin", "polymyxin-b", "fosfomycin", "ciprofloxacin", "levofloxacin", "tmp-smx", "amikacin"],
+    "summary": "BẮT BUỘC phân định kiểu gen carbapenemase để chọn beta-lactam mới đúng đích (IDSA 2026).\nKPC (nhóm A) / OXA-48 (nhóm D): Ưu tiên Ceftazidime-avibactam, Meropenem-vaborbactam hoặc Imipenem-relebactam.\nNDM / MBL (nhóm B — rất phổ biến tại VN): Aztreonam-avibactam hoặc phối hợp Ceftazidime-avibactam + Aztreonam (truyền đồng thời Y-site) hoặc Cefiderocol.",
+    "drugLinks": [
+      "aztreonam-avibactam",
+      "ceftazidime-avibactam",
+      "aztreonam",
+      "meropenem-vaborbactam",
+      "imipenem-cilastatin-relebactam",
+      "cefiderocol",
+      "meropenem",
+      "tigecycline",
+      "eravacycline",
+      "colistin",
+      "polymyxin-b",
+      "fosfomycin",
+      "ciprofloxacin",
+      "levofloxacin",
+      "tmp-smx",
+      "amikacin"
+    ],
     "guidelines": [
       {
         "source": "IDSA 2026 AMR Guidance",
@@ -110,8 +153,17 @@
     "shortName": "DTR-PA",
     "gram": "Gram âm không lên men",
     "species": "Pseudomonas aeruginosa không nhạy cảm với tất cả thuốc truyền thống (pip-tazo, ceftazidim, cefepim, aztreonam, meropenem, imipenem, ciprofloxacin, levofloxacin)",
-    "summary": "Nhiễm khuẩn do P. aeruginosa đề kháng hầu hết các beta-lactam và fluoroquinolone kinh điển. Cần lưu ý tỷ lệ xuất hiện kháng thuốc ngay trong quá trình điều trị (~20%) với các beta-lactam mới.",
-    "drugLinks": ["ceftolozane-tazobactam", "ceftazidime-avibactam", "imipenem-cilastatin-relebactam", "cefiderocol", "tobramycin", "amikacin", "colistin", "polymyxin-b"],
+    "summary": "Định nghĩa DTR-PA: Kháng tất cả các beta-lactam và fluoroquinolone truyền thống (Pip-tazo, Cefepime, Ceftazidime, Meropenem, Imipenem, Cipro/Levo).\nNgoài đường tiểu (đặc biệt Viêm phổi): Ưu tiên số 1 Ceftolozane-tazobactam (3 g/8h truyền 3h); thay thế Ceftazidime-avibactam hoặc Imipenem-relebactam.\nLưu ý: Tỷ lệ kháng xuất hiện ngay trong điều trị khoảng 20% — tránh đổi qua lại nếu đã thất bại thuốc cùng nhóm.",
+    "drugLinks": [
+      "ceftolozane-tazobactam",
+      "ceftazidime-avibactam",
+      "imipenem-cilastatin-relebactam",
+      "cefiderocol",
+      "tobramycin",
+      "amikacin",
+      "colistin",
+      "polymyxin-b"
+    ],
     "guidelines": [
       {
         "source": "IDSA 2026 AMR Guidance",
@@ -146,8 +198,20 @@
     "shortName": "CRAB",
     "gram": "Gram âm không lên men",
     "species": "Acinetobacter baumannii complex đề kháng carbapenem",
-    "summary": "Thường gặp trong viêm phổi thở máy (VAP) và nhiễm khuẩn huyết tại ICU. Cần phân biệt rõ nhiễm khuẩn xâm lấn thực sự với tình trạng thường trú (colonization) trên ống nội khí quản.",
-    "drugLinks": ["sulbactam-durlobactam", "ampicillin-sulbactam", "meropenem", "imipenem-cilastatin", "cefiderocol", "minocycline", "polymyxin-b", "colistin", "tigecycline", "eravacycline", "cefoperazone-sulbactam"],
+    "summary": "Thường gặp trong VAP/BSI tại ICU — luôn phân biệt nhiễm khuẩn xâm lấn thực sự với thường trú (colonization).\nƯu tiên số 1 (IDSA 2026): Sulbactam-durlobactam phối hợp Meropenem hoặc Imipenem-cilastatin.\nPhác đồ bắc cầu thực tế tại VN: Ampicillin-sulbactam liều rất cao (9 g sulbactam/ngày = 27 g/ngày) + Polymyxin B/Colistin hoặc Minocycline/Tigecycline liều cao.",
+    "drugLinks": [
+      "sulbactam-durlobactam",
+      "ampicillin-sulbactam",
+      "meropenem",
+      "imipenem-cilastatin",
+      "cefiderocol",
+      "minocycline",
+      "polymyxin-b",
+      "colistin",
+      "tigecycline",
+      "eravacycline",
+      "cefoperazone-sulbactam"
+    ],
     "guidelines": [
       {
         "source": "IDSA 2026 AMR Guidance",
@@ -181,8 +245,17 @@
     "shortName": "S. maltophilia",
     "gram": "Gram âm không lên men",
     "species": "Stenotrophomonas maltophilia (kháng tự nhiên carbapenem và ceftazidime)",
-    "summary": "Mang sẵn men L1 (metallo-beta-lactamase) và L2 (cephalosporinase) nội tại nên ĐỀ KHÁNG TỰ NHIÊN với mọi carbapenem và phần lớn beta-lactam cổ điển kể cả ceftazidime.",
-    "drugLinks": ["cefiderocol", "aztreonam-avibactam", "ceftazidime-avibactam", "aztreonam", "tmp-smx", "minocycline", "levofloxacin", "tigecycline"],
+    "summary": "Kháng TỰ NHIÊN với mọi Carbapenem (men L1) và Ceftazidime (men L2) — TUYỆT ĐỐI KHÔNG dùng Ceftazidime.\nƯu tiên mới (IDSA 2026): Cefiderocol đơn trị cho nhiễm khuẩn xâm lấn.\nPhác đồ thay thế/phổ biến tại VN: Phối hợp 2 thuốc (TMP-SMX + Minocycline hoặc Levofloxacin) hoặc Ceftazidime-avibactam + Aztreonam.",
+    "drugLinks": [
+      "cefiderocol",
+      "aztreonam-avibactam",
+      "ceftazidime-avibactam",
+      "aztreonam",
+      "tmp-smx",
+      "minocycline",
+      "levofloxacin",
+      "tigecycline"
+    ],
     "guidelines": [
       {
         "source": "IDSA 2026 AMR Guidance",
@@ -215,8 +288,16 @@
     "shortName": "MRSA",
     "gram": "Gram dương",
     "species": "Staphylococcus aureus kháng oxacillin / cefoxitin (mang gen mecA)",
-    "summary": "Tác nhân hàng đầu gây nhiễm khuẩn da mô mềm, viêm phổi hoại tử, nhiễm khuẩn huyết, viêm nội tâm mạc và nhiễm khuẩn liên quan catheter.",
-    "drugLinks": ["vancomycin", "linezolid", "teicoplanin", "daptomycin", "tmp-smx", "doxycycline", "tigecycline"],
+    "summary": "Đề kháng mọi beta-lactam cổ điển (gen mecA mã hóa PBP2a), chỉ còn Ceftaroline (TH5) trong họ beta-lactam phủ được.\nVancomycin IV cần làm TDM theo AUC/MIC = 400–600; Viêm phổi MRSA ưu tiên Linezolid (CHỐNG CHỈ ĐỊNH Daptomycin).\nQuy tắc vàng: Nếu cấy ra MSSA → xuống thang NGAY sang Cefazolin hoặc Oxacillin (hiệu quả vượt trội Vancomycin).",
+    "drugLinks": [
+      "vancomycin",
+      "linezolid",
+      "teicoplanin",
+      "daptomycin",
+      "tmp-smx",
+      "doxycycline",
+      "tigecycline"
+    ],
     "guidelines": [
       {
         "source": "BV Bệnh Nhiệt đới TP.HCM (TDM 2023)",
@@ -248,8 +329,15 @@
     "shortName": "VRE",
     "gram": "Gram dương",
     "species": "Enterococcus faecium, Enterococcus faecalis đề kháng vancomycin",
-    "summary": "Thường xuất hiện ở bệnh nhân ICU nằm viện kéo dài, dùng nhiều cephalosporin/vancomycin, ghép tạng hoặc giảm bạch cầu hạt.",
-    "drugLinks": ["linezolid", "daptomycin", "tigecycline", "eravacycline", "nitrofurantoin", "fosfomycin"],
+    "summary": "Enterococcus faecium/faecalis mang gen vanA/vanB kháng Vancomycin; thường gặp ở bệnh nhân ICU nằm viện dài.\nĐiều trị toàn thân / BSI: Linezolid 600 mg/12h hoặc Daptomycin liều cao (8–12 mg/kg/ngày; không dùng cho viêm phổi).\nViêm bàng quang đơn thuần: Nitrofurantoin hoặc Fosfomycin uống (Cephalosporin & TMP-SMX vô hiệu với Enterococcus).",
+    "drugLinks": [
+      "linezolid",
+      "daptomycin",
+      "tigecycline",
+      "eravacycline",
+      "nitrofurantoin",
+      "fosfomycin"
+    ],
     "guidelines": [
       {
         "source": "VNACCM 2020",

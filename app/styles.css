@@ -822,6 +822,12 @@ a:hover {
   border-color: var(--new-bd);
 }
 
+.badge-notrec {
+  background: var(--esc-rec4-bg);
+  color: var(--esc-rec4-fg);
+  border-color: var(--esc-rec4-bd);
+}
+
 .badge-byt1 {
   background: var(--reserve-bg);
   color: var(--reserve-fg);
@@ -2842,5 +2848,202 @@ tr.ped-row-other {
     gap: 10px;
   }
 }
+
+/* ---------- Pure Quick-Lookup & Curated Bulleted Supplemental Accordions ---------- */
+ul.esc-bullets {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+ul.esc-bullets li {
+  margin-bottom: 5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+ul.esc-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.ped-dose-table-wrap th:nth-child(1),
+.ped-dose-table-wrap td:nth-child(1) {
+  min-width: 195px;
+}
+
+.ped-dose-table-wrap th:nth-child(3),
+.ped-dose-table-wrap td:nth-child(3) {
+  min-width: 195px;
+}
+
+.ped-dose-table-wrap th:nth-child(4),
+.ped-dose-table-wrap td:nth-child(4) {
+  min-width: 230px;
+}
+
+.ped-dose-table-wrap ul.esc-bullets {
+  padding-left: 14px;
+  margin: 0;
+}
+
+.esc-bullets-wrap {
+  font-size: 13.5px;
+}
+
+.esc-extra-zone-label {
+  margin: 18px 0 8px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+details.esc-extra-block {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-top: 10px;
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+}
+
+details.esc-extra-block[open] {
+  border-left: 3.5px solid var(--esc-navy);
+  background: var(--surface);
+}
+
+[data-theme="dark"] details.esc-extra-block {
+  background: #0b1629;
+  border-color: var(--border);
+}
+
+[data-theme="dark"] details.esc-extra-block[open] {
+  background: #0e1c33;
+  border-left-color: var(--accent);
+}
+
+summary.esc-extra-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  user-select: none;
+}
+
+summary.esc-extra-summary::-webkit-details-marker {
+  display: none;
+}
+
+summary.esc-extra-summary:hover {
+  background: var(--surface-hover);
+}
+
+.esc-extra-chevron {
+  font-size: 13px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+
+details.esc-extra-block[open] .esc-extra-chevron {
+  transform: rotate(180deg);
+}
+
+.esc-extra-body {
+  padding: 0 14px 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.esc-extra-body .section-block,
+.esc-extra-body .pearls-box,
+.esc-extra-body .pharm-box {
+  margin-top: 10px;
+}
+
+/* Pediatric Severity Group Dividers & CAP <-> HAP/VAP Cross-Link */
+tr.ped-group-row td {
+  background: #e9eff6 !important;
+  color: var(--esc-navy) !important;
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 8px 12px !important;
+  border-top: 2px solid var(--esc-navy);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: inset 4px 0 0 var(--esc-crimson);
+}
+
+[data-theme="dark"] tr.ped-group-row td {
+  background: #132542 !important;
+  color: #e2ecf9 !important;
+  border-top-color: var(--accent);
+}
+
+.ped-group-header {
+  background: #e9eff6;
+  color: var(--esc-navy);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--esc-crimson);
+  border-radius: var(--radius-sm);
+  padding: 7px 11px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-top: 6px;
+}
+
+.ped-group-header:first-child {
+  margin-top: 0;
+}
+
+[data-theme="dark"] .ped-group-header {
+  background: #132542;
+  color: #e2ecf9;
+  border-color: var(--border);
+}
+
+.ped-crosslink-bar {
+  margin-top: 12px;
+  display: flex;
+}
+
+.ped-crosslink-btn {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  padding: 9px 13px;
+  font-weight: 700;
+  font-size: 13px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-left: 4px solid var(--esc-crimson);
+  color: var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.ped-crosslink-btn:hover {
+  background: var(--surface-hover);
+}
+
 
 

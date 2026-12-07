@@ -361,15 +361,15 @@
       }
     ],
     "renal": {
-      "crcl_50_80": "2g / 24h",
-      "crcl_20_50": "2g / 48h (bảng gốc gộp CrCL 10–50)",
-      "crcl_10_20": "2g / 48h (bảng gốc gộp CrCL 10–50)",
-      "crcl_lt_10": "500mg / 24h",
-      "hd": "2 g sau HD",
-      "pd": "1 g sau PD",
-      "cvvh": "1g / 24h",
-      "source": "VNACCM 2020 (Trang 21)",
-      "note": "Lưu ý bảng VNACCM ghi liều giảm sâu ở suy thận để tránh độc tính thần kinh (lú lẫn, rung giật cơ, co giật). Kiểm tra thêm phác đồ liều cao nếu nhiễm khuẩn nặng."
+      "source": "IDSA 2026 / FDA (đã hiệu đính so với bảng VNACCM 2020)",
+      "crcl_50_80": "CrCl >60: 2 g mỗi 8h (truyền 3h); CrCl 50–60: 2 g mỗi 12h",
+      "crcl_20_50": "CrCl 30–60: 2 g mỗi 12h (nhiễm nhẹ 1–2 g/24h); CrCl 11–29: 2 g mỗi 24h",
+      "crcl_10_20": "2 g mỗi 24h (nhiễm nhẹ 1 g/24h)",
+      "crcl_lt_10": "1 g mỗi 24h (nhiễm nhẹ 500 mg/24h)",
+      "hd": "1 g ngày 1, sau đó 500 mg–1 g mỗi 24h (dùng sau buổi lọc máu)",
+      "pd": "1–2 g mỗi 48h",
+      "cvvh": "2 g mỗi 12h (hoặc 1–2 g mỗi 8–12h tùy lưu lượng lọc)",
+      "note": "Bắt buộc chỉnh liều khi CrCl ≤60 mL/ph để phòng bệnh não và co giật không co cứng do tích lũy Cefepime (bảng VNACCM 2020 giảm liều sâu hơn phác đồ ICU chuẩn)."
     },
     "clsi2026": {
       "enterobacterales": "≤2 µg/mL (MIC 4–8 µg/mL là SDD – nhạy cảm phụ thuộc liều)",
@@ -994,7 +994,7 @@
     "group": "Phosphonic acid",
     "aware": "Reserve",
     "bytStewardship": "Nhóm 1",
-    "spectrum": "E. coli (kể cả ESBL và một số CRE), Enterococcus; K. pneumoniae thường mang gen fosA làm bất hoạt fosfomycin.",
+    "spectrum": "Phổ chính: E. coli (gồm ESBL/một số CRE), Enterococcus; K. pneumoniae thường mang gen fosA tự kháng.\nPhân loại theo đường dùng: Đường uống = WHO Watch (chỉ định uUTI do E. coli 3 g liều đơn); Đường truyền tĩnh mạch (IV) = WHO Reserve & BYT Nhóm 1.",
     "dosingSources": [
       {
         "source": "IDSA 2026 (Table 1)",
@@ -1018,6 +1018,7 @@
       "notes": "IDSA 2026 lưu ý thận trọng với K. pneumoniae vì thường mang gen fosA."
     },
     "clinicalPearls": [
+      "Phân biệt dạng dùng: Đường uống = WHO Watch (chỉ trị uUTI do E. coli); Đường IV = WHO Reserve & BYT Nhóm 1 (cUTI / phối hợp đa kháng).",
       "Fosfomycin đường uống không khuyến cáo cho nhiễm khuẩn ngoài E. coli hoặc viêm đài bể thận (nồng độ nhu mô thận thấp).",
       "Fosfomycin truyền TM có hàm lượng natri rất cao — thận trọng ở người cao tuổi và bệnh nhân suy tim."
     ],
@@ -1243,15 +1244,15 @@
       }
     ],
     "renal": {
-      "crcl_50_80": "Không đổi",
-      "crcl_20_50": "250mg / 24h (bảng gốc gộp CrCL 10–50)",
-      "crcl_10_20": "250mg / 24h (bảng gốc gộp CrCL 10–50)",
-      "crcl_lt_10": "250mg / 48h",
-      "hd": "250 mg sau HD",
-      "pd": "250 mg sau PD",
-      "cvvh": "250mg / 24h",
-      "source": "VNACCM 2020 (Trang 21)",
-      "note": "Trong bảng gốc VNACCM trang 21, cột CrCL 20–50 và 10–20 được gộp chung. Liều 750 mg/24h có thể chỉnh thành 750 mg/48h khi CrCL 20–49 mL/ph theo khuyến cáo quốc tế."
+      "source": "FDA / IDSA 2026 (đã hiệu đính cho cả phác đồ 750 mg & 500 mg)",
+      "crcl_50_80": "CrCl ≥50: giữ nguyên 750 mg/24h (hoặc 500 mg/24h tùy chỉ định)",
+      "crcl_20_50": "Phác đồ 750 mg: 750 mg mỗi 48h · Phác đồ 500 mg: nạp 500 mg → 250 mg/24h",
+      "crcl_10_20": "Phác đồ 750 mg: nạp 750 mg → 500 mg mỗi 48h · Phác đồ 500 mg: nạp 500 mg → 250 mg mỗi 48h",
+      "crcl_lt_10": "Nạp 750 mg → 500 mg mỗi 48h (phác đồ 500 mg: nạp 500 mg → 250 mg mỗi 48h)",
+      "hd": "Nạp 750 mg → 500 mg mỗi 48h (không cần liều bổ sung sau HD)",
+      "pd": "Nạp 750 mg → 500 mg mỗi 48h",
+      "cvvh": "Nạp 750 mg → 500 mg mỗi 48h (hoặc 250–500 mg/24h tùy lưu lượng)",
+      "note": "Sinh khả dụng uống ~99%, liều uống tương đương liều tĩnh mạch ở mọi mức CrCl."
     },
     "clsi2026": {
       "enterobacterales": "≤0.5 µg/mL",
@@ -1986,16 +1987,16 @@
       }
     ],
     "renal": {
-      "arc_high": "CrCL >130 mL/ph (ARC): BVBND khuyến cáo cân nhắc truyền liên tục (Css = 17–25 mg/L)",
-      "crcl_50_80": "500mg / 12h",
-      "crcl_20_50": "500mg / 24h (bảng gốc gộp CrCL 10–50)",
-      "crcl_10_20": "500mg / 24h (bảng gốc gộp CrCL 10–50)",
-      "crcl_lt_10": "1g / tuần",
-      "hd": "Không có dữ liệu (thực hành lâm sàng bù liều dựa theo TDM đáy)",
-      "pd": "Không có dữ liệu",
-      "cvvh": "1g / 24h",
-      "source": "VNACCM 2020 (Trang 21)",
-      "note": "Trong bảng gốc VNACCM trang 21, cột CrCL 20–50 và 10–20 được gộp chung. Bắt buộc hiệu chỉnh dựa trên TDM (AUC/MIC 400–600)."
+      "arc_high": "CrCl >130 mL/ph (ARC): BVBND khuyến cáo cân nhắc truyền liên tục (Css = 17–25 mg/L)",
+      "source": "ASHP/IDSA 2020 & BV Bệnh Nhiệt đới TP.HCM (TDM AUC/MIC)",
+      "crcl_50_80": "Liều nạp 25–30 mg/kg; duy trì 15 mg/kg mỗi 12h → chỉnh theo TDM (AUC/MIC 400–600)",
+      "crcl_20_50": "Liều nạp 25–30 mg/kg; duy trì 15 mg/kg mỗi 24h → chỉnh theo TDM",
+      "crcl_10_20": "Liều nạp 25 mg/kg; duy trì 15 mg/kg mỗi 24–48h theo nồng độ đáy/TDM",
+      "crcl_lt_10": "Liều nạp 20–25 mg/kg; chỉ dùng liều tiếp khi nồng độ đáy <15 mg/L (thường mỗi 3–7 ngày)",
+      "hd": "Liều nạp 20–25 mg/kg; duy trì 7,5–10 mg/kg sau mỗi buổi HD (kiểm tra nồng độ trước buổi HD)",
+      "pd": "Liều nạp 20–25 mg/kg; bổ sung 15 mg/kg khi nồng độ <15 mg/L (mỗi 4–7 ngày)",
+      "cvvh": "Liều nạp 25 mg/kg; duy trì 10–15 mg/kg mỗi 12–24h + TDM bắt buộc",
+      "note": "KHÔNG giảm liều nạp khi suy thận. Tránh phối hợp thường quy với Piperacillin-tazobactam do tăng gấp 2–3 lần nguy cơ tổn thương thận cấp (AKI)."
     },
     "clsi2026": null,
     "clinicalPearls": [
@@ -2017,9 +2018,9 @@
     "name": "Cefoperazone-sulbactam (1:1)",
     "vnName": "Cefoperazon/sulbactam",
     "group": "Cephalosporin / Ức chế beta-lactamase",
-    "aware": "Watch",
+    "aware": "Không khuyến cáo (WHO)",
     "bytStewardship": null,
-    "spectrum": "Trực khuẩn Gram âm hiếu khí (Enterobacterales, P. aeruginosa, một số Acinetobacter nhờ sulbactam), vi khuẩn kỵ khí.",
+    "spectrum": "Phổ chính: Trực khuẩn Gram âm hiếu khí (Enterobacterales, P. aeruginosa, Acinetobacter còn nhạy sulbactam) và kỵ khí.\nPhân loại WHO AWaRe 2023–2025: Nằm trong danh mục KHÔNG KHUYẾN CÁO dùng phối hợp liều cố định; tại Việt Nam vẫn lưu hành theo VNACCM 2020.",
     "dosingSources": [
       {
         "source": "VNACCM 2020",
@@ -2038,6 +2039,7 @@
     "renal": null,
     "clsi2026": null,
     "clinicalPearls": [
+      "WHO AWaRe 2023–2025 xếp phối hợp liều cố định Cefoperazone-sulbactam vào nhóm Không khuyến cáo; tại VN vẫn sử dụng theo VNACCM 2020 nhưng cần ưu tiên thuốc khác khi có sẵn.",
       "Cefoperazon có chuỗi nhánh N-methylthiotetrazole (NMTT) có thể gây giảm prothrombin/chảy máu và phản ứng giống disulfiram với rượu.",
       "Cần chỉnh liều thành phần sulbactam nếu CrCL <30 mL/ph."
     ],
@@ -2606,6 +2608,448 @@
       "pkpd": "AUC0–24 / MIC",
       "mechanism": "Gắn thuận nghịch vào vị trí 23S rRNA tiểu đơn vị 50S chặn đường hầm thoát chuỗi peptide mới tổng hợp, nồng độ nội bào trong đại thực bào phế nang rất cao.",
       "keyAdr": "Ức chế mạnh CYP3A4 (gây nhiều tương tác thuốc hơn Azithromycin), vị kim loại/đắng, đau bụng, kéo dài QTc, nguy cơ IHPS nếu dùng ở trẻ <1 tháng."
+    }
+  },
+  {
+    "id": "ticarcillin-clavulanate",
+    "name": "Ticarcillin-clavulanate",
+    "vnName": "Ticarcillin / Acid clavulanic (tỷ lệ 15:1)",
+    "group": "Penicillin / Ức chế beta-lactamase",
+    "aware": "Watch",
+    "bytStewardship": "Nhóm 2",
+    "spectrum": "Phổ rộng: P. aeruginosa, Enterobacterales sinh penicillinase, MSSA và vi khuẩn kỵ khí (Bacteroides).\nHạn chế: KHÔNG bền trước ESBL, AmpC cảm ứng hoặc carbapenemase; từng có điểm gãy cho S. maltophilia nhưng đã ngừng lưu hành tại Hoa Kỳ (vẫn lưu hành tại một số BV Việt Nam).",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020 (Hướng dẫn chung sử dụng KS — tr.17 & 21)",
+        "year": 2020,
+        "adult": "Lọ 1,6 g hoặc 3,2 g (tỷ lệ 15:1 tại VN; 3,1 g chuẩn Mỹ).\nNhiễm trung bình: 1,6–3,2 g IV mỗi 6–8 giờ.\nNhiễm nặng / P. aeruginosa: 3,2 g IV mỗi 4–6 giờ (tối đa 19,2 g/ngày).",
+        "pediatric": "Trẻ >3 tháng–16 tuổi (<60 kg): 200 mg/kg/ngày (tính theo Ticarcillin) chia 4 lần IV; nhiễm nặng / P. aeruginosa: 200–300 mg/kg/ngày chia 4–6 lần (max 18 g Ticarcillin/ngày).\nSơ sinh <2 kg: 75 mg/kg mỗi 12h (tuần 1) → mỗi 8h (>7 ngày).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      },
+      {
+        "source": "IDSA 2026 AMR Guidance (Lưu ý lâm sàng)",
+        "year": 2026,
+        "notes": "Đã ngừng sản xuất tại Hoa Kỳ nên không nằm trong phác đồ ưu tiên của IDSA 2026 cho S. maltophilia hoặc DTR-PA; tại VN dùng như lựa chọn Bậc 3 thay thế khi có thuốc và kháng sinh đồ còn nhạy.",
+        "docId": "IDSA_2026_AMR_Guidance"
+      }
+    ],
+    "renal": {
+      "source": "VNACCM 2020 (Trang 21) & Dược thư chuẩn",
+      "crcl_50_80": "2 g mỗi 4 giờ hoặc 3,1–3,2 g mỗi 8 giờ",
+      "crcl_20_50": "2 g mỗi 8 giờ hoặc 3,1–3,2 g mỗi 12 giờ",
+      "crcl_10_20": "2 g mỗi 8 giờ",
+      "crcl_lt_10": "2 g mỗi 12 giờ",
+      "hd": "2 g mỗi 12 giờ + bổ sung 2 g sau buổi lọc máu (HD)",
+      "pd": "3,1–3,2 g mỗi 12 giờ",
+      "cvvh": "3,1–3,2 g mỗi 8 giờ",
+      "note": "Hàm lượng Natri rất cao (~4,7–5,2 mEq Na+/g ticarcillin) — thận trọng ở bệnh nhân suy tim, tăng huyết áp, suy thận."
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Chế phẩm VN thường đóng gói 1,6 g (1,5 g/0,1 g) hoặc 3,2 g (3 g/0,2 g); chuẩn Mỹ là 3,1 g (3 g/0,1 g) — luôn tính liều trẻ em theo thành phần Ticarcillin.",
+      "Tải lượng Natri rất cao và có thể gây hạ Kali máu hoặc rối loạn kết tập tiểu cầu khi dùng liều cao kéo dài ở bệnh nhân suy thận.",
+      "Tương kỵ vật lý với Aminoglycoside: không pha chung bơm tiêm/dây truyền; truyền cách nhau hoặc rửa dây truyền."
+    ],
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Carboxypenicillin gắn PBP ức chế tổng hợp peptidoglycan; acid clavulanic bảo vệ thuốc trước beta-lactamase nhóm A, mở rộng phổ sang vi khuẩn tiết penicillinase và kỵ khí.",
+      "keyAdr": "Quá tải Natri, hạ K+ máu, rối loạn kết tập tiểu cầu, dị ứng beta-lactam."
+    }
+  },
+  {
+    "id": "cefdinir",
+    "name": "Cefdinir",
+    "vnName": "Cefdinir",
+    "group": "Cephalosporin thế hệ 3",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Phổ chính: Cephalosporin thế hệ 3 uống; phủ S. pneumoniae nhạy Penicillin, H. influenzae, M. catarrhalis, MSSA mức độ vừa.\nKhông phủ: P. aeruginosa, ESBL, MRSA, vi khuẩn không điển hình.",
+    "dosingSources": [
+      {
+        "source": "BV Nhi Trung ương (2018) & AAP/IDSA",
+        "year": 2018,
+        "adult": "300 mg uống mỗi 12 giờ hoặc 600 mg uống 1 lần/ngày x 5–10 ngày.",
+        "pediatric": "Trẻ ≥6 tháng–12 tuổi: 14 mg/kg/ngày uống chia 1–2 lần (max 600 mg/ngày) x 5–10 ngày (CAP ngoại trú, AOM, ABRS khi dị ứng penicillin nhẹ).",
+        "docId": "VN_BV_Nhi_Trung_Uong_Nhiem_Khuan_Nhi_Khoa"
+      }
+    ],
+    "renal": {
+      "source": "FDA / Dược thư chuẩn",
+      "crcl_50_80": "Không cần chỉnh liều",
+      "crcl_20_50": "CrCl <30 mL/ph: NL 300 mg mỗi 24h; TE 7 mg/kg mỗi 24h (max 300 mg)",
+      "crcl_10_20": "300 mg mỗi 24h (TE 7 mg/kg/24h)",
+      "crcl_lt_10": "300 mg mỗi 24h",
+      "hd": "300 mg (TE 7 mg/kg) mỗi 48h, dùng sau buổi HD",
+      "pd": "300 mg mỗi 24–48h",
+      "cvvh": "300 mg mỗi 24h",
+      "note": "Sinh khả dụng uống ~21–25%, tránh dùng cho nhiễm khuẩn huyết hoặc viêm màng não."
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Không dùng cho nhiễm khuẩn huyết, viêm thận bể thận nặng hoặc viêm màng não do nồng độ mô và huyết thanh thấp.",
+      "Uống cách thuốc kháng acid chứa Al/Mg và chế phẩm bổ sung Sắt ít nhất 2 giờ; phân có thể đổi màu đỏ (giả xuất huyết) khi uống kèm sữa công thức giàu sắt.",
+      "Là lựa chọn thay thế đường uống quan trọng cho CAP/AOM/ABRS trẻ em trong hướng dẫn BV Nhi TW 2018."
+    ],
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Cephalosporin thế hệ 3 uống gắn PBP ức chế liên kết chéo peptidoglycan thành tế bào vi khuẩn.",
+      "keyAdr": "Tiêu chảy, phân đổi màu đỏ giả khi dùng kèm sắt, phát ban dị ứng."
+    }
+  },
+  {
+    "id": "cefpodoxime",
+    "name": "Cefpodoxime",
+    "vnName": "Cefpodoxime proxetil",
+    "group": "Cephalosporin thế hệ 3",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Phổ chính: Cephalosporin thế hệ 3 uống; phủ H. influenzae, M. catarrhalis, S. pneumoniae nhạy Penicillin, E. coli/Klebsiella cộng đồng.\nKhông phủ: P. aeruginosa, MRSA, ESBL hay kỵ khí.",
+    "dosingSources": [
+      {
+        "source": "AAP / IDSA & Thực hành nhi khoa",
+        "year": 2020,
+        "adult": "200 mg uống mỗi 12 giờ (CAP, ABRS, đợt cấp COPD); 100 mg mỗi 12 giờ (uUTI 3–7 ngày).",
+        "pediatric": "Trẻ ≥2 tháng–12 tuổi: 10 mg/kg/ngày uống chia 2 lần (max 200 mg/lần = 400 mg/ngày) x 5–10 ngày.",
+        "docId": "AAP_IDSA_Pediatric_Sinusitis"
+      }
+    ],
+    "renal": {
+      "source": "FDA / Dược thư chuẩn",
+      "crcl_50_80": "Không cần chỉnh liều",
+      "crcl_20_50": "CrCl <30 mL/ph: kéo dài khoảng cách lên mỗi 24 giờ",
+      "crcl_10_20": "100–200 mg mỗi 24 giờ",
+      "crcl_lt_10": "100–200 mg mỗi 24 giờ",
+      "hd": "100–200 mg x 3 lần/tuần sau mỗi buổi HD",
+      "pd": "100–200 mg mỗi 24 giờ",
+      "cvvh": "200 mg mỗi 12–24 giờ",
+      "note": "Dạng viên nén cần uống CÙNG BỮA ĂN để tăng hấp thu."
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Viên nén Cefpodoxime proxetil phải uống CÙNG BỮA ĂN (hỗn dịch uống trẻ em không phụ thuộc bữa ăn).",
+      "Phủ S. pneumoniae tốt hơn Cefixime nên phù hợp hơn trong viêm phổi cộng đồng nhẹ, viêm tai giữa cấp và viêm mũi xoang."
+    ],
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Tiền thuốc ester thủy phân thành cefpodoxime gắn PBP ức chế tổng hợp thành tế bào vi khuẩn.",
+      "keyAdr": "Tiêu chảy, buồn nôn, phát ban dị ứng."
+    }
+  },
+  {
+    "id": "erythromycin",
+    "name": "Erythromycin",
+    "vnName": "Erythromycin",
+    "group": "Macrolide",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Phổ chính: Vi khuẩn không điển hình (Mycoplasma, Chlamydia, Legionella), Bordetella pertussis, Campylobacter.\nHạn chế: Tỷ lệ S. pneumoniae kháng Macrolide tại VN rất cao (>70–80%) — không đơn trị cho CAP nặng.",
+    "dosingSources": [
+      {
+        "source": "BV Nhi Trung ương (2018) & VNACCM 2020",
+        "year": 2020,
+        "adult": "250–500 mg uống mỗi 6 giờ (tối đa 4 g/ngày); IV (lactobionate): 500 mg–1 g mỗi 6 giờ.",
+        "pediatric": "40–50 mg/kg/ngày uống chia 4 lần (max 2 g/ngày) x 7–14 ngày (tránh dùng ở trẻ sơ sinh <1 tháng tuổi).",
+        "docId": "VN_BV_Nhi_Trung_Uong_Nhiem_Khuan_Nhi_Khoa"
+      }
+    ],
+    "renal": {
+      "source": "VNACCM 2020 (Trang 18)",
+      "crcl_50_80": "Không cần chỉnh liều",
+      "crcl_20_50": "Không cần chỉnh liều",
+      "crcl_10_20": "Không cần chỉnh liều",
+      "crcl_lt_10": "50–75% liều bình thường (max 2 g/ngày)",
+      "hd": "Không cần bổ sung sau HD",
+      "pd": "50–75% liều",
+      "cvvh": "Không cần chỉnh liều",
+      "note": "Thải trừ chủ yếu qua mật/gan; theo dõi tương tác CYP3A4."
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "KHÔNG dùng cho trẻ sơ sinh <1 tháng tuổi do nguy cơ hẹp phì đại cơ môn vị (IHPS) — ưu tiên Azithromycin cho ho gà sơ sinh.",
+      "Ức chế CYP3A4 rất mạnh và kéo dài khoảng QT — kiểm tra kỹ tương tác thuốc (statin, midazolam, thuốc chống loạn nhịp, tacrolimus).",
+      "Kích thích thụ thể motilin gây đau bụng/buồn nôn nhiều nhất trong nhóm Macrolide."
+    ],
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Ribosome 50S (23S rRNA)",
+      "targetId": "ribosome-50s",
+      "actionType": "Kìm khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Gắn thuận nghịch vào tiểu đơn vị 50S ribosome vi khuẩn, chặn đường hầm thoát và ngăn chuyển vị chuỗi polypeptide.",
+      "keyAdr": "Đau bụng/buồn nôn (motilin), kéo dài QT, ức chế CYP3A4 mạnh, IHPS ở trẻ <1 tháng."
+    }
+  },
+  {
+    "id": "cefadroxil",
+    "name": "Cefadroxil",
+    "vnName": "Cefadroxil",
+    "group": "Cephalosporin thế hệ 1",
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Phổ chính: Cephalosporin thế hệ 1 uống; phủ mạnh liên cầu nhóm A (GAS) và tụ cầu nhạy methicillin (MSSA).\nKhông phủ: MRSA, H. influenzae, Pseudomonas, kỵ khí.",
+    "dosingSources": [
+      {
+        "source": "IDSA GAS Pharyngitis & VNACCM 2020",
+        "year": 2020,
+        "adult": "1 g uống 1 lần/ngày hoặc 500 mg mỗi 12 giờ x 10 ngày (viêm họng GAS, nhiễm khuẩn da mô mềm MSSA nhẹ).",
+        "pediatric": "30 mg/kg/ngày uống 1 lần/ngày hoặc chia 2 lần (max 1 g/ngày cho viêm họng GAS x 10 ngày; max 2 g/ngày cho SSTI).",
+        "docId": "IDSA_GAS_Pharyngitis"
+      }
+    ],
+    "renal": {
+      "source": "FDA / Dược thư chuẩn",
+      "crcl_50_80": "Không cần chỉnh liều",
+      "crcl_20_50": "Nạp 1 g, sau đó 500 mg mỗi 12h (CrCl 25–50); mỗi 24h (CrCl 10–25)",
+      "crcl_10_20": "500 mg mỗi 24 giờ",
+      "crcl_lt_10": "500 mg mỗi 36 giờ",
+      "hd": "500 mg–1 g sau buổi HD",
+      "pd": "500 mg mỗi 36 giờ",
+      "cvvh": "500 mg mỗi 12–24 giờ",
+      "note": "Thời gian bán thải dài hơn Cephalexin nên uống được 1–2 lần/ngày."
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Thuận tiện hơn Cephalexin nhờ chỉ cần uống 1 lần/ngày (30 mg/kg/ngày) trong viêm họng Liên cầu nhóm A (IDSA).",
+      "An toàn trong thai kỳ (phân loại B theo VNACCM 2020) và phù hợp khi dị ứng penicillin nhẹ không phản vệ."
+    ],
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Cephalosporin thế hệ 1 gắn PBP ngăn liên kết chéo peptidoglycan thành tế bào vi khuẩn Gram dương.",
+      "keyAdr": "Tiêu chảy nhẹ, phát ban dị ứng."
+    }
+  },
+  {
+    "id": "netilmicin",
+    "name": "Netilmicin",
+    "vnName": "Netilmicin",
+    "group": "Aminoglycoside",
+    "aware": "Watch",
+    "bytStewardship": "Nhóm 2",
+    "spectrum": "Phổ chính: Trực khuẩn Gram âm hiếu khí (Enterobacterales, P. aeruginosa nhạy) và hiệp đồng Gram dương; bền hơn trước một số enzyme bất hoạt aminoglycoside.\nKhông phủ: Vi khuẩn kỵ khí và Stenotrophomonas.",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020 (tr.19) & BYT QĐ 2115 (Nhóm 2)",
+        "year": 2023,
+        "adult": "4–6,5 mg/kg/ngày IV (truyền 30–60 phút) 1 lần/ngày (ODA) hoặc chia 2–3 lần; nhiễm nặng/P. aeruginosa: 6–7,5 mg/kg/ngày.",
+        "pediatric": "Trẻ em: 5–7,5 mg/kg/ngày IV chia 1–3 lần; sơ sinh: 4–5 mg/kg/ngày mỗi 24–36 giờ (tùy tuổi thai).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": {
+      "source": "VNACCM 2020 & Dược thư chuẩn",
+      "crcl_50_80": "4–6 mg/kg mỗi 24 giờ (hoặc giảm liều theo TDM)",
+      "crcl_20_50": "4–5 mg/kg mỗi 36–48 giờ (theo TDM nồng độ đáy <1–2 mg/L)",
+      "crcl_10_20": "Nạp 2 mg/kg, liều tiếp theo chỉnh theo TDM (mỗi 48–72h)",
+      "crcl_lt_10": "Chỉ dùng liều nạp rồi định lượng nồng độ thuốc (TDM)",
+      "hd": "1,5–2 mg/kg sau buổi HD + theo dõi TDM",
+      "pd": "Chỉnh theo TDM",
+      "cvvh": "Nạp 2–3 mg/kg, duy trì theo TDM",
+      "note": "Ưu tiên chế độ 1 lần/ngày (ODA) để tối ưu Cpeak/MIC và giảm tích lũy độc tính thận."
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Thuộc danh mục BYT Nhóm 2 (Phụ lục 8 QĐ 2115) cần giám sát sử dụng và theo dõi chức năng thận/thính giác.",
+      "Tránh dùng kéo dài (>5–7 ngày) hoặc phối hợp đồng thời Vancomycin/Colistin/lợi tiểu quai."
+    ],
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Ribosome 30S (Diệt khuẩn)",
+      "targetId": "ribosome-30s",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "Cpeak / MIC ≥ 10",
+      "mechanism": "Gắn không hồi phục vào tiểu đơn vị 30S gây đọc sai mã mRNA và phá vỡ màng tế bào vi khuẩn Gram âm hiếu khí.",
+      "keyAdr": "Độc thận, độc tai (tiền đình/ốc tai), ức chế dẫn truyền thần kinh-cơ."
+    }
+  },
+  {
+    "id": "ofloxacin",
+    "name": "Ofloxacin",
+    "vnName": "Ofloxacin",
+    "group": "Fluoroquinolone",
+    "aware": "Watch",
+    "bytStewardship": "Nhóm 2",
+    "spectrum": "Phổ chính: Fluoroquinolone thế hệ 2; phủ Gram âm đường tiết niệu/tiêu hóa, Chlamydia, vi khuẩn không điển hình.\nHạn chế: Yếu hơn Ciprofloxacin trên P. aeruginosa và yếu hơn Levofloxacin trên S. pneumoniae.",
+    "dosingSources": [
+      {
+        "source": "VNACCM 2020 (tr.18) & BYT QĐ 2115 (Nhóm 2)",
+        "year": 2023,
+        "adult": "200–400 mg uống hoặc IV mỗi 12 giờ (tối đa 800 mg/ngày; UTI/viêm tuyến tiền liệt 200–300 mg q12h).",
+        "pediatric": "Tránh dùng thường quy cho trẻ em <18 tuổi (chỉ cân nhắc khi không còn lựa chọn an toàn hơn).",
+        "docId": "VN_VNACCM_2020_Huong_dan_chung_su_dung_khang_sinh"
+      }
+    ],
+    "renal": {
+      "source": "VNACCM 2020 (Trang 22) & FDA",
+      "crcl_50_80": "Không cần chỉnh liều (CrCl >50)",
+      "crcl_20_50": "200–400 mg mỗi 24 giờ (CrCl 20–50)",
+      "crcl_10_20": "100–200 mg mỗi 24 giờ (hoặc 1/2 liều mỗi 24h)",
+      "crcl_lt_10": "100–200 mg mỗi 24 giờ",
+      "hd": "100–200 mg mỗi 24 giờ",
+      "pd": "100–200 mg mỗi 24 giờ",
+      "cvvh": "200–400 mg mỗi 24 giờ",
+      "note": "Thải trừ chủ yếu nguyên dạng qua thận."
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Levofloxacin chính là đồng phân L có hoạt tính mạnh gấp đôi của Ofloxacin — hiện ít dùng Ofloxacin toàn thân khi đã có Levofloxacin/Ciprofloxacin.",
+      "Thuộc BYT Nhóm 2; lưu ý ADR nhóm Fluoroquinolone (viêm/đứt gân Achilles, kéo dài QT, hạ/tăng đường huyết, phình tách động mạch chủ)."
+    ],
+    "tier": 2,
+    "pharmacology": {
+      "targetSite": "DNA Gyrase & Topoisomerase IV",
+      "targetId": "nucleic-folate",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "AUC / MIC",
+      "mechanism": "Ức chế DNA gyrase và topoisomerase IV, ngăn sao chép DNA vi khuẩn.",
+      "keyAdr": "Đứt gân Achilles, kéo dài QT, rối loạn đường huyết/TKTW, nhạy cảm ánh sáng."
+    }
+  },
+  {
+    "id": "ceftaroline",
+    "name": "Ceftaroline",
+    "vnName": "Ceftaroline fosamil",
+    "group": "Cephalosporin thế hệ 5",
+    "aware": "Reserve",
+    "bytStewardship": "Nhóm 1",
+    "spectrum": "Phổ chính: Cephalosporin thế hệ 5 DUY NHẤT phủ được MRSA (gắn PBP2a), VISA/VRSA, S. pneumoniae đa kháng và Enterobacterales không sinh ESBL/AmpC.\nKhông phủ: P. aeruginosa, ESBL/AmpC, Enterococcus hoặc kỵ khí.",
+    "dosingSources": [
+      {
+        "source": "FDA / Thực hành lâm sàng quốc tế & BV tuyến cuối",
+        "year": 2025,
+        "adult": "Chuẩn (CAP, cSSTI): 600 mg IV mỗi 12 giờ (truyền 1 giờ).\nNặng / Nhiễm khuẩn huyết MRSA dai dẳng (off-label): 600 mg IV mỗi 8 giờ.",
+        "pediatric": "2 tháng–<2 tuổi: 8 mg/kg q8h; ≥2 tuổi (<33 kg): 12 mg/kg q8h (max 400 mg/lần); ≥33 kg: 400 mg q8h hoặc 600 mg q12h.",
+        "docId": "VN_BYT_QD2115_2023_So_tay_QLSD_khang_sinh"
+      }
+    ],
+    "renal": {
+      "source": "FDA Label",
+      "crcl_50_80": "600 mg mỗi 12 giờ (CrCl >50)",
+      "crcl_20_50": "CrCl 31–50: 400 mg mỗi 12h · CrCl 15–30: 300 mg mỗi 12h",
+      "crcl_10_20": "300 mg mỗi 12 giờ",
+      "crcl_lt_10": "200 mg mỗi 12 giờ",
+      "hd": "200 mg mỗi 12 giờ (dùng sau buổi HD)",
+      "pd": "200 mg mỗi 12 giờ",
+      "cvvh": "400 mg mỗi 12 giờ",
+      "note": "Thải trừ chủ yếu qua thận dưới dạng chuyển hóa có hoạt tính."
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Diệt khuẩn nhanh trên MRSA, dùng được cho viêm phổi MRSA (khác Daptomycin bị surfactant bất hoạt) và cứu cánh NKH MRSA thất bại Vancomycin.",
+      "Theo dõi công thức máu khi dùng >14 ngày (nguy cơ giảm bạch cầu trung tính, phản ứng Coombs trực tiếp dương tính).",
+      "KHÔNG phủ Pseudomonas aeruginosa hoặc Enterobacterales sinh ESBL/AmpC."
+    ],
+    "tier": 4,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP2a MRSA & PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Gắn ái lực cao vào PBP2a biến đổi của MRSA (điều các beta-lactam khác không làm được), ngăn tổng hợp vách peptidoglycan.",
+      "keyAdr": "Giảm bạch cầu trung tính (dùng >2 tuần), Coombs dương tính, tiêu chảy, phát ban."
+    }
+  },
+  {
+    "id": "rifampin",
+    "name": "Rifampicin (Rifampin)",
+    "vnName": "Rifampicin",
+    "group": "Rifamycin",
+    "aware": "Watch",
+    "bytStewardship": null,
+    "spectrum": "Phổ chính: Diệt khuẩn nội bào & thấm biofilm tốt; phối hợp tụ cầu van nhân tạo/dụng cụ cấy ghép, VMN phế cầu kháng C3G, dự phòng tiếp xúc não mô cầu/Hib và lao.\nQuy tắc vàng: TUYỆT ĐỐI KHÔNG ĐƠN TRỊ điều trị nhiễm khuẩn hoạt động.",
+    "dosingSources": [
+      {
+        "source": "WHO Meningitis 2025 & BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2025,
+        "adult": "Phối hợp nhiễm khuẩn tụ cầu van nhân tạo/biofilm: 300 mg uống/IV mỗi 8–12 giờ.\nViêm màng não phế cầu kháng C3G (phối hợp): 600 mg/ngày.\nDự phòng não mô cầu: 600 mg mỗi 12h x 2 ngày.",
+        "pediatric": "10–20 mg/kg/ngày uống/IV chia 1–2 lần (max 600 mg/ngày). Dự phòng não mô cầu trẻ >1 tháng: 10 mg/kg mỗi 12h x 2 ngày (max 600 mg/lần).",
+        "docId": "WHO_AWaRe_Update_Meningitis_2025"
+      }
+    ],
+    "renal": {
+      "source": "Dược thư chuẩn",
+      "crcl_50_80": "Không cần chỉnh liều",
+      "crcl_20_50": "Không cần chỉnh liều",
+      "crcl_10_20": "Không cần chỉnh liều",
+      "crcl_lt_10": "Không cần chỉnh liều (thải chủ yếu qua gan/mật)",
+      "hd": "Không cần bổ sung sau HD",
+      "pd": "Không cần chỉnh liều",
+      "cvvh": "Không cần chỉnh liều",
+      "note": "Thận trọng và giảm liều/theo dõi men gan sát khi suy gan."
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "KHÔNG BAO GIỜ dùng đơn trị điều trị nhiễm khuẩn (trừ dự phòng tiếp xúc 2–4 ngày) vì đột biến gen rpoB kháng thuốc xuất hiện cực nhanh.",
+      "Cảm ứng men gan CYP450 mạnh nhất lâm sàng — kiểm tra tương tác với thuốc chống đông (warfarin/DOAC), ức chế miễn dịch, thuốc tránh thai, ARV, kháng nấm.",
+      "Gây nhuộm màu ĐỎ CAM nước tiểu, mồ hôi, nước mắt (dặn trước bệnh nhân; làm ố kính áp tròng mềm)."
+    ],
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "RNA Polymerase phụ thuộc DNA",
+      "targetId": "nucleic-folate",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "AUC / MIC",
+      "mechanism": "Ức chế tiểu đơn vị beta của RNA polymerase phụ thuộc DNA vi khuẩn, chặn phiên mã RNA; thấm sâu vào biofilm.",
+      "keyAdr": "Độc gan, dịch tiết màu đỏ cam, cảm ứng CYP450 cực mạnh, giảm tiểu cầu."
+    }
+  },
+  {
+    "id": "chloramphenicol",
+    "name": "Chloramphenicol",
+    "vnName": "Cloramphenicol",
+    "group": "Amphenicol",
+    "aware": "Access",
+    "bytStewardship": null,
+    "spectrum": "Phổ chính: Phổ rộng (Gram dương, Gram âm, kỵ khí, Rickettsia, Salmonella, H. influenzae, N. meningitidis), thấm dịch não tủy cực tốt.\nHạn chế: Độc tính suy tủy nặng & Hội chứng xám sơ sinh — chỉ dùng thay thế khi không có lựa chọn an toàn hơn.",
+    "dosingSources": [
+      {
+        "source": "WHO Meningitis & BV Bệnh Nhiệt đới TP.HCM",
+        "year": 2025,
+        "adult": "50 mg/kg/ngày IV chia 4 lần (mỗi 6h); viêm màng não / nhiễm nặng: lên đến 100 mg/kg/ngày chia 4 (max 4 g/ngày).",
+        "pediatric": "Trẻ >1 tháng: 50–100 mg/kg/ngày IV chia 4 lần (max 4 g/ngày).\nTRÁNH Ở SƠ SINH (nếu bắt buộc không có thuốc khác: 25 mg/kg/ngày và theo dõi nồng độ máu).",
+        "docId": "VN_BV_Benh_Nhiet_Doi_So_tay_Khang_sinh"
+      }
+    ],
+    "renal": {
+      "source": "Dược thư chuẩn",
+      "crcl_50_80": "Không cần chỉnh liều",
+      "crcl_20_50": "Không cần chỉnh liều",
+      "crcl_10_20": "Không cần chỉnh liều",
+      "crcl_lt_10": "Không cần chỉnh liều (liên hợp glucuronic tại gan)",
+      "hd": "Không cần bổ sung sau HD",
+      "pd": "Không cần chỉnh liều",
+      "cvvh": "Không cần chỉnh liều",
+      "note": "Giảm liều và theo dõi sát ở bệnh nhân suy gan nặng."
+    },
+    "clsi2026": null,
+    "clinicalPearls": [
+      "Nguy cơ ức chế tủy xương phụ thuộc liều (hồi phục) và thiếu máu bất sản không hồi phục (hiếm nhưng tử vong cao) — kiểm tra công thức máu định kỳ.",
+      "TRÁNH ở trẻ sơ sinh và đẻ non do nguy cơ Hội chứng xám sơ sinh (Grey baby syndrome: chướng bụng, tím tái, trụy mạch) vì thiếu men chuyển hóa ở gan.",
+      "Hiện chỉ giữ vai trò thay thế khi dị ứng phản vệ nặng với beta-lactam trong viêm màng não tại cơ sở thiếu thuốc thay thế."
+    ],
+    "tier": 2,
+    "pharmacology": {
+      "targetSite": "Ribosome 50S (Peptidyl transferase)",
+      "targetId": "ribosome-50s",
+      "actionType": "Kìm khuẩn (diệt khuẩn với H. influenzae, N. meningitidis, phế cầu)",
+      "pkpd": "fT > MIC",
+      "mechanism": "Gắn vào tiểu đơn vị 50S ức chế enzyme peptidyl transferase, ngăn hình thành liên kết peptide.",
+      "keyAdr": "Ức chế tủy xương / thiếu máu bất sản, Hội chứng xám sơ sinh."
     }
   }
 ]

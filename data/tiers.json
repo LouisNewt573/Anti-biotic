@@ -27,12 +27,36 @@
     }
   ],
   "organs": [
-    { "id": "all", "label": "Tổng quan chung", "shortLabel": "Chung" },
-    { "id": "respiratory", "label": "Hô hấp (Viêm phổi)", "shortLabel": "Hô hấp" },
-    { "id": "uti", "label": "Tiết niệu (uUTI / cUTI)", "shortLabel": "Tiết niệu" },
-    { "id": "iai", "label": "Ổ bụng & Dịch báng", "shortLabel": "Ổ bụng" },
-    { "id": "bsi", "label": "Nhiễm khuẩn huyết", "shortLabel": "Huyết" },
-    { "id": "ssti", "label": "Da & Mô mềm", "shortLabel": "Da–Mô mềm" }
+    {
+      "id": "all",
+      "label": "Tổng quan chung",
+      "shortLabel": "Chung"
+    },
+    {
+      "id": "respiratory",
+      "label": "Hô hấp (Viêm phổi)",
+      "shortLabel": "Hô hấp"
+    },
+    {
+      "id": "uti",
+      "label": "Tiết niệu (uUTI / cUTI)",
+      "shortLabel": "Tiết niệu"
+    },
+    {
+      "id": "iai",
+      "label": "Ổ bụng & Dịch báng",
+      "shortLabel": "Ổ bụng"
+    },
+    {
+      "id": "bsi",
+      "label": "Nhiễm khuẩn huyết",
+      "shortLabel": "Huyết"
+    },
+    {
+      "id": "ssti",
+      "label": "Da & Mô mềm",
+      "shortLabel": "Da–Mô mềm"
+    }
   ],
   "tiers": [
     {
@@ -45,23 +69,51 @@
         "all": {
           "context": "Bệnh nhân <65 tuổi, không bệnh nền nặng, không nằm viện/dùng kháng sinh trong 90 ngày, qSOFA = 0.",
           "targets": "Phế cầu, H. influenzae, liên cầu, tụ cầu nhạy methicillin (MSSA), E. coli cộng đồng, vi khuẩn không điển hình & kỵ khí nhẹ.",
-          "gramNegDrugs": ["amoxicillin-clavulanate", "ampicillin-sulbactam", "cefazolin", "cefuroxime", "ceftriaxone", "cefotaxime", "nitrofurantoin", "tmp-smx", "gentamicin"],
-          "gramPosOtherDrugs": ["azithromycin", "doxycycline", "metronidazole"],
+          "gramNegDrugs": [
+            "amoxicillin-clavulanate",
+            "ampicillin-sulbactam",
+            "cefazolin",
+            "cefuroxime",
+            "ceftriaxone",
+            "cefotaxime",
+            "nitrofurantoin",
+            "tmp-smx",
+            "gentamicin"
+          ],
+          "gramPosOtherDrugs": [
+            "azithromycin",
+            "doxycycline",
+            "metronidazole"
+          ],
           "regimenNote": "Chọn thuốc phổ hẹp đúng đích cơ quan (ví dụ Cefazolin cho MSSA, Nitrofurantoin/TMP-SMX cho viêm bàng quang cấp).",
           "escalateWhen": "Không cải thiện lâm sàng sau 48–72 giờ, cấy ra ESBL-E, hoặc có yếu tố nguy cơ chăm sóc y tế/tiền sử dùng kháng sinh 90 ngày → Leo lên Bậc 2 (hoặc Bậc 3 nếu sốc nhiễm khuẩn)."
         },
         "respiratory": {
           "context": "Viêm phổi cộng đồng nhẹ–trung bình (CURB-65 0–1), không dùng kháng sinh 90 ngày gần đây.",
           "targets": "S. pneumoniae, H. influenzae, M. catarrhalis, Mycoplasma, Chlamydophila.",
-          "gramNegDrugs": ["amoxicillin-clavulanate", "cefuroxime", "ceftriaxone", "cefotaxime"],
-          "gramPosOtherDrugs": ["azithromycin", "doxycycline"],
+          "gramNegDrugs": [
+            "amoxicillin-clavulanate",
+            "cefuroxime",
+            "ceftriaxone",
+            "cefotaxime"
+          ],
+          "gramPosOtherDrugs": [
+            "azithromycin",
+            "doxycycline"
+          ],
           "regimenNote": "CAP ngoại trú khỏe mạnh: Amoxicillin/Amox-clav ± Macrolide hoặc Doxycycline (nhập viện tầng thường: Ceftriaxone/Cefotaxime + Macrolide/Doxycycline).",
           "escalateWhen": "Diễn tiến nặng lên sau 48–72h, suy hô hấp, nghi ngờ vi khuẩn sinh ESBL hoặc viêm phổi hít nặng → Lên Bậc 2; nếu nằm viện ≥5 ngày/thở máy → Lên thẳng Bậc 3."
         },
         "uti": {
           "context": "Viêm bàng quang cấp không biến chứng (uUTI) hoặc nhiễm khuẩn tiết niệu cộng đồng lần đầu.",
           "targets": "E. coli cộng đồng, Klebsiella, Proteus nhạy cảm.",
-          "gramNegDrugs": ["nitrofurantoin", "tmp-smx", "amoxicillin-clavulanate", "cefuroxime", "gentamicin"],
+          "gramNegDrugs": [
+            "nitrofurantoin",
+            "tmp-smx",
+            "amoxicillin-clavulanate",
+            "cefuroxime",
+            "gentamicin"
+          ],
           "gramPosOtherDrugs": [],
           "regimenNote": "uUTI: Nitrofurantoin 5 ngày hoặc TMP-SMX 3 ngày. Lưu ý IDSA 2026 không khuyến cáo Amox-clav cho ESBL-E uUTI.",
           "escalateWhen": "Sốt rét run (nghi viêm đài bể thận), không đáp ứng sau 48h hoặc vùng có tỷ lệ ESBL cộng đồng ≥20% → Lên Bậc 2."
@@ -69,24 +121,48 @@
         "iai": {
           "context": "Nhiễm khuẩn ổ bụng cộng đồng mức độ nhẹ–vừa (viêm ruột thừa thủng sớm, viêm túi mật cấp nhẹ), qSOFA = 0.",
           "targets": "Enterobacterales cộng đồng, Streptococcus, Bacteroides spp.",
-          "gramNegDrugs": ["amoxicillin-clavulanate", "ampicillin-sulbactam", "cefuroxime", "ceftriaxone", "cefotaxime"],
-          "gramPosOtherDrugs": ["metronidazole"],
+          "gramNegDrugs": [
+            "amoxicillin-clavulanate",
+            "ampicillin-sulbactam",
+            "cefuroxime",
+            "ceftriaxone",
+            "cefotaxime"
+          ],
+          "gramPosOtherDrugs": [
+            "metronidazole"
+          ],
           "regimenNote": "Phối hợp Cephalosporin 2–3 + Metronidazole hoặc dùng đơn trị BL/BLI (Amox-clav / Amp-sulbactam). Lưu ý vùng ESBL cộng đồng ≥20% cân nhắc Bậc 2.",
           "escalateWhen": "Viêm phúc mạc thứ phát nặng, không đáp ứng sau 48–72h hoặc vùng dịch tễ ESBL cao → Lên Bậc 2 (Ertapenem)."
         },
         "bsi": {
           "context": "Nhiễm khuẩn huyết cộng đồng ở người trẻ không bệnh nền, không thủ thuật xâm lấn, qSOFA = 0.",
           "targets": "E. coli nhạy cảm, Streptococcus, MSSA.",
-          "gramNegDrugs": ["ceftriaxone", "cefotaxime", "amoxicillin-clavulanate", "ampicillin-sulbactam", "cefazolin"],
-          "gramPosOtherDrugs": ["gentamicin"],
+          "gramNegDrugs": [
+            "ceftriaxone",
+            "cefotaxime",
+            "amoxicillin-clavulanate",
+            "ampicillin-sulbactam",
+            "cefazolin"
+          ],
+          "gramPosOtherDrugs": [
+            "gentamicin"
+          ],
           "regimenNote": "Nếu cấy ra MSSA: Cefazolin là lựa chọn tối ưu nhất (hiệu quả vượt trội vancomycin).",
           "escalateWhen": "Huyết động không ổn định, qSOFA ≥1–2 hoặc nghi ngờ ESBL/MRSA → Lên ngay Bậc 2 hoặc Bậc 3."
         },
         "ssti": {
           "context": "Viêm mô bào, nhọt, nhiễm khuẩn vết thương cộng đồng không biến chứng.",
           "targets": "Streptococcus nhóm A/B, Staphylococcus aureus (MSSA).",
-          "gramNegDrugs": ["cefazolin", "cefuroxime", "amoxicillin-clavulanate", "ampicillin-sulbactam"],
-          "gramPosOtherDrugs": ["doxycycline", "tmp-smx"],
+          "gramNegDrugs": [
+            "cefazolin",
+            "cefuroxime",
+            "amoxicillin-clavulanate",
+            "ampicillin-sulbactam"
+          ],
+          "gramPosOtherDrugs": [
+            "doxycycline",
+            "tmp-smx"
+          ],
           "regimenNote": "Chủ yếu hướng cầu khuẩn Gram dương (Cefazolin TM hoặc Amox-clav/Cefuroxime uống); cân nhắc TMP-SMX/Doxycycline nếu nghi MRSA cộng đồng nhẹ.",
           "escalateWhen": "Không đáp ứng sau 48h, có mủ hoại tử sâu, đái tháo đường/loét bàn chân hoặc nghi MRSA/Gram âm/Whitmore → Lên Bậc 2–3."
         }
@@ -102,15 +178,31 @@
         "all": {
           "context": "Bệnh nhân ≥65 tuổi hoặc có bệnh nền (ĐTĐ, COPD, suy thận), có điều trị y tế/kháng sinh trong 90 ngày, qSOFA = 1, hoặc nghi Enterobacterales sinh ESBL (MIC ceftriaxone ≥4 µg/mL).",
           "targets": "Enterobacterales sinh ESBL (E. coli, K. pneumoniae), không có yếu tố nguy cơ P. aeruginosa/Acinetobacter.",
-          "gramNegDrugs": ["ertapenem", "cefepime-enmetazobactam", "ciprofloxacin", "levofloxacin", "moxifloxacin", "fosfomycin", "pivmecillinam", "gepotidacin", "sulopenem"],
-          "gramPosOtherDrugs": ["tmp-smx"],
+          "gramNegDrugs": [
+            "ertapenem",
+            "cefepime-enmetazobactam",
+            "ciprofloxacin",
+            "levofloxacin",
+            "moxifloxacin",
+            "fosfomycin",
+            "pivmecillinam",
+            "gepotidacin",
+            "sulopenem"
+          ],
+          "gramPosOtherDrugs": [
+            "tmp-smx"
+          ],
           "regimenNote": "IDSA 2026: Với ESBL-E ngoài đường tiểu nên dùng Ertapenem (trừ khi bệnh nhân hồi sức nặng/giảm albumin → chuyển Bậc 3); không dùng Pip-tazo hoặc Cefepime đơn độc cho BSI do ESBL-E.",
           "escalateWhen": "Không đáp ứng lâm sàng, bệnh nhân rơi vào sốc nhiễm khuẩn/ICU, giảm albumin nặng hoặc nghi ngờ P. aeruginosa / MRSA / AmpC-E → Leo lên Bậc 3."
         },
         "respiratory": {
           "context": "Viêm phổi ở người ≥65 tuổi có bệnh nền (COPD, ĐTĐ), CURB-65 2–3, dùng kháng sinh/nhập viện trong 90 ngày nhưng không thở máy.",
           "targets": "Phế cầu kháng thuốc, H. influenzae, Enterobacterales sinh ESBL, vi khuẩn không điển hình.",
-          "gramNegDrugs": ["ertapenem", "levofloxacin", "moxifloxacin"],
+          "gramNegDrugs": [
+            "ertapenem",
+            "levofloxacin",
+            "moxifloxacin"
+          ],
           "gramPosOtherDrugs": [],
           "regimenNote": "Quinolone hô hấp (Levofloxacin/Moxifloxacin) cần loại trừ lao phổi trước khi dùng và thuộc nhóm BYT Nhóm 2 cần giám sát.",
           "escalateWhen": "Diễn tiến nặng (CURB-65 4–5, phải đặt NKQ/ICU) hoặc nghi ngờ Pseudomonas / MRSA → Lên Bậc 3."
@@ -118,15 +210,32 @@
         "uti": {
           "context": "Viêm thận bể thận cấp ở vùng ESBL ≥20%, nhiễm khuẩn tiết niệu tái phát hoặc nghi ESBL-E.",
           "targets": "E. coli / Klebsiella sinh ESBL (không nghi Pseudomonas).",
-          "gramNegDrugs": ["ertapenem", "cefepime-enmetazobactam", "ciprofloxacin", "levofloxacin", "fosfomycin", "pivmecillinam", "gepotidacin", "sulopenem"],
-          "gramPosOtherDrugs": ["tmp-smx"],
+          "gramNegDrugs": [
+            "ertapenem",
+            "cefepime-enmetazobactam",
+            "ciprofloxacin",
+            "levofloxacin",
+            "fosfomycin",
+            "pivmecillinam",
+            "gepotidacin",
+            "sulopenem",
+            "ofloxacin"
+          ],
+          "gramPosOtherDrugs": [
+            "tmp-smx"
+          ],
           "regimenNote": "uUTI do ESBL-E (IDSA 2026): ưu tiên Nitrofurantoin/TMP-SMX/Pivmecillinam/Gepotidacin/Sulopenem hoặc Fosfomycin uống (E. coli). cUTI: FQ/TMP-SMX nếu nhạy hoặc Ertapenem / Cefepime-enmetazobactam.",
           "escalateWhen": "Nhiễm khuẩn huyết đường niệu nặng, liên quan catheter/thủ thuật phức tạp nghi P. aeruginosa hoặc CRE → Lên Bậc 3 hoặc Bậc 4."
         },
         "iai": {
           "context": "Viêm phúc mạc thứ phát vùng ESBL ≥20%, nhiễm khuẩn đường mật tái phát, áp xe ổ bụng có dùng kháng sinh gần đây.",
           "targets": "Enterobacterales sinh ESBL và vi khuẩn kỵ khí (Ertapenem phủ sẵn kỵ khí).",
-          "gramNegDrugs": ["ertapenem", "ciprofloxacin", "levofloxacin", "moxifloxacin"],
+          "gramNegDrugs": [
+            "ertapenem",
+            "ciprofloxacin",
+            "levofloxacin",
+            "moxifloxacin"
+          ],
           "gramPosOtherDrugs": [],
           "regimenNote": "Dùng Ertapenem đơn trị không cần phối hợp thêm Metronidazole.",
           "escalateWhen": "Viêm phúc mạc hậu phẫu/thì ba, sốc nhiễm khuẩn, nguy cơ Pseudomonas/Enterococcus/Candida → Lên Bậc 3."
@@ -134,15 +243,27 @@
         "bsi": {
           "context": "Nhiễm khuẩn huyết nghi nguồn tiết niệu/tiêu hóa có nguy cơ ESBL nhưng huyết động ổn định (chưa sốc, albumin bình thường).",
           "targets": "Enterobacterales sinh ESBL.",
-          "gramNegDrugs": ["ertapenem", "cefepime-enmetazobactam", "ciprofloxacin", "levofloxacin"],
-          "gramPosOtherDrugs": ["tmp-smx"],
+          "gramNegDrugs": [
+            "ertapenem",
+            "cefepime-enmetazobactam",
+            "ciprofloxacin",
+            "levofloxacin"
+          ],
+          "gramPosOtherDrugs": [
+            "tmp-smx"
+          ],
           "regimenNote": "IDSA 2026: Chỉ dùng Ciprofloxacin/Levofloxacin/TMP-SMX uống để xuống thang khi đã đáp ứng lâm sàng và còn nhạy in vitro. Nếu bệnh nhân hồi sức nặng hoặc giảm albumin máu → ưu tiên Meropenem/Imipenem (Bậc 3).",
           "escalateWhen": "Huyết động xấu đi, giảm albumin máu, nghi Pseudomonas hoặc MRSA → Lên ngay Bậc 3."
         },
         "ssti": {
           "context": "Nhiễm khuẩn mô mềm có bệnh nền (ĐTĐ, suy thận), nguy cơ trực khuẩn Gram âm/ESBL hoặc Burkholderia pseudomallei (Whitmore).",
           "targets": "MSSA/MRSA, Enterobacterales sinh ESBL, kỵ khí.",
-          "gramNegDrugs": ["ertapenem", "ciprofloxacin", "levofloxacin", "moxifloxacin"],
+          "gramNegDrugs": [
+            "ertapenem",
+            "ciprofloxacin",
+            "levofloxacin",
+            "moxifloxacin"
+          ],
           "gramPosOtherDrugs": [],
           "regimenNote": "Nếu vùng dịch tễ MRSA cao hoặc nghi MRSA → phối hợp thêm Vancomycin/Teicoplanin (Bậc 3). Nếu nghi Whitmore → dùng Ceftazidime hoặc Meropenem (Bậc 3).",
           "escalateWhen": "Hoại tử cân cơ, bỏng rộng, nhiễm khuẩn huyết kèm theo hoặc nghi MRSA/Pseudomonas → Lên Bậc 3."
@@ -159,48 +280,127 @@
         "all": {
           "context": "Nằm viện ≥5 ngày, thở máy/thủ thuật xâm lấn, giảm bạch cầu hạt, suy giảm miễn dịch, qSOFA ≥2 hoặc sốc nhiễm khuẩn, hoặc nhiễm AmpC-E / P. aeruginosa / MRSA.",
           "targets": "Pseudomonas aeruginosa, Enterobacterales sinh AmpC cảm ứng (E. cloacae, K. aerogenes, C. freundii, H. alvei), ESBL-E nặng, MRSA.",
-          "gramNegDrugs": ["meropenem", "imipenem-cilastatin", "doripenem", "piperacillin-tazobactam", "cefepime", "ceftazidime", "cefoperazone-sulbactam", "aztreonam", "amikacin", "tobramycin"],
-          "gramPosOtherDrugs": ["vancomycin", "teicoplanin", "linezolid", "minocycline"],
+          "gramNegDrugs": [
+            "meropenem",
+            "imipenem-cilastatin",
+            "doripenem",
+            "piperacillin-tazobactam",
+            "cefepime",
+            "ceftazidime",
+            "cefoperazone-sulbactam",
+            "aztreonam",
+            "amikacin",
+            "tobramycin",
+            "ticarcillin-clavulanate",
+            "netilmicin"
+          ],
+          "gramPosOtherDrugs": [
+            "vancomycin",
+            "teicoplanin",
+            "linezolid",
+            "minocycline"
+          ],
           "regimenNote": "IDSA 2026: Cefepime 2 g/8h truyền 3h là ưu tiên cho AmpC-E khi MIC ≤8 µg/mL; tránh Pip-tazo và Ceftriaxone cho AmpC-E xâm lấn.",
           "escalateWhen": "Không đáp ứng sau 48–72 giờ điều trị tối ưu, hoặc kháng sinh đồ xác định vi khuẩn siêu kháng (CRE, DTR P. aeruginosa, CRAB, S. maltophilia, VRE) → Leo lên Bậc 4."
         },
         "respiratory": {
           "context": "Viêm phổi bệnh viện (HAP), viêm phổi thở máy (VAP), giãn phế quản bội nhiễm, CURB-65 4–5.",
           "targets": "P. aeruginosa, Acinetobacter còn nhạy, ESBL-E/AmpC-E, MRSA.",
-          "gramNegDrugs": ["meropenem", "imipenem-cilastatin", "piperacillin-tazobactam", "cefepime", "ceftazidime", "cefoperazone-sulbactam", "amikacin", "tobramycin"],
-          "gramPosOtherDrugs": ["linezolid", "vancomycin", "teicoplanin"],
+          "gramNegDrugs": [
+            "meropenem",
+            "imipenem-cilastatin",
+            "piperacillin-tazobactam",
+            "cefepime",
+            "ceftazidime",
+            "cefoperazone-sulbactam",
+            "amikacin",
+            "tobramycin",
+            "ticarcillin-clavulanate",
+            "netilmicin"
+          ],
+          "gramPosOtherDrugs": [
+            "linezolid",
+            "vancomycin",
+            "teicoplanin"
+          ],
           "regimenNote": "Viêm phổi do MRSA: Linezolid 600 mg/12h (thấm mô phổi tốt, ít độc thận) hoặc Vancomycin (TDM AUC/MIC 400–600). CHỐNG CHỈ ĐỊNH Daptomycin trong viêm phổi.",
           "escalateWhen": "VAP do DTR P. aeruginosa (→ Ceftolozane-tazobactam Bậc 4), CRAB (→ Sulbactam-durlobactam hoặc Amp-sulbactam liều cao + Polymyxin/Minocycline), hoặc CRE → Lên Bậc 4."
         },
         "uti": {
           "context": "cUTI nặng liên quan ống thông tiểu (CA-UTI), hậu phẫu tiết niệu, tắc nghẽn tái phát kèm sepsis.",
           "targets": "P. aeruginosa, AmpC-E, ESBL-E, MRSA/Enterococcus.",
-          "gramNegDrugs": ["meropenem", "imipenem-cilastatin", "cefepime", "piperacillin-tazobactam", "ceftazidime", "amikacin", "tobramycin"],
-          "gramPosOtherDrugs": ["vancomycin", "teicoplanin"],
+          "gramNegDrugs": [
+            "meropenem",
+            "imipenem-cilastatin",
+            "cefepime",
+            "piperacillin-tazobactam",
+            "ceftazidime",
+            "amikacin",
+            "tobramycin"
+          ],
+          "gramPosOtherDrugs": [
+            "vancomycin",
+            "teicoplanin"
+          ],
           "regimenNote": "Nếu do P. aeruginosa còn nhạy cả beta-lactam không carbapenem (Cefepime/Pip-tazo/Ceftazidime) và carbapenem: IDSA 2026 ưu tiên thuốc không phải carbapenem liều cao truyền kéo dài.",
           "escalateWhen": "Phân lập CRE hoặc DTR P. aeruginosa kháng mọi thuốc Bậc 3 → Lên Bậc 4 (hoặc chọn thuốc Bậc 4 đường niệu / Fosfomycin IV)."
         },
         "iai": {
           "context": "Viêm phúc mạc hậu phẫu, viêm phúc mạc thì ba, viêm tụy hoại tử nhiễm khuẩn, sốc nhiễm khuẩn đường mật.",
           "targets": "P. aeruginosa, AmpC-E, ESBL-E, kỵ khí, MRSA/Enterococcus; cân nhắc nấm Candida.",
-          "gramNegDrugs": ["meropenem", "imipenem-cilastatin", "piperacillin-tazobactam", "cefoperazone-sulbactam", "cefepime"],
-          "gramPosOtherDrugs": ["vancomycin", "linezolid"],
+          "gramNegDrugs": [
+            "meropenem",
+            "imipenem-cilastatin",
+            "piperacillin-tazobactam",
+            "cefoperazone-sulbactam",
+            "cefepime",
+            "ticarcillin-clavulanate",
+            "netilmicin"
+          ],
+          "gramPosOtherDrugs": [
+            "vancomycin",
+            "linezolid"
+          ],
           "regimenNote": "Nếu dùng Cefepime hoặc Ceftazidime cho ổ bụng: bắt buộc phối hợp thêm Metronidazole phủ kỵ khí.",
           "escalateWhen": "Kháng carbapenem (CRE/CRAB) hoặc VRE → Lên Bậc 4 (Tigecycline liều cao / Eravacycline dùng tốt cho ổ bụng nếu KHÔNG kèm nhiễm khuẩn huyết)."
         },
         "bsi": {
           "context": "Nhiễm khuẩn huyết ICU, liên quan catheter tĩnh mạch trung tâm (CLABSI), ECMO, giảm bạch cầu hạt.",
           "targets": "P. aeruginosa, ESBL-E/AmpC-E nặng, MRSA.",
-          "gramNegDrugs": ["meropenem", "imipenem-cilastatin", "piperacillin-tazobactam", "cefepime", "ceftazidime", "amikacin"],
-          "gramPosOtherDrugs": ["vancomycin", "teicoplanin", "linezolid"],
+          "gramNegDrugs": [
+            "meropenem",
+            "imipenem-cilastatin",
+            "piperacillin-tazobactam",
+            "cefepime",
+            "ceftazidime",
+            "amikacin",
+            "ticarcillin-clavulanate",
+            "netilmicin"
+          ],
+          "gramPosOtherDrugs": [
+            "vancomycin",
+            "teicoplanin",
+            "linezolid"
+          ],
           "regimenNote": "Meropenem 2 g/8h truyền 3h cho ECMO, béo phì hoặc ARC (CrCl ≥130 mL/ph). Nếu nghi VRE nhiễm khuẩn huyết → chuyển sang Bậc 4 (Daptomycin/Linezolid).",
           "escalateWhen": "Cấy máu ra CRE, DTR P. aeruginosa, CRAB, S. maltophilia hoặc VRE → Lên ngay Bậc 4 theo cơ chế kháng."
         },
         "ssti": {
           "context": "Nhiễm khuẩn vết thương phức tạp, bỏng nặng, viêm cân cơ hoại tử, nghi Burkholderia pseudomallei (Whitmore).",
           "targets": "MRSA, P. aeruginosa, ESBL-E/AmpC-E, B. pseudomallei, kỵ khí.",
-          "gramNegDrugs": ["meropenem", "imipenem-cilastatin", "piperacillin-tazobactam", "ceftazidime", "cefepime"],
-          "gramPosOtherDrugs": ["vancomycin", "teicoplanin", "linezolid"],
+          "gramNegDrugs": [
+            "meropenem",
+            "imipenem-cilastatin",
+            "piperacillin-tazobactam",
+            "ceftazidime",
+            "cefepime",
+            "ticarcillin-clavulanate"
+          ],
+          "gramPosOtherDrugs": [
+            "vancomycin",
+            "teicoplanin",
+            "linezolid"
+          ],
           "regimenNote": "Whitmore tấn công: Ceftazidime 2 g/8h hoặc Meropenem 1–2 g/8h. Viêm cân cơ hoại tử nặng: phối hợp thêm Clindamycin/Linezolid để ức chế ngoại độc tố.",
           "escalateWhen": "Bỏng nhiễm CRAB / DTR P. aeruginosa / VRE không đáp ứng → Lên Bậc 4."
         }
@@ -216,48 +416,124 @@
         "all": {
           "context": "Nhiễm khuẩn đe dọa tính mạng do CRE, DTR P. aeruginosa, CRAB, S. maltophilia hoặc Enterococcus kháng Vancomycin (VRE).",
           "targets": "CRE (KPC, NDM/MBL, OXA-48), DTR P. aeruginosa, CRAB, S. maltophilia, VRE.",
-          "gramNegDrugs": ["ceftazidime-avibactam", "aztreonam-avibactam", "ceftolozane-tazobactam", "meropenem-vaborbactam", "imipenem-cilastatin-relebactam", "sulbactam-durlobactam", "cefiderocol", "colistin", "polymyxin-b", "tigecycline", "eravacycline", "plazomicin"],
-          "gramPosOtherDrugs": ["daptomycin"],
+          "gramNegDrugs": [
+            "ceftazidime-avibactam",
+            "aztreonam-avibactam",
+            "ceftolozane-tazobactam",
+            "meropenem-vaborbactam",
+            "imipenem-cilastatin-relebactam",
+            "sulbactam-durlobactam",
+            "cefiderocol",
+            "colistin",
+            "polymyxin-b",
+            "tigecycline",
+            "eravacycline",
+            "plazomicin"
+          ],
+          "gramPosOtherDrugs": [
+            "daptomycin",
+            "ceftaroline"
+          ],
           "regimenNote": "KPC → Meropenem-vaborbactam / Ceftazidime-avibactam / Imipenem-relebactam; NDM → Aztreonam-avibactam (hoặc Ceftazidime-avibactam + Aztreonam Y-site) hoặc Cefiderocol; OXA-48 → Ceftazidime-avibactam; DTR-PA → Ceftolozane-tazobactam / CAZ-AVI; CRAB → Sulbactam-durlobactam + Carbapenem; S. maltophilia → Cefiderocol (hoặc TMP-SMX/Minocycline/Levofloxacin phối hợp).",
           "escalateWhen": "Đây là bậc dự trữ cao nhất: cần hội chẩn liên chuyên khoa (Truyền nhiễm – Hồi sức – Vi sinh – Dược lâm sàng), định danh kiểu gen kháng thuốc/MIC và phối hợp thuốc tối ưu PK/PD."
         },
         "respiratory": {
           "context": "Viêm phổi bệnh viện/thở máy do DTR P. aeruginosa, CRAB, CRE hoặc S. maltophilia.",
           "targets": "DTR P. aeruginosa, CRAB, CRE (KPC/NDM/OXA-48), S. maltophilia.",
-          "gramNegDrugs": ["ceftolozane-tazobactam", "ceftazidime-avibactam", "aztreonam-avibactam", "meropenem-vaborbactam", "imipenem-cilastatin-relebactam", "sulbactam-durlobactam", "cefiderocol", "colistin", "polymyxin-b", "tigecycline"],
-          "gramPosOtherDrugs": [],
+          "gramNegDrugs": [
+            "ceftolozane-tazobactam",
+            "ceftazidime-avibactam",
+            "aztreonam-avibactam",
+            "meropenem-vaborbactam",
+            "imipenem-cilastatin-relebactam",
+            "sulbactam-durlobactam",
+            "cefiderocol",
+            "colistin",
+            "polymyxin-b",
+            "tigecycline"
+          ],
+          "gramPosOtherDrugs": [
+            "ceftaroline"
+          ],
           "regimenNote": "IDSA 2026: Ceftolozane-tazobactam 3 g/8h ưu tiên cho viêm phổi DTR P. aeruginosa. CRAB: Sulbactam-durlobactam + Meropenem/Imipenem (hoặc Amp-sulbactam 27 g/ngày + Polymyxin B/Minocycline/Tigecycline liều cao 200→100 mg/12h). TUYỆT ĐỐI KHÔNG dùng Daptomycin.",
           "escalateWhen": "Hội chẩn đa chuyên khoa; không phối hợp Colistin + Meropenem cho CRAB (không hiệu quả); cân nhắc khí dung Colistin chỉ khi không đáp ứng đường toàn thân."
         },
         "uti": {
           "context": "cUTI do CRE hoặc DTR P. aeruginosa kháng toàn bộ thuốc Bậc 1–3.",
           "targets": "CRE (KPC/NDM/OXA-48), DTR P. aeruginosa, VRE.",
-          "gramNegDrugs": ["ceftazidime-avibactam", "aztreonam-avibactam", "meropenem-vaborbactam", "imipenem-cilastatin-relebactam", "ceftolozane-tazobactam", "cefiderocol", "colistin", "plazomicin"],
-          "gramPosOtherDrugs": ["daptomycin"],
+          "gramNegDrugs": [
+            "ceftazidime-avibactam",
+            "aztreonam-avibactam",
+            "meropenem-vaborbactam",
+            "imipenem-cilastatin-relebactam",
+            "ceftolozane-tazobactam",
+            "cefiderocol",
+            "colistin",
+            "plazomicin"
+          ],
+          "gramPosOtherDrugs": [
+            "daptomycin"
+          ],
           "regimenNote": "KHÔNG dùng Tigecycline, Eravacycline hoặc Polymyxin B cho nhiễm khuẩn đường tiết niệu (nồng độ nước tiểu rất thấp). Nếu buộc phải dùng polymyxin ở UTI thì chọn Colistin.",
           "escalateWhen": "Đánh giá rút/thay sonde tiểu, giải phóng tắc nghẽn (sỏi, sonde JJ) và hội chẩn theo kết quả MIC."
         },
         "iai": {
           "context": "Viêm phúc mạc/áp xe ổ bụng do CRE, CRAB hoặc VRE.",
           "targets": "CRE, CRAB, VRE.",
-          "gramNegDrugs": ["ceftazidime-avibactam", "aztreonam-avibactam", "meropenem-vaborbactam", "cefiderocol", "tigecycline", "eravacycline", "colistin", "polymyxin-b"],
-          "gramPosOtherDrugs": ["daptomycin"],
+          "gramNegDrugs": [
+            "ceftazidime-avibactam",
+            "aztreonam-avibactam",
+            "meropenem-vaborbactam",
+            "cefiderocol",
+            "tigecycline",
+            "eravacycline",
+            "colistin",
+            "polymyxin-b"
+          ],
+          "gramPosOtherDrugs": [
+            "daptomycin"
+          ],
           "regimenNote": "Tigecycline (liều cao 200 mg → 100 mg/12h) và Eravacycline đạt nồng độ mô ổ bụng tốt khi KHÔNG kèm nhiễm khuẩn huyết. Nếu phối hợp Ceftazidime-avibactam cho ổ bụng có thể cần thêm Metronidazole phủ kỵ khí.",
           "escalateWhen": "Bắt buộc dẫn lưu ổ áp xe/kiểm soát rò tiêu hóa và hội chẩn Dược lâm sàng chỉnh liều theo suy gan/thận."
         },
         "bsi": {
           "context": "Nhiễm khuẩn huyết do CRE, DTR P. aeruginosa, CRAB, S. maltophilia hoặc VRE.",
           "targets": "CRE (KPC/NDM/OXA-48), CRAB, DTR-PA, S. maltophilia, VRE.",
-          "gramNegDrugs": ["ceftazidime-avibactam", "aztreonam-avibactam", "meropenem-vaborbactam", "imipenem-cilastatin-relebactam", "ceftolozane-tazobactam", "sulbactam-durlobactam", "cefiderocol", "polymyxin-b", "colistin"],
-          "gramPosOtherDrugs": ["daptomycin"],
+          "gramNegDrugs": [
+            "ceftazidime-avibactam",
+            "aztreonam-avibactam",
+            "meropenem-vaborbactam",
+            "imipenem-cilastatin-relebactam",
+            "ceftolozane-tazobactam",
+            "sulbactam-durlobactam",
+            "cefiderocol",
+            "polymyxin-b",
+            "colistin"
+          ],
+          "gramPosOtherDrugs": [
+            "daptomycin",
+            "ceftaroline"
+          ],
           "regimenNote": "CHỐNG CHỈ ĐỊNH Tigecycline và Eravacycline đơn trị trong nhiễm khuẩn huyết (nồng độ máu thấp, tăng tử vong). VRE huyết: Daptomycin liều cao (8–12 mg/kg/ngày) hoặc Linezolid.",
           "escalateWhen": "Hội chẩn khẩn Truyền nhiễm – Vi sinh xác định kiểu gen (KPC/NDM/OXA-48) và rút bỏ ngay catheter nguồn nhiễm."
         },
         "ssti": {
           "context": "Vết thương bỏng/nhiễm khuẩn da mô mềm nặng do CRAB, DTR P. aeruginosa, CRE hoặc VRE.",
           "targets": "CRAB, DTR-PA, CRE, VRE/MRSA kháng vancomycin.",
-          "gramNegDrugs": ["ceftazidime-avibactam", "aztreonam-avibactam", "ceftolozane-tazobactam", "sulbactam-durlobactam", "cefiderocol", "tigecycline", "eravacycline", "polymyxin-b"],
-          "gramPosOtherDrugs": ["daptomycin"],
+          "gramNegDrugs": [
+            "ceftazidime-avibactam",
+            "aztreonam-avibactam",
+            "ceftolozane-tazobactam",
+            "sulbactam-durlobactam",
+            "cefiderocol",
+            "tigecycline",
+            "eravacycline",
+            "polymyxin-b"
+          ],
+          "gramPosOtherDrugs": [
+            "daptomycin",
+            "ceftaroline"
+          ],
           "regimenNote": "Cắt lọc triệt để mô hoại tử là bắt buộc; Daptomycin và Tigecycline/Eravacycline có thể dùng tốt trong mô mềm khi đã loại trừ viêm phổi/BSI tương ứng.",
           "escalateWhen": "Hội chẩn ngoại khoa – truyền nhiễm kiểm soát ổ nhiễm và tối ưu phối hợp theo kháng sinh đồ."
         }

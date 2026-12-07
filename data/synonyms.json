@@ -8,7 +8,12 @@
     "l-rti",
     "viem phoi cong dong",
     "viem phoi benh vien",
-    "viem phoi tho may"
+    "viem phoi tho may",
+    "viem phoi nang",
+    "viem phoi benh vien tre em",
+    "viem phoi tho may tre em",
+    "hap nhi",
+    "vap nhi"
   ],
   [
     "nhiem khuan tiet nieu",
@@ -472,5 +477,52 @@
     "cefixime",
     "clindamycin",
     "clarithromycin"
+  ],
+  [
+    "ticarcillin-clavulanate",
+    "ticarcillin",
+    "ticarcilline",
+    "ticarcillin-clavulanic",
+    "ticarcillin/acid clavulanic",
+    "acid clavulanic",
+    "timentin"
+  ],
+  [
+    "cefdinir",
+    "omnicef"
+  ],
+  [
+    "cefpodoxime",
+    "cefpodoxim"
+  ],
+  [
+    "erythromycin",
+    "erythromycine"
+  ],
+  [
+    "cefadroxil"
+  ],
+  [
+    "netilmicin",
+    "netilmicinum"
+  ],
+  [
+    "ofloxacin",
+    "ofloxacine"
+  ],
+  [
+    "ceftaroline",
+    "ceftarolin",
+    "zinforo",
+    "teflaro"
+  ],
+  [
+    "rifampin",
+    "rifampicin",
+    "rifampicine"
+  ],
+  [
+    "chloramphenicol",
+    "cloramphenicol"
   ]
 ]

@@ -251,6 +251,26 @@
         "label": "250 mg / 5 mL (50 mg/mL)",
         "mgPerMl": 50
       }
+    ],
+    "cefdinir": [
+      {
+        "label": "125 mg / 5 mL (25 mg/mL)",
+        "mgPerMl": 25
+      },
+      {
+        "label": "250 mg / 5 mL (50 mg/mL)",
+        "mgPerMl": 50
+      }
+    ],
+    "cefpodoxime": [
+      {
+        "label": "40 mg / 5 mL (8 mg/mL)",
+        "mgPerMl": 8
+      },
+      {
+        "label": "100 mg / 5 mL (20 mg/mL)",
+        "mgPerMl": 20
+      }
     ]
   },
   "diseases": [
@@ -265,7 +285,7 @@
         "neo-7-28d",
         "inf-1-3m"
       ],
-      "summary": "WHO tháng 12/2024 mở rộng khuyến cáo quản lý nhiễm khuẩn nặng từ mốc 0–28 ngày sang toàn bộ trẻ nhũ nhi 0–59 ngày tuổi, phân tầng theo 7 dấu hiệu IMCI và phân biệt nhiễm khuẩn sớm (EOS ≤72h: GBS, E. coli, Listeria) với nhiễm khuẩn muộn (LOS).",
+      "summary": "WHO 12/2024 mở rộng phạm vi từ 0–28 ngày sang toàn bộ nhũ nhi 0–59 ngày tuổi, phân tầng theo 7 dấu hiệu bệnh nặng IMCI.\nPhác đồ đầu tay: Ampicillin + Gentamicin (tăng tần suất Ampicillin từ ngày thứ 7); nghi tụ cầu đổi Ampicillin → Cloxacillin.\nThời gian điều trị (WHO 2024): NKH sơ sinh kéo dài ÍT NHẤT 10 ngày (thay vì 7 ngày cũ); nâng lên Cefotaxime nếu nghi Gram âm ruột / VMN.",
       "redFlags": [
         "7 dấu hiệu bệnh nặng cần nhập viện ngay (IMCI): (1) Co giật, (2) Không bú/bỏ bú, (3) Chỉ cử động khi kích thích hoặc không cử động, (4) Sốt ≥38°C, (5) Hạ thân nhiệt <35,5°C, (6) Rút lõm lồng ngực nặng, (7) Thở nhanh ≥60 lần/phút (trẻ 0–6 ngày PHẢI nhập viện ngay dù chỉ có thở nhanh).",
         "Thóp phồng, kích thích/li bì, vàng da xuất hiện sớm hoặc nổi vân tím, CRT >3 giây → chọc dò dịch não tủy nếu huyết động cho phép và khởi trị liều viêm màng não ngay."
@@ -440,37 +460,49 @@
     },
     {
       "id": "ped-pneumonia",
-      "name": "Viêm phổi cộng đồng & bệnh viện ở trẻ em",
-      "shortName": "Viêm phổi trẻ em",
+      "name": "Viêm phổi cộng đồng ở trẻ em (Nhẹ–Vừa & Viêm phổi nặng)",
+      "shortName": "Viêm phổi cộng đồng trẻ em",
       "category": "Hô hấp dưới",
-      "setting": "Ngoại trú / Nội trú",
+      "setting": "Ngoại trú (Nhẹ–Vừa) / Nội trú (Nặng)",
       "ageGroups": [
         "neo-7-28d",
         "inf-1-3m",
         "child-3m-5y",
         "child-5-15y"
       ],
-      "summary": "WHO tháng 12/2024 chuẩn hóa liều Amoxicillin uống liều cao 40 mg/kg/lần mỗi 12 giờ cho viêm phổi cộng đồng trẻ 2 tháng–9 tuổi (cả thở nhanh đơn thuần và có rút lõm lồng ngực không dấu hiệu nguy hiểm). BV Nhi TW và QĐ 708 hướng dẫn thêm phác đồ tiêm khi nặng và macrolide khi nghi không điển hình.",
+      "relatedPedLink": {
+        "id": "ped-hap-vap",
+        "label": "🏥 Xem phác đồ Viêm phổi bệnh viện & Thở máy trẻ em (HAP/VAP — Bậc 3 & 4) →"
+      },
+      "summary": "Phân mức độ nặng rõ ràng: Viêm phổi KHÔNG NẶNG (ngoại trú Bậc 1: Amoxicillin 80–90 mg/kg/ngày) vs Viêm phổi NẶNG (nhập viện tiêm TM Bậc 1–2: Ampicillin ± Gentamicin hoặc Ceftriaxone/Cefotaxime).\nLưu ý WHO 12/2024: Khuyến cáo Amoxicillin 40 mg/kg q12h x 3–5 ngày áp dụng cho trẻ 2–59 tháng tuổi (nhóm 5–9 tuổi hiện thiếu dữ liệu riêng từ WHO nên áp dụng theo BV Nhi TW/IDSA).\nNghi Tụ cầu / Tràn mủ / Không điển hình suy hô hấp / Thất bại sau 48–72h: Bổ sung Oxacillin, Clindamycin, Vancomycin/Linezolid hoặc Levofloxacin (Bậc 2–3); nếu khởi phát ≥48h nằm viện chuyển sang mục HAP/VAP Bậc 3–4.",
       "redFlags": [
-        "Dấu hiệu nguy hiểm toàn thân cần nhập viện tiêm KS + thở oxy: SpO2 <90–92%, tím tái, thở rên, phập phồng cánh mũi, rút lõm lồng ngực nặng, li bì/khó đánh thức, co giật, không uống được hoặc nôn tất cả.",
-        "Nghi tụ cầu vàng (tiến triển nhanh, bóng khí phổi, tràn mủ màng phổi, nhọt da kèm theo) hoặc tràn mủ màng phổi → thêm Oxacillin/Cloxacillin hoặc Vancomycin + dẫn lưu."
+        "Tiêu chuẩn Viêm phổi NẶNG cần nhập viện tiêm TM + Oxy: SpO2 <90–92%, tím tái, thở rên, rút lõm lồng ngực nặng, li bì/khó đánh thức, co giật, bỏ bú hoặc nôn tất cả.",
+        "Nghi Tụ cầu vàng (tiến triển nhanh, bóng khí phổi, tràn mủ màng phổi) → thêm Oxacillin hoặc Vancomycin/Linezolid ngay + chọc/dẫn lưu màng phổi.",
+        "Chẩn đoán Viêm phổi bệnh viện (HAP/VAP khi khởi phát ≥48h nhập viện/thở máy) → dùng ngay phác đồ Bậc 3–4 ở mục 'HAP/VAP Nhi khoa'."
       ],
       "drugLinks": [
         "amoxicillin",
         "amoxicillin-clavulanate",
+        "cefdinir",
+        "azithromycin",
+        "clarithromycin",
+        "doxycycline",
         "ampicillin",
         "ceftriaxone",
         "cefotaxime",
-        "azithromycin",
-        "clarithromycin",
+        "gentamicin",
         "oxacillin-cloxacillin",
-        "vancomycin"
+        "clindamycin",
+        "vancomycin",
+        "linezolid",
+        "levofloxacin"
       ],
       "pedDosing": [
         {
+          "group": "1. Viêm phổi cộng đồng không nặng (Ngoại trú · Bậc 1)",
           "drugId": "amoxicillin",
-          "drugName": "Amoxicillin PO (CAP nhẹ–vừa)",
-          "line": "Hàng 1 (Ngoại trú)",
+          "drugName": "Amoxicillin PO (Đầu tay CAP ngoại trú)",
+          "line": "Ưu tiên Hàng 1 (Ngoại trú)",
           "route": "PO",
           "ageScope": [
             "inf-1-3m",
@@ -482,18 +514,19 @@
           "mgPerKgMin": 80,
           "mgPerKgMax": 90,
           "dosesPerDay": 2,
-          "intervalLabel": "mỗi 12 giờ (2 lần/ngày)",
+          "intervalLabel": "mỗi 12 giờ (40–45 mg/kg/lần)",
           "maxSingleDoseMg": 1500,
           "maxDailyDoseMg": 3000,
-          "duration": "3–5 ngày (WHO 2024) · 5–7 ngày (VN)",
+          "duration": "3–5 ngày (WHO 2024: 2–59 tháng) · 5–7 ngày (VN)",
           "suspensionKey": "amoxicillin",
           "componentNote": null,
-          "note": "WHO 12/2024: 40 mg/kg q12h x 3 ngày (thở nhanh đơn thuần vùng HIV thấp) hoặc 5 ngày (có rút lõm lồng ngực không dấu hiệu nặng). Trẻ ≥2 tuổi không cải thiện sau 48–72h cân nhắc đổi Amox-clav hoặc thêm Azithromycin nếu nghi không điển hình."
+          "note": "WHO 12/2024 (2–59 tháng): 40 mg/kg q12h x 3 ngày (thở nhanh đơn thuần) hoặc 5 ngày (có rút lõm lồng ngực không dấu hiệu nặng). BV Nhi TW: ≥5 tuổi dùng 80–100 mg/kg/ngày chia 2–3 (max 4 g/ngày)."
         },
         {
+          "group": "1. Viêm phổi cộng đồng không nặng (Ngoại trú · Bậc 1)",
           "drugId": "amoxicillin-clavulanate",
-          "drugName": "Amoxicillin-clavulanate PO (Thay thế / Thất bại Amox)",
-          "line": "Hàng 2 (Ngoại trú)",
+          "drugName": "Amoxicillin-clavulanate PO (Thất bại Amox / Mới dùng KS)",
+          "line": "Cân nhắc / Hàng 2 (Ngoại trú)",
           "route": "PO",
           "ageScope": [
             "child-3m-5y",
@@ -509,20 +542,113 @@
           "maxDailyDoseMg": 4000,
           "duration": "5–7 ngày",
           "suspensionKey": "amoxicillin-clavulanate",
-          "componentNote": "Tính theo thành phần Amoxicillin (ưu tiên tỷ lệ 7:1 hoặc 14:1 ít tiêu chảy)",
-          "note": "Dùng khi thất bại Amoxicillin, trẻ mới dùng kháng sinh gần đây hoặc nghi H. influenzae/M. catarrhalis sinh beta-lactamase."
+          "componentNote": "Tính theo thành phần Amoxicillin (ưu tiên tỷ lệ 7:1 hoặc 14:1)",
+          "note": "Chọn khi chưa tiêm đủ vắc-xin Hib, mới dùng kháng sinh 90 ngày hoặc thất bại Amoxicillin sau 48–72h."
         },
         {
+          "group": "1. Viêm phổi cộng đồng không nặng (Ngoại trú · Bậc 1)",
+          "drugId": "cefdinir",
+          "drugName": "Cefdinir PO (Dị ứng penicillin nhẹ)",
+          "line": "Thay thế dị ứng nhẹ",
+          "route": "PO",
+          "ageScope": [
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": "≥6 tháng tuổi",
+          "basis": "per_day",
+          "mgPerKgMin": 14,
+          "mgPerKgMax": 14,
+          "dosesPerDay": 2,
+          "intervalLabel": "mỗi 12 giờ (7 mg/kg x 2 hoặc 1 lần/ngày)",
+          "maxSingleDoseMg": 300,
+          "maxDailyDoseMg": 600,
+          "duration": "5–10 ngày",
+          "suspensionKey": "cefdinir",
+          "componentNote": null,
+          "note": "BV Nhi TW 2018 (tr.259): thay thế uống khi dị ứng penicillin không phản vệ; tránh uống cùng Sắt/Antacid."
+        },
+        {
+          "group": "1. Viêm phổi cộng đồng không nặng (Ngoại trú · Bậc 1)",
+          "drugId": "azithromycin",
+          "drugName": "Azithromycin PO (Nghi không điển hình ≥5 tuổi)",
+          "line": "Cân nhắc Không điển hình",
+          "route": "PO",
+          "ageScope": [
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": "Đặc biệt trẻ ≥5 tuổi",
+          "basis": "per_day",
+          "mgPerKgMin": 10,
+          "mgPerKgMax": 10,
+          "dosesPerDay": 1,
+          "intervalLabel": "Ngày 1: 10 mg/kg; Ngày 2–5: 5 mg/kg (max 250 mg)",
+          "maxSingleDoseMg": 500,
+          "maxDailyDoseMg": 500,
+          "duration": "5 ngày (hoặc 10 mg/kg/ngày x 3 ngày)",
+          "suspensionKey": "azithromycin",
+          "componentNote": null,
+          "note": "Chỉ định khi nghi Mycoplasma/Chlamydia (ho dai dẳng, sốt nhẹ, thâm nhiễm mô kẽ). KHÔNG đơn trị nếu nghi phế cầu (kháng Macrolide tại VN >70%)."
+        },
+        {
+          "group": "1. Viêm phổi cộng đồng không nặng (Ngoại trú · Bậc 1)",
+          "drugId": "clarithromycin",
+          "drugName": "Clarithromycin PO (Thay thế không điển hình)",
+          "line": "Thay thế Không điển hình",
+          "route": "PO",
+          "ageScope": [
+            "inf-1-3m",
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": "≥1 tháng tuổi",
+          "basis": "per_day",
+          "mgPerKgMin": 15,
+          "mgPerKgMax": 15,
+          "dosesPerDay": 2,
+          "intervalLabel": "mỗi 12 giờ (7,5 mg/kg x 2)",
+          "maxSingleDoseMg": 500,
+          "maxDailyDoseMg": 1000,
+          "duration": "7–10 ngày",
+          "suspensionKey": "clarithromycin",
+          "componentNote": null,
+          "note": "Thay thế Azithromycin trong viêm phổi không điển hình; kiểm tra tương tác CYP3A4."
+        },
+        {
+          "group": "1. Viêm phổi cộng đồng không nặng (Ngoại trú · Bậc 1)",
+          "drugId": "doxycycline",
+          "drugName": "Doxycycline PO (Trẻ ≥8 tuổi nghi không điển hình kháng Macrolide)",
+          "line": "Thay thế (Trẻ ≥8 tuổi)",
+          "route": "PO",
+          "ageScope": [
+            "child-5-15y"
+          ],
+          "ageLabel": "Trẻ ≥8 tuổi",
+          "basis": "per_day",
+          "mgPerKgMin": 4,
+          "mgPerKgMax": 4,
+          "dosesPerDay": 2,
+          "intervalLabel": "mỗi 12 giờ (2 mg/kg x 2)",
+          "maxSingleDoseMg": 100,
+          "maxDailyDoseMg": 200,
+          "duration": "7–10 ngày",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "BV Nhi TW 2018 (tr.261): ưu tiên cho Mycoplasma kháng Macrolide ở trẻ ≥8 tuổi."
+        },
+        {
+          "group": "2. Viêm phổi nặng (Nội trú / Thở oxy / Suy hô hấp · Bậc 1–2)",
           "drugId": "ampicillin",
-          "drugName": "Ampicillin IV (CAP nhập viện)",
-          "line": "Hàng 1 (Nội trú vừa)",
+          "drugName": "Ampicillin IV (CAP nặng đã tiêm đủ vắc-xin)",
+          "line": "Ưu tiên Hàng 1 (Nội trú)",
           "route": "IV",
           "ageScope": [
             "inf-1-3m",
             "child-3m-5y",
             "child-5-15y"
           ],
-          "ageLabel": ">1 tháng tuổi",
+          "ageLabel": ">1 tháng tuổi (sơ sinh dùng liều sơ sinh)",
           "basis": "per_day",
           "mgPerKgMin": 150,
           "mgPerKgMax": 200,
@@ -530,15 +656,16 @@
           "intervalLabel": "mỗi 6 giờ (4 lần/ngày)",
           "maxSingleDoseMg": 2000,
           "maxDailyDoseMg": 8000,
-          "duration": "7–10 ngày (chuyển uống khi hết sốt/ăn được)",
+          "duration": "7–10 ngày (chuyển PO khi hết sốt/ổn định)",
           "suspensionKey": null,
           "componentNote": null,
-          "note": "Phù hợp cho trẻ đã tiêm chủng đủ Hib/phế cầu không quá nguy kịch (BV Nhi TW)."
+          "note": "BV Nhi TW & IDSA: lựa chọn đầu tay nội trú cho trẻ tiêm chủng đủ; thêm Gentamicin nếu trẻ <2–3 tháng."
         },
         {
-          "drugId": "ceftriaxone",
-          "drugName": "Ceftriaxone IV (CAP nặng)",
-          "line": "Hàng 1 (Viêm phổi nặng)",
+          "group": "2. Viêm phổi nặng (Nội trú / Thở oxy / Suy hô hấp · Bậc 1–2)",
+          "drugId": "amoxicillin-clavulanate",
+          "drugName": "Amoxicillin-clavulanate IV (CAP nặng BV Nhi TW)",
+          "line": "Ưu tiên Hàng 1–2 (Nội trú VN)",
           "route": "IV",
           "ageScope": [
             "inf-1-3m",
@@ -547,46 +674,121 @@
           ],
           "ageLabel": ">1 tháng tuổi",
           "basis": "per_day",
-          "mgPerKgMin": 50,
-          "mgPerKgMax": 80,
-          "dosesPerDay": 1,
-          "intervalLabel": "1–2 lần/ngày (tối đa 2 g/ngày trừ VMN)",
-          "maxSingleDoseMg": 2000,
-          "maxDailyDoseMg": 2000,
+          "mgPerKgMin": 90,
+          "mgPerKgMax": 90,
+          "dosesPerDay": 3,
+          "intervalLabel": "mỗi 8 giờ (30 mg Amox/kg x 3)",
+          "maxSingleDoseMg": 1000,
+          "maxDailyDoseMg": 3000,
           "duration": "7–10 ngày",
           "suspensionKey": null,
-          "componentNote": null,
-          "note": "Hoặc dùng Cefotaxime 150–200 mg/kg/ngày chia 3 lần IV nếu trẻ <1 tháng hoặc chưa loại trừ tăng bilirubin."
+          "componentNote": "Tính theo thành phần Amoxicillin",
+          "note": "BV Nhi TW 2018 (tr.261): phác đồ nội trú phổ biến khi nghi H. influenzae / M. catarrhalis sinh beta-lactamase."
         },
         {
-          "drugId": "azithromycin",
-          "drugName": "Azithromycin PO/IV (Không điển hình)",
-          "line": "Phối hợp / Không điển hình",
-          "route": "PO",
+          "group": "2. Viêm phổi nặng (Nội trú / Thở oxy / Suy hô hấp · Bậc 1–2)",
+          "drugId": "ceftriaxone",
+          "drugName": "Ceftriaxone IV (CAP rất nặng / Chưa tiêm chủng đủ)",
+          "line": "Ưu tiên Hàng 1 (Nặng >28 ngày)",
+          "route": "IV",
           "ageScope": [
             "inf-1-3m",
             "child-3m-5y",
             "child-5-15y"
           ],
-          "ageLabel": "Mọi lứa tuổi (đặc biệt ≥5 tuổi)",
+          "ageLabel": ">28 ngày tuổi (TRÁNH sơ sinh)",
           "basis": "per_day",
-          "mgPerKgMin": 10,
-          "mgPerKgMax": 10,
+          "mgPerKgMin": 80,
+          "mgPerKgMax": 100,
           "dosesPerDay": 1,
-          "intervalLabel": "1 lần/ngày (ngày 1: 10 mg/kg; ngày 2–5: 5 mg/kg)",
-          "maxSingleDoseMg": 500,
-          "maxDailyDoseMg": 500,
-          "duration": "5 ngày (hoặc 10 mg/kg/ngày x 3 ngày)",
-          "suspensionKey": "azithromycin",
+          "intervalLabel": "1–2 lần/ngày (nặng/hoại tử: 100 mg/kg/ngày chia 2)",
+          "maxSingleDoseMg": 2000,
+          "maxDailyDoseMg": 4000,
+          "duration": "7–14 ngày",
+          "suspensionKey": null,
           "componentNote": null,
-          "note": "Dùng khi nghi Mycoplasma pneumoniae / Chlamydia (sốt nhẹ, ho dai dẳng, trẻ ≥5 tuổi, thâm nhiễm mô kẽ). Lưu ý tỷ lệ S. pneumoniae kháng macrolide ở VN cao — không đơn trị nếu nghi phế cầu."
+          "note": "Trẻ >28 ngày chưa tiêm đủ Hib/PCV, suy hô hấp nặng hoặc có biến chứng; CHỐNG CHỈ ĐỊNH ở trẻ ≤28 ngày."
         },
         {
+          "group": "2. Viêm phổi nặng (Nội trú / Thở oxy / Suy hô hấp · Bậc 1–2)",
+          "drugId": "cefotaxime",
+          "drugName": "Cefotaxime IV (An toàn cho Sơ sinh & Nhũ nhi <6 tháng)",
+          "line": "Ưu tiên Sơ sinh / Nhũ nhi nặng",
+          "route": "IV",
+          "ageScope": [
+            "neo-7-28d",
+            "inf-1-3m",
+            "child-3m-5y"
+          ],
+          "ageLabel": "7 ngày–5 tuổi (sơ sinh <7d: 100 mg/kg/ngày chia 2)",
+          "basis": "per_day",
+          "mgPerKgMin": 150,
+          "mgPerKgMax": 200,
+          "dosesPerDay": 3,
+          "intervalLabel": "mỗi 6–8 giờ (chia 3–4 lần)",
+          "maxSingleDoseMg": 2000,
+          "maxDailyDoseMg": 8000,
+          "duration": "7–10 ngày",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "Thay thế Ceftriaxone an toàn cho trẻ ≤28 ngày và nhũ nhi; BV Nhi TW (tr.261): 100–200 mg/kg/ngày."
+        },
+        {
+          "group": "2. Viêm phổi nặng (Nội trú / Thở oxy / Suy hô hấp · Bậc 1–2)",
+          "drugId": "gentamicin",
+          "drugName": "Gentamicin IV (Phối hợp trẻ <2 tháng / Nghi Gram âm)",
+          "line": "Phối hợp (<2 tháng / Nặng)",
+          "route": "IV",
+          "ageScope": [
+            "neo-7-28d",
+            "inf-1-3m"
+          ],
+          "ageLabel": "7 ngày–3 tháng tuổi",
+          "basis": "per_dose",
+          "mgPerKgMin": 5,
+          "mgPerKgMax": 7.5,
+          "dosesPerDay": 1,
+          "intervalLabel": "1 lần/ngày (mỗi 24 giờ)",
+          "maxSingleDoseMg": 360,
+          "maxDailyDoseMg": 360,
+          "duration": "5–7 ngày phối hợp",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "WHO 12/2024 & BV Nhi TW: phối hợp Ampicillin hoặc Cefotaxime trong viêm phổi nặng nhũ nhi (<2 tháng: 7,5 mg/kg/24h từ ngày thứ 7)."
+        },
+        {
+          "group": "3. Nghi tụ cầu / Tràn mủ màng phổi / Không điển hình nặng · Bậc 2–3",
+          "drugId": "oxacillin-cloxacillin",
+          "drugName": "Oxacillin / Cloxacillin IV (Nghi tụ cầu MSSA)",
+          "line": "Phối hợp nghi Tụ cầu MSSA",
+          "route": "IV",
+          "ageScope": [
+            "neo-7-28d",
+            "inf-1-3m",
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": ">1 tháng tuổi",
+          "basis": "per_day",
+          "mgPerKgMin": 200,
+          "mgPerKgMax": 200,
+          "dosesPerDay": 4,
+          "intervalLabel": "mỗi 6 giờ (50 mg/kg/lần)",
+          "maxSingleDoseMg": 2000,
+          "maxDailyDoseMg": 12000,
+          "duration": "14–21 ngày (viêm phổi tụ cầu)",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "BV Nhi TW (tr.261): phối hợp Ceftriaxone/Cefotaxime khi có bóng khí phổi, tràn mủ hoặc áp xe; xuống thang từ Vancomycin nếu cấy ra MSSA."
+        },
+        {
+          "group": "3. Nghi tụ cầu / Tràn mủ màng phổi / Không điển hình nặng · Bậc 2–3",
           "drugId": "clindamycin",
-          "drugName": "Clindamycin IV/PO (Nghi tụ cầu / Viêm phổi hít)",
-          "line": "Phối hợp nghi tụ cầu / Kỵ khí",
+          "drugName": "Clindamycin IV/PO (Nghi CA-MRSA nhẹ–vừa / Viêm phổi hít)",
+          "line": "Thay thế Tụ cầu / Kỵ khí",
           "route": "IV / PO",
           "ageScope": [
+            "inf-1-3m",
             "child-3m-5y",
             "child-5-15y"
           ],
@@ -598,35 +800,460 @@
           "intervalLabel": "mỗi 8 giờ (chia 3–4 lần)",
           "maxSingleDoseMg": 600,
           "maxDailyDoseMg": 1800,
-          "duration": "7–14 ngày (hoặc dài hơn nếu áp xe/tràn mủ)",
+          "duration": "10–14 ngày",
           "suspensionKey": "clindamycin",
           "componentNote": null,
-          "note": "Nếu nghi MRSA nặng/sốc nhiễm độc chọn Vancomycin 60 mg/kg/ngày IV chia 4 hoặc Linezolid."
+          "note": "Chỉ chọn cho MRSA nếu tỷ lệ kháng Clindamycin tại viện <10–15% (tránh nếu sốc nặng → dùng Vancomycin/Linezolid)."
+        },
+        {
+          "group": "3. Nghi tụ cầu / Tràn mủ màng phổi / Không điển hình nặng · Bậc 2–3",
+          "drugId": "vancomycin",
+          "drugName": "Vancomycin IV (Bậc 3 — Nghi MRSA nặng / Tràn mủ / Sốc)",
+          "line": "Bậc 3 (MRSA nặng / Sốc)",
+          "route": "IV (truyền ≥60 phút)",
+          "ageScope": [
+            "inf-1-3m",
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": ">1 tháng tuổi",
+          "basis": "per_day",
+          "mgPerKgMin": 45,
+          "mgPerKgMax": 60,
+          "dosesPerDay": 4,
+          "intervalLabel": "mỗi 6 giờ (15 mg/kg/lần)",
+          "maxSingleDoseMg": 1000,
+          "maxDailyDoseMg": 4000,
+          "duration": "14–21 ngày (chỉnh theo KSĐ & TDM)",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "BV Nhi TW (tr.261): chỉ định khi viêm phổi tụ cầu nặng, tràn mủ màng phổi, hoại tử hoặc thất bại Oxacillin; làm TDM AUC/MIC 400–600."
+        },
+        {
+          "group": "3. Nghi tụ cầu / Tràn mủ màng phổi / Không điển hình nặng · Bậc 2–3",
+          "drugId": "linezolid",
+          "drugName": "Linezolid IV/PO (Bậc 3 — Thay thế MRSA / Thất bại Vancomycin)",
+          "line": "Bậc 3 Thay thế MRSA",
+          "route": "IV / PO",
+          "ageScope": [
+            "neo-7-28d",
+            "inf-1-3m",
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": "<12 tuổi: 10 mg/kg q8h (≥12t: 600 mg q12h)",
+          "basis": "per_day",
+          "mgPerKgMin": 30,
+          "mgPerKgMax": 30,
+          "dosesPerDay": 3,
+          "intervalLabel": "10 mg/kg/lần mỗi 8h (<12 tuổi)",
+          "maxSingleDoseMg": 600,
+          "maxDailyDoseMg": 1800,
+          "duration": "10–14 ngày (theo dõi tiểu cầu nếu >10d)",
+          "suspensionKey": null,
+          "componentNote": "Liều tính trên áp dụng cho trẻ <12 tuổi; trẻ ≥12 tuổi dùng 600 mg mỗi 12h (tối đa 1.200 mg/ngày)",
+          "note": "Thấm mô phổi rất tốt và không cần chỉnh liều suy thận; lựa chọn thay thế Vancomycin khi suy thận hoặc viêm phổi MRSA dai dẳng."
+        },
+        {
+          "group": "3. Nghi tụ cầu / Tràn mủ màng phổi / Không điển hình nặng · Bậc 2–3",
+          "drugId": "levofloxacin",
+          "drugName": "Levofloxacin IV/PO (Bậc 3 — Không điển hình suy hô hấp)",
+          "line": "Thay thế Bậc 3 (Suy hô hấp)",
+          "route": "IV / PO",
+          "ageScope": [
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": "<5 tuổi: 16–20 mg/kg/ngày chia 2 · ≥5t: 10 mg/kg/ngày x1",
+          "basis": "per_day",
+          "mgPerKgMin": 10,
+          "mgPerKgMax": 20,
+          "dosesPerDay": 2,
+          "intervalLabel": "8–10 mg/kg q12h (<5t) · 10 mg/kg q24h (≥5t)",
+          "maxSingleDoseMg": 750,
+          "maxDailyDoseMg": 750,
+          "duration": "7–10 ngày",
+          "suspensionKey": null,
+          "componentNote": "Trẻ ≥5 tuổi: tính theo mức 10 mg/kg uống/IV 1 lần/ngày (max 750 mg/ngày)",
+          "note": "BV Nhi TW 2018 (tr.262): chỉ cân nhắc khi viêm phổi không điển hình suy hô hấp nặng thất bại Macrolide sau 48h hoặc dị ứng phản vệ beta-lactam."
         }
       ],
       "guidelines": [
         {
-          "source": "WHO Guidelines on Pneumonia in Children 2m–9 yrs (12/2024)",
+          "source": "BV Nhi Trung ương (2018): 3.1 & 4.1–4.2 Viêm phổi và Viêm phổi nặng trẻ em",
+          "year": 2018,
+          "outdatedWarning": false,
+          "docId": "VN_BV_Nhi_Trung_Uong_Nhiem_Khuan_Nhi_Khoa",
+          "searchAnchor": "4.1. Viêm phổi",
+          "regimens": [
+            "Viêm phổi cộng đồng (ngoại trú): Amoxicillin 90–100 mg/kg/ngày chia 2–3 (hoặc Amox-clav 90 mg/kg/ngày; dị ứng dùng Cefdinir 14 mg/kg/ngày). Nghi không điển hình: Azithromycin / Clarithromycin / Doxycycline (≥8t).",
+            "Viêm phổi nặng (nội trú): Ampicillin IV (hoặc Amox-clav IV 90 mg/kg/ngày chia 3) hoặc Ceftriaxone 80–100 mg/kg/ngày / Cefotaxime 100–200 mg/kg/ngày (± Gentamicin ở nhũ nhi).",
+            "Nghi tụ cầu / Hoại tử / Không điển hình suy hô hấp: thêm Oxacillin 200 mg/kg/ngày (MSSA) hoặc Vancomycin/Linezolid (MRSA) + dẫn lưu tràn mủ; Levofloxacin khi Mycoplasma suy hô hấp thất bại Macrolide."
+          ]
+        },
+        {
+          "source": "WHO Guidelines Update (12/2024): Pneumonia in Children 2–59 months",
           "year": 2024,
           "outdatedWarning": false,
           "docId": "WHO_AWaRe_Update_Children_2024",
           "searchAnchor": "Table 3. Pneumonia",
           "regimens": [
-            "Thở nhanh đơn thuần (trẻ 2–59 tháng & 5–9 tuổi): Amoxicillin 40 mg/kg PO mỗi 12 giờ x 3 ngày (vùng HIV thấp) hoặc 5 ngày (vùng HIV cao).",
-            "Có rút lõm lồng ngực (không dấu hiệu nguy hiểm): Amoxicillin 40 mg/kg PO mỗi 12 giờ x 5 ngày, theo dõi sát đáp ứng.",
-            "Trẻ ≥5 tuổi nghi không điển hình (chưa đáp ứng): xem xét phối hợp/chuyển Macrolide nếu biểu hiện Mycoplasma."
+            "Trẻ 2–59 tháng thở nhanh đơn thuần hoặc rút lõm lồng ngực (không dấu hiệu nguy hiểm): Amoxicillin 40 mg/kg PO mỗi 12 giờ x 3 ngày (thở nhanh đơn thuần vùng HIV thấp) hoặc 5 ngày (rút lõm lồng ngực / vùng HIV cao).",
+            "Nhóm trẻ 5–9 tuổi: Tài liệu WHO 12/2024 ghi nhận chưa đủ thử nghiệm đối chứng mới (knowledge gap) → tiếp tục áp dụng phác đồ chuẩn BV Nhi TW / IDSA."
           ]
+        }
+      ]
+    },
+    {
+      "id": "ped-hap-vap",
+      "name": "Viêm phổi bệnh viện & Thở máy trẻ em (HAP/VAP — Bậc 3 & 4)",
+      "shortName": "HAP/VAP Nhi khoa",
+      "category": "Hô hấp · PICU / Bệnh viện",
+      "setting": "Nội trú / PICU (Khởi phát ≥48h nhập viện / thở máy)",
+      "ageGroups": [
+        "neo-0-6d",
+        "neo-7-28d",
+        "inf-1-3m",
+        "child-3m-5y",
+        "child-5-15y"
+      ],
+      "relatedPedLink": {
+        "id": "ped-pneumonia",
+        "label": "← Quay lại Viêm phổi cộng đồng trẻ em (Nhẹ–Vừa & Viêm phổi nặng)"
+      },
+      "summary": "Khởi phát ≥48 giờ sau nhập viện (HAP) hoặc ≥48 giờ đặt nội khí quản (VAP); tác nhân chủ lực tại PICU là P. aeruginosa, K. pneumoniae (ESBL/CRE), A. baumannii (CRAB) và MRSA.\nKhởi trị kinh nghiệm bằng kháng sinh Bậc 3 phủ P. aeruginosa (± chống MRSA nếu thở máy kéo dài/PICU có MRSA >10–20%); lấy dịch nội khí quản & cấy máu TRƯỚC khi đổi thuốc.\nLeo thang Bậc 4 (Ceftazidime-avibactam, Ceftolozane-tazobactam, Colistin) khi không đáp ứng 48–72h hoặc phân lập CRE / DTR-PA / CRAB; đánh giá xuống thang ngay khi có kháng sinh đồ.",
+      "redFlags": [
+        "Sốc nhiễm khuẩn, toan chuyển hóa hoặc suy hô hấp tiến triển (tăng nhu cầu FiO2/PEEP) → phối hợp 2 thuốc Gram âm + phủ MRSA ngay và hội chẩn hồi sức/truyền nhiễm.",
+        "Bắt buộc cấy dịch hút nội khí quản (ETA/BAL) và cấy máu trước khi lên Bậc 3–4; đánh giá lại sau 48–72 giờ để xuống thang.",
+        "Tránh dùng Daptomycin trong viêm phổi (bị surfactant phế nang bất hoạt) và tránh Tigecycline đơn trị trong VAP nặng."
+      ],
+      "drugLinks": [
+        "piperacillin-tazobactam",
+        "cefepime",
+        "ceftazidime",
+        "meropenem",
+        "ticarcillin-clavulanate",
+        "amikacin",
+        "vancomycin",
+        "linezolid",
+        "ceftazidime-avibactam",
+        "aztreonam",
+        "ceftolozane-tazobactam",
+        "colistin"
+      ],
+      "pedDosing": [
+        {
+          "group": "1. Bậc 3 — Khởi trị kinh nghiệm Gram âm bệnh viện / P. aeruginosa (BV Nhi TW & IDSA)",
+          "drugId": "piperacillin-tazobactam",
+          "drugName": "Piperacillin-tazobactam IV (Bậc 3 — Khởi trị HAP/VAP)",
+          "line": "Ưu tiên Bậc 3 (PICU)",
+          "route": "IV (truyền 3–4h PICU)",
+          "ageScope": [
+            "inf-1-3m",
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": "Trẻ >2 tháng–15 tuổi",
+          "basis": "per_day",
+          "mgPerKgMin": 240,
+          "mgPerKgMax": 300,
+          "dosesPerDay": 4,
+          "intervalLabel": "Chia 4 lần/ngày (mỗi 6 giờ)",
+          "maxSingleDoseMg": 4000,
+          "maxDailyDoseMg": 16000,
+          "duration": "7–14 ngày",
+          "suspensionKey": null,
+          "componentNote": "Tính theo thành phần Piperacillin",
+          "note": "BV Nhi TW 2018 (tr.262): phủ P. aeruginosa & kỵ khí (viêm phổi hít bệnh viện); tránh phối hợp kéo dài với Vancomycin nếu có Cefepime/Meropenem (tăng độc thận AKI)."
         },
         {
-          "source": "BV Nhi Trung ương (2018): Viêm phổi vi khuẩn & Không điển hình",
+          "group": "1. Bậc 3 — Khởi trị kinh nghiệm Gram âm bệnh viện / P. aeruginosa (BV Nhi TW & IDSA)",
+          "drugId": "cefepime",
+          "drugName": "Cefepime IV (Bậc 3 — Phủ P. aeruginosa & AmpC-E)",
+          "line": "Ưu tiên Bậc 3 (PICU)",
+          "route": "IV (truyền 3h PICU)",
+          "ageScope": [
+            "inf-1-3m",
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": "Trẻ >2 tháng–15 tuổi",
+          "basis": "per_day",
+          "mgPerKgMin": 150,
+          "mgPerKgMax": 150,
+          "dosesPerDay": 3,
+          "intervalLabel": "50 mg/kg/lần mỗi 8 giờ",
+          "maxSingleDoseMg": 2000,
+          "maxDailyDoseMg": 6000,
+          "duration": "7–14 ngày",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "Ít tăng độc thận khi ghép Vancomycin hơn Pip-tazo; ưu tiên khi nghi Enterobacterales sinh AmpC cảm ứng hoặc P. aeruginosa."
+        },
+        {
+          "group": "1. Bậc 3 — Khởi trị kinh nghiệm Gram âm bệnh viện / P. aeruginosa (BV Nhi TW & IDSA)",
+          "drugId": "ceftazidime",
+          "drugName": "Ceftazidime IV (Bậc 3 — Phủ P. aeruginosa / Whitmore)",
+          "line": "Cân nhắc Bậc 3",
+          "route": "IV",
+          "ageScope": [
+            "inf-1-3m",
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": "Trẻ >1 tháng–15 tuổi",
+          "basis": "per_day",
+          "mgPerKgMin": 125,
+          "mgPerKgMax": 150,
+          "dosesPerDay": 3,
+          "intervalLabel": "Chia 3 lần/ngày (mỗi 8 giờ)",
+          "maxSingleDoseMg": 2000,
+          "maxDailyDoseMg": 6000,
+          "duration": "7–14 ngày",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "Phủ P. aeruginosa và B. pseudomallei (Whitmore) tốt, nhưng yếu trên Gram dương và không bền trước ESBL/AmpC."
+        },
+        {
+          "group": "1. Bậc 3 — Khởi trị kinh nghiệm Gram âm bệnh viện / P. aeruginosa (BV Nhi TW & IDSA)",
+          "drugId": "meropenem",
+          "drugName": "Meropenem IV (Bậc 3 — Nghi ESBL / Sốc nhiễm khuẩn)",
+          "line": "Ưu tiên Bậc 3 (ESBL / Nặng)",
+          "route": "IV (truyền 3h PICU)",
+          "ageScope": [
+            "neo-0-6d",
+            "neo-7-28d",
+            "inf-1-3m",
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": "Mọi lứa tuổi (sơ sinh chỉnh mỗi 8–12h)",
+          "basis": "per_day",
+          "mgPerKgMin": 60,
+          "mgPerKgMax": 60,
+          "dosesPerDay": 3,
+          "intervalLabel": "20 mg/kg/lần mỗi 8h (sốc/MIC cao: 40 mg/kg q8h, max 6 g/ngày)",
+          "maxSingleDoseMg": 1000,
+          "maxDailyDoseMg": 3000,
+          "duration": "7–14 ngày",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "BV Nhi TW 2018 (tr.262): lựa chọn hàng đầu khi nghi ESBL-E, sốc nhiễm khuẩn hoặc đã thất bại C3G/Pip-tazo."
+        },
+        {
+          "group": "1. Bậc 3 — Khởi trị kinh nghiệm Gram âm bệnh viện / P. aeruginosa (BV Nhi TW & IDSA)",
+          "drugId": "ticarcillin-clavulanate",
+          "drugName": "Ticarcillin-clavulanate IV (Bậc 3 — Thay thế kháng Pseudomonas)",
+          "line": "Thay thế Bậc 3",
+          "route": "IV",
+          "ageScope": [
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": "Trẻ >3 tháng–15 tuổi",
+          "basis": "per_day",
+          "mgPerKgMin": 200,
+          "mgPerKgMax": 300,
+          "dosesPerDay": 4,
+          "intervalLabel": "Chia 4–6 lần/ngày (200–300 mg Ticarcillin/kg/ngày)",
+          "maxSingleDoseMg": 3000,
+          "maxDailyDoseMg": 18000,
+          "duration": "7–14 ngày",
+          "suspensionKey": null,
+          "componentNote": "Tính theo thành phần Ticarcillin (tỷ lệ 15:1)",
+          "note": "VNACCM 2020: lựa chọn thay thế phủ P. aeruginosa & kỵ khí khi có thuốc và còn nhạy; lưu ý tải lượng Natri cao."
+        },
+        {
+          "group": "1. Bậc 3 — Khởi trị kinh nghiệm Gram âm bệnh viện / P. aeruginosa (BV Nhi TW & IDSA)",
+          "drugId": "amikacin",
+          "drugName": "Amikacin IV (Phối hợp Gram âm nặng / Đa kháng)",
+          "line": "Phối hợp Gram âm nặng",
+          "route": "IV (truyền 30–60 phút)",
+          "ageScope": [
+            "inf-1-3m",
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": ">1 tháng tuổi (sơ sinh 15 mg/kg mỗi 24–36h)",
+          "basis": "per_day",
+          "mgPerKgMin": 15,
+          "mgPerKgMax": 20,
+          "dosesPerDay": 1,
+          "intervalLabel": "1 lần/ngày (ODA)",
+          "maxSingleDoseMg": 1500,
+          "maxDailyDoseMg": 1500,
+          "duration": "3–5 ngày phối hợp đầu, xuống thang theo KSĐ",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "Phối hợp ngắn ngày trong sốc / nghi Gram âm kháng thuốc để mở rộng phổ phủ ban đầu; theo dõi chức năng thận & TDM."
+        },
+        {
+          "group": "2. Bậc 3 — Phối hợp chống MRSA (Thở máy kéo dài / Nguy cơ MRSA)",
+          "drugId": "vancomycin",
+          "drugName": "Vancomycin IV (Bậc 3 — Phối hợp chống MRSA)",
+          "line": "Phối hợp chống MRSA",
+          "route": "IV (truyền ≥60 phút)",
+          "ageScope": [
+            "inf-1-3m",
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": "Trẻ >1 tháng–15 tuổi",
+          "basis": "per_day",
+          "mgPerKgMin": 45,
+          "mgPerKgMax": 60,
+          "dosesPerDay": 4,
+          "intervalLabel": "15 mg/kg/lần mỗi 6 giờ",
+          "maxSingleDoseMg": 1000,
+          "maxDailyDoseMg": 4000,
+          "duration": "7–14 ngày (ngưng nếu cấy không có MRSA)",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "Bắt buộc TDM (AUC/MIC 400–600); ưu tiên ghép Cefepime hoặc Meropenem thay Pip-tazo để giảm độc thận."
+        },
+        {
+          "group": "2. Bậc 3 — Phối hợp chống MRSA (Thở máy kéo dài / Nguy cơ MRSA)",
+          "drugId": "linezolid",
+          "drugName": "Linezolid IV/PO (Bậc 3 — Thay thế MRSA <12 tuổi)",
+          "line": "Thay thế MRSA (<12 tuổi)",
+          "route": "IV / PO",
+          "ageScope": [
+            "neo-7-28d",
+            "inf-1-3m",
+            "child-3m-5y"
+          ],
+          "ageLabel": "Sơ sinh >7 ngày – <12 tuổi",
+          "basis": "per_day",
+          "mgPerKgMin": 30,
+          "mgPerKgMax": 30,
+          "dosesPerDay": 3,
+          "intervalLabel": "10 mg/kg/lần mỗi 8 giờ",
+          "maxSingleDoseMg": 600,
+          "maxDailyDoseMg": 1800,
+          "duration": "7–14 ngày",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "Thấm nhu mô phổi vượt trội Vancomycin và không cần chỉnh liều thận; kiểm tra tiểu cầu nếu dùng >10–14 ngày."
+        },
+        {
+          "group": "2. Bậc 3 — Phối hợp chống MRSA (Thở máy kéo dài / Nguy cơ MRSA)",
+          "drugId": "linezolid",
+          "drugName": "Linezolid IV/PO (Bậc 3 — Thay thế MRSA ≥12 tuổi)",
+          "line": "Thay thế MRSA (≥12 tuổi)",
+          "route": "IV / PO",
+          "ageScope": [
+            "child-5-15y"
+          ],
+          "ageLabel": "Trẻ ≥12 tuổi",
+          "basis": "per_day",
+          "mgPerKgMin": 20,
+          "mgPerKgMax": 20,
+          "dosesPerDay": 2,
+          "intervalLabel": "600 mg mỗi 12 giờ",
+          "maxSingleDoseMg": 600,
+          "maxDailyDoseMg": 1200,
+          "duration": "7–14 ngày",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "Trẻ ≥12 tuổi dùng liều cố định 600 mg mỗi 12h (bằng liều người lớn)."
+        },
+        {
+          "group": "3. Bậc 4 — Cứu cánh siêu kháng tại PICU (CRE · DTR P. aeruginosa · CRAB)",
+          "drugId": "ceftazidime-avibactam",
+          "drugName": "Ceftazidime-avibactam IV (Bậc 4 — CRE KPC/OXA-48 & DTR-PA)",
+          "line": "Cứu cánh Bậc 4 (CRE / DTR-PA)",
+          "route": "IV (truyền 2–3h)",
+          "ageScope": [
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": "Trẻ ≥6 tháng (3–<6 tháng: 40 mg/kg/lần)",
+          "basis": "per_dose",
+          "mgPerKgMin": 50,
+          "mgPerKgMax": 50,
+          "dosesPerDay": 3,
+          "intervalLabel": "50 mg/kg/lần mỗi 8 giờ",
+          "maxSingleDoseMg": 2000,
+          "maxDailyDoseMg": 6000,
+          "duration": "7–14 ngày (theo KSĐ & lâm sàng)",
+          "suspensionKey": null,
+          "componentNote": "Tính theo thành phần Ceftazidime (tỷ lệ 4:1, lọ 2 g/0,5 g)",
+          "note": "IDSA 2026 & JPIDS 2025: ưu tiên CRE sinh KPC/OXA-48 và DTR-PA. Nếu sinh NDM (MBL): BẮT BUỘC phối hợp đồng thời Aztreonam 30–40 mg/kg mỗi 6–8h qua Y-site!"
+        },
+        {
+          "group": "3. Bậc 4 — Cứu cánh siêu kháng tại PICU (CRE · DTR P. aeruginosa · CRAB)",
+          "drugId": "ceftolozane-tazobactam",
+          "drugName": "Ceftolozane-tazobactam IV (Bậc 4 — Ưu tiên DTR P. aeruginosa VAP)",
+          "line": "Cứu cánh Bậc 4 (DTR-PA VAP)",
+          "route": "IV (truyền 1–3h)",
+          "ageScope": [
+            "neo-0-6d",
+            "neo-7-28d",
+            "inf-1-3m",
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": "Trẻ sơ sinh đủ tháng – 15 tuổi",
+          "basis": "per_dose",
+          "mgPerKgMin": 40,
+          "mgPerKgMax": 50,
+          "dosesPerDay": 3,
+          "intervalLabel": "40–50 mg/kg/lần mỗi 8 giờ (liều HAP/VAP)",
+          "maxSingleDoseMg": 2000,
+          "maxDailyDoseMg": 6000,
+          "duration": "7–14 ngày",
+          "suspensionKey": null,
+          "componentNote": "Tính theo thành phần Ceftolozane (cUTI dùng liều thấp hơn 20 mg/kg q8h)",
+          "note": "JPIDS 2025 & IDSA 2026: vũ khí hàng đầu cho viêm phổi DTR P. aeruginosa ở trẻ em (hiệu lực cao trong mô phổi; không phủ CRAB/CRE sinh KPC/NDM)."
+        },
+        {
+          "group": "3. Bậc 4 — Cứu cánh siêu kháng tại PICU (CRE · DTR P. aeruginosa · CRAB)",
+          "drugId": "colistin",
+          "drugName": "Colistin (CMS) IV (Bậc 4 — Cứu cánh CRAB / CRE)",
+          "line": "Cứu cánh Bậc 4 (CRAB / CRE)",
+          "route": "IV (± khí dung bổ trợ)",
+          "ageScope": [
+            "neo-0-6d",
+            "neo-7-28d",
+            "inf-1-3m",
+            "child-3m-5y",
+            "child-5-15y"
+          ],
+          "ageLabel": "Mọi lứa tuổi (hội chẩn chuyên khoa)",
+          "basis": "per_day",
+          "mgPerKgMin": 2.5,
+          "mgPerKgMax": 5,
+          "dosesPerDay": 2,
+          "intervalLabel": "Chia 2–3 lần/ngày (hội chẩn liều nạp)",
+          "maxSingleDoseMg": 150,
+          "maxDailyDoseMg": 300,
+          "duration": "7–14 ngày",
+          "suspensionKey": null,
+          "componentNote": "Tính theo mg CBA (1 mg CBA ≈ 30.000 IU; 2,5–5 mg CBA/kg/ngày = 75.000–150.000 IU/kg/ngày)",
+          "note": "Chỉ dùng khi CRAB/CRE kháng toàn bộ hoặc chưa tiếp cận được BL-BLI mới; phối hợp thêm thuốc thứ 2 (Amp-sulbactam liều cao cho CRAB) và theo dõi chức năng thận sát."
+        }
+      ],
+      "guidelines": [
+        {
+          "source": "BV Nhi Trung ương (2018): 4.3 Viêm phổi bệnh viện trẻ em (tr.262)",
           "year": 2018,
           "outdatedWarning": false,
           "docId": "VN_BV_Nhi_Trung_Uong_Nhiem_Khuan_Nhi_Khoa",
-          "searchAnchor": "Viêm phổi do vi khuẩn ở trẻ em",
+          "searchAnchor": "4.3. Viêm phổi bệnh viện",
           "regimens": [
-            "Ngoại trú: Amoxicillin 90–100 mg/kg/24h chia 2–3 lần (tối đa 4 g/ngày), hoặc Amox-clav 90 mg/kg/24h.",
-            "Nội trú / Nặng: Ampicillin 150–200 mg/kg/24h chia 4 hoặc Ceftriaxone 100 mg/kg/24h chia 1–2 / Cefotaxime 100–200 mg/kg/24h. Nghi tụ cầu thêm Oxacillin hoặc Vancomycin.",
-            "Không điển hình: Azithromycin 10 mg/kg ngày 1, sau đó 5 mg/kg ngày 2–5 (tối đa 500 mg) hoặc Clarithromycin 15 mg/kg/ngày chia 2."
+            "Khởi trị Bậc 3: Piperacillin-tazobactam 300 mg/kg/ngày chia 4, hoặc Ceftazidime 150 mg/kg/ngày chia 3, hoặc Cefepime 150 mg/kg/ngày chia 3, hoặc Meropenem 60 mg/kg/ngày chia 3 (cân nhắc phối hợp Aminoglycoside).",
+            "Phối hợp chống MRSA: Thêm Vancomycin 40–60 mg/kg/ngày chia 4 (hoặc Linezolid) nếu thở máy kéo dài hoặc nguy cơ tụ cầu kháng thuốc."
+          ]
+        },
+        {
+          "source": "IDSA 2026 AMR Guidance & Quản lý KS Nhóm 1 (BYT QĐ 2115)",
+          "year": 2026,
+          "outdatedWarning": false,
+          "docId": "IDSA_2026_AMR_Guidance",
+          "searchAnchor": "ceftolozane-tazobactam",
+          "regimens": [
+            "DTR P. aeruginosa HAP/VAP trẻ em: Ưu tiên Ceftolozane-tazobactam 40–50 mg/kg q8h hoặc Ceftazidime-avibactam 50 mg/kg q8h.",
+            "CRE: KPC/OXA-48 dùng Ceftazidime-avibactam; NDM (MBL) bắt buộc phối hợp Ceftazidime-avibactam + Aztreonam; CRAB cân nhắc Ampicillin-sulbactam liều cao + Colistin/Polymyxin B."
           ]
         }
       ]
@@ -642,7 +1269,7 @@
         "child-3m-5y",
         "child-5-15y"
       ],
-      "summary": "Kháng sinh được chỉ định NGAY cho trẻ <6 tháng, trẻ 6–23 tháng bị viêm tai giữa 2 bên hoặc triệu chứng nặng (sốt ≥39°C, đau tai nhiều ≥48h, chảy mủ tai). Trẻ ≥2 tuổi không nặng, viêm một bên có thể theo dõi tích cực 48–72h kèm giảm đau trước khi kê kháng sinh (AAP/WHO).",
+      "summary": "Kháng sinh NGAY cho: mọi trẻ <6 tháng, trẻ 6–23 tháng viêm tai giữa 2 bên, chảy mủ tai hoặc triệu chứng nặng (sốt ≥39°C, đau tai ≥48h).\nTrẻ ≥2 tuổi viêm 1 bên không nặng: có thể theo dõi tích cực 48–72h kèm giảm đau (Paracetamol/Ibuprofen).\nĐầu tay: Amoxicillin liều cao 80–90 mg/kg/ngày (chưa dùng KS 30 ngày) hoặc Amox-clav 90 mg/kg/ngày (mới dùng KS / kèm viêm kết mạc mủ).",
       "redFlags": [
         "Sưng đỏ đau sau tai mất nếp nhăn (nghi viêm xương chũm cấp), liệt mặt, chóng mặt, sốt cao co giật hoặc dấu hiệu màng não → nhập viện điều trị tiêm TM & khám Tai Mũi Họng khẩn.",
         "Giảm đau là BẮT BUỘC ngay cả khi trì hoãn kháng sinh (Paracetamol hoặc Ibuprofen)."
@@ -804,7 +1431,7 @@
         "child-3m-5y",
         "child-5-15y"
       ],
-      "summary": "Phần lớn viêm họng cấp là do virus — chỉ kê kháng sinh khi xét nghiệm nhanh kháng nguyên (RADT) hoặc cấy họng dương tính với Streptococcus pyogenes (GAS) hoặc điểm Centor hiệu chỉnh cao. Mục tiêu tối thượng là điều trị đủ 10 ngày để phòng ngừa bệnh THẤP TIM cấp; GAS vẫn nhạy cảm 100% với Penicillin/Amoxicillin.",
+      "summary": "Đa số viêm họng cấp do virus — chỉ dùng kháng sinh khi test nhanh (RADT) hoặc cấy họng dương tính GAS.\nMục tiêu tối thượng: Uống ĐỦ 10 ngày để phòng Thấp tim cấp (GAS vẫn nhạy 100% Penicillin/Amoxicillin).\nTránh kê Azithromycin đầu tay trừ khi dị ứng phản vệ với Beta-lactam (tỷ lệ GAS kháng macrolide cao).",
       "redFlags": [
         "Khít hàm, giọng ngậm hạt thị, lệch lưỡi gà, chảy nước dãi nhiều → nghi áp xe quanh amidan hoặc áp xe thành sau họng (cần khám TMH/chụp CT & nhập viện IV ngay).",
         "KHÔNG dùng Azithromycin đầu tay cho viêm họng GAS trừ trường hợp sốc phản vệ với Beta-lactam (do tỷ lệ GAS kháng macrolide cao và không cần thiết)."
@@ -964,7 +1591,7 @@
         "child-3m-5y",
         "child-5-15y"
       ],
-      "summary": "Chỉ chẩn đoán ABRS khi có 1 trong 3 tiêu chuẩn lâm sàng (AAP/IDSA): (1) Triệu chứng hô hấp trên chảy mũi/ho ban ngày KÉO DÀI ≥10 ngày không cải thiện; (2) Khởi phát NẶNG ngay từ đầu với sốt ≥39°C và chảy mũi mủ ≥3–4 ngày liên tiếp; hoặc (3) Diễn biến 2 pha ('double-sickening' — bớt rồi sốt lại/ho tăng sau ngày 5–6).",
+      "summary": "Chỉ chẩn đoán ABRS khi thỏa 1 trong 3 tiêu chuẩn AAP/IDSA: (1) Chảy mũi/ho ban ngày ≥10 ngày không giảm; (2) Sốt ≥39°C + mũi mủ ≥3–4 ngày; (3) Nặng lại sau ngày 5–6 (double-sickening).\nĐầu tay: Amoxicillin-clavulanate (45 mg/kg thường hoặc 90 mg/kg nếu nặng/nguy cơ kháng) x 10 ngày.\nKHÔNG dùng Macrolide hoặc TMP-SMX do phế cầu và H. influenzae kháng rất cao.",
       "redFlags": [
         "Sưng nề/đỏ quanh ổ mắt, lồi mắt, nhìn đôi, đau đầu dữ dội hoặc nôn vọt → nghi biến chứng viêm tổ chức hốc mắt (orbital cellulitis) hoặc áp xe nội sọ → nhập viện tiêm Ceftriaxone + Vancomycin/Clindamycin và chụp CT có cản quang ngay.",
         "Không chụp X-quang thường quy để chẩn đoán viêm xoang trẻ <6 tuổi."
@@ -1105,7 +1732,7 @@
         "child-3m-5y",
         "child-5-15y"
       ],
-      "summary": "Cấp cứu tối khẩn — tiêm kháng sinh TĨNH MẠCH liều màng não trong vòng 1 giờ đầu (chọc dò DNT sớm nếu không có chống chỉ định tăng ALNS/sốc). Phác đồ chia rõ 3 mốc tuổi: Sơ sinh 0–4 tuần (Ampicillin + Cefotaxime), Nhũ nhi 1–3 tháng (vẫn giữ Ampicillin phủ Listeria + Ceftriaxone/Cefotaxime ± Vancomycin), Trẻ >3 tháng (Ceftriaxone/Cefotaxime ± Vancomycin).",
+      "summary": "Cấp cứu tối khẩn — tiêm kháng sinh TĨNH MẠCH liều màng não trong vòng 1 giờ đầu (chọc dò DNT sớm nếu không có chống chỉ định).\nPhác đồ chia 3 mốc tuổi: Sơ sinh 0–28 ngày (Ampicillin + Cefotaxime — TUYỆT ĐỐI tránh Ceftriaxone), Nhũ nhi 1–3 tháng (giữ Ampicillin phủ Listeria + Ceftriaxone/Cefotaxime ± Vancomycin), Trẻ >3 tháng (Ceftriaxone/Cefotaxime ± Vancomycin).\nKhoảng cách liều Cefotaxime & Ampicillin ở trẻ 0–6 ngày tuổi PHẢI giãn ra mỗi 8–12 giờ để tránh quá liều.",
       "redFlags": [
         "Trẻ ≤28 ngày TUYỆT ĐỐI chọn Cefotaxime (KHÔNG dùng Ceftriaxone) phối hợp Ampicillin.",
         "Chống chỉ định chọc dò DNT ngay: sốc nặng, rối loạn đông máu, suy hô hấp nặng, dấu hiệu thoát vị não/tăng áp lực nội sọ khu trú → lấy cấy máu rồi TIÊM KHÁNG SINH NGAY lập tức."
@@ -1121,51 +1748,111 @@
       "pedDosing": [
         {
           "drugId": "ampicillin",
-          "drugName": "Ampicillin IV (Liều Viêm màng não)",
-          "line": "Bắt buộc 0–3 tháng tuổi",
+          "drugName": "Ampicillin IV (Sơ sinh 0–6 ngày · Liều VMN)",
+          "line": "Bắt buộc 0–6 ngày tuổi",
           "route": "IV",
           "ageScope": [
-            "neo-0-6d",
+            "neo-0-6d"
+          ],
+          "ageLabel": "Sơ sinh 0–6 ngày",
+          "basis": "per_dose",
+          "mgPerKgMin": 50,
+          "mgPerKgMax": 100,
+          "dosesPerDay": 3,
+          "intervalLabel": "Mỗi 8h (150–300 mg/kg/ngày; WHO 2024: 50 mg/kg q12h tuần 1)",
+          "maxSingleDoseMg": 2000,
+          "maxDailyDoseMg": 8000,
+          "duration": "14–21 ngày (21 ngày nếu Listeria/GBS)",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "Trẻ 0–6 ngày dùng liều 150–300 mg/kg/ngày chia 3 (WHO 2024 dùng 50 mg/kg q12h ở tuần đầu rồi nâng tần suất). Phủ Listeria & GBS."
+        },
+        {
+          "drugId": "ampicillin",
+          "drugName": "Ampicillin IV (7 ngày–3 tháng · Liều VMN)",
+          "line": "Bắt buộc 7 ngày–3 tháng",
+          "route": "IV",
+          "ageScope": [
             "neo-7-28d",
             "inf-1-3m"
           ],
-          "ageLabel": "0–3 tháng tuổi (cả sơ sinh & nhũ nhi)",
+          "ageLabel": "7 ngày–3 tháng tuổi",
           "basis": "per_dose",
-          "mgPerKgMin": 100,
+          "mgPerKgMin": 75,
           "mgPerKgMax": 100,
-          "dosesPerDay": 3,
-          "intervalLabel": "q12h (0–6d) · q8h (7–28d) · q6h (>1th)",
+          "dosesPerDay": 4,
+          "intervalLabel": "Mỗi 6 giờ (300–400 mg/kg/ngày — GBS / Listeria)",
           "maxSingleDoseMg": 2000,
           "maxDailyDoseMg": 12000,
           "duration": "14–21 ngày (21 ngày nếu Listeria/GBS)",
           "suspensionKey": null,
           "componentNote": null,
-          "note": "Sơ sinh 0–6 ngày: 100 mg/kg mỗi 12h (200 mg/kg/ngày); 7–28 ngày: 100 mg/kg mỗi 8h (300 mg/kg/ngày); 1–3 tháng: 75–100 mg/kg mỗi 6h (300–400 mg/kg/ngày). Bắt buộc phủ Listeria & GBS."
+          "note": "Từ ngày thứ 7 trở đi nâng liều lên 300–400 mg/kg/ngày chia 4 lần để đạt nồng độ diệt khuẩn DNT cho GBS & Listeria."
         },
         {
           "drugId": "cefotaxime",
-          "drugName": "Cefotaxime IV (Liều Viêm màng não)",
-          "line": "Hàng 1 (Sơ sinh & Mọi tuổi)",
+          "drugName": "Cefotaxime IV (Sơ sinh 0–6 ngày · Liều VMN)",
+          "line": "Hàng 1 (Sơ sinh 0–6 ngày)",
           "route": "IV",
           "ageScope": [
-            "neo-0-6d",
-            "neo-7-28d",
+            "neo-0-6d"
+          ],
+          "ageLabel": "Sơ sinh 0–6 ngày",
+          "basis": "per_dose",
+          "mgPerKgMin": 50,
+          "mgPerKgMax": 50,
+          "dosesPerDay": 2,
+          "intervalLabel": "50 mg/kg/lần mỗi 12 giờ (nặng mỗi 8h)",
+          "maxSingleDoseMg": 2000,
+          "maxDailyDoseMg": 6000,
+          "duration": "14–21 ngày (Gram âm sơ sinh)",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "Trẻ 0–6 ngày thanh thải thận chưa hoàn chỉnh: 50 mg/kg/lần mỗi 12h (100–150 mg/kg/ngày), KHÔNG dùng liều >1 tháng (200–300 mg/kg/ngày)."
+        },
+        {
+          "drugId": "cefotaxime",
+          "drugName": "Cefotaxime IV (Sơ sinh 7–28 ngày · Liều VMN)",
+          "line": "Hàng 1 (Sơ sinh 7–28 ngày)",
+          "route": "IV",
+          "ageScope": [
+            "neo-7-28d"
+          ],
+          "ageLabel": "Sơ sinh 7–28 ngày",
+          "basis": "per_dose",
+          "mgPerKgMin": 50,
+          "mgPerKgMax": 50,
+          "dosesPerDay": 3,
+          "intervalLabel": "50 mg/kg/lần mỗi 8 giờ (150–200 mg/kg/ngày)",
+          "maxSingleDoseMg": 2000,
+          "maxDailyDoseMg": 8000,
+          "duration": "14–21 ngày",
+          "suspensionKey": null,
+          "componentNote": null,
+          "note": "Trẻ 7–28 ngày tăng lên mỗi 8h (hoặc mỗi 6h nếu Gram âm nặng). An toàn hơn Ceftriaxone ở trẻ ≤28 ngày."
+        },
+        {
+          "drugId": "cefotaxime",
+          "drugName": "Cefotaxime IV (Trẻ >1 tháng · Liều VMN)",
+          "line": "Hàng 1 (>1 tháng tuổi)",
+          "route": "IV",
+          "ageScope": [
             "inf-1-3m",
             "child-3m-5y",
             "child-5-15y"
           ],
-          "ageLabel": "0–28 ngày (200 mg/kg/ngày) · >1 tháng (200–300 mg/kg/ngày)",
+          "ageLabel": "Trẻ >1 tháng–15 tuổi",
           "basis": "per_dose",
           "mgPerKgMin": 50,
           "mgPerKgMax": 75,
           "dosesPerDay": 4,
-          "intervalLabel": "q8–12h (sơ sinh) · q6h (>1 tháng)",
+          "intervalLabel": "50–75 mg/kg/lần mỗi 6 giờ (200–300 mg/kg/ngày)",
           "maxSingleDoseMg": 2000,
           "maxDailyDoseMg": 12000,
-          "duration": "7–14 ngày (14–21 ngày nếu Gram âm sơ sinh)",
+          "duration": "7–14 ngày",
           "suspensionKey": null,
           "componentNote": null,
-          "note": "Trẻ 0–6 ngày: 50 mg/kg mỗi 12h; 7–28 ngày: 50 mg/kg mỗi 8h hoặc 6h; >1 tháng: 50–75 mg/kg mỗi 6h (tối đa 2 g/6h–4h)."
+          "note": "Áp dụng liều cao 200–300 mg/kg/ngày chia 4 cho trẻ ngoài tuổi sơ sinh (>1 tháng)."
         },
         {
           "drugId": "ceftriaxone",
@@ -1277,7 +1964,7 @@
         "child-3m-5y",
         "child-5-15y"
       ],
-      "summary": "Cấy máu (trước KS nếu không chậm trễ), hồi sức dịch/vận mạch và tiêm KHÁNG SINH PHỔ RỘNG TRONG VÒNG 1 GIỜ ĐẦU khi sốc nhiễm khuẩn (hoặc 3 giờ nếu NKH không sốc). Chọn phác đồ theo nguồn gốc ổ nhiễm cộng đồng vs bệnh viện (VNACCM 2020 & BV Nhi TW).",
+      "summary": "Cấp cứu giờ vàng: Cấy máu nhưng PHẢI tiêm kháng sinh phổ rộng trong vòng 1 giờ đầu nếu sốc nhiễm khuẩn (≤3h nếu NKH không sốc).\nPhân tầng nguồn gốc: Cộng đồng dùng Ceftriaxone/Cefotaxime ± Vancomycin; Bệnh viện/Giảm BC hạt/ICU dùng Meropenem hoặc Cefepime ± Amikacin ± Vancomycin.\nKiểm soát ổ nhiễm (rút catheter, dẫn lưu) và đánh giá xuống thang sau 48–72 giờ.",
       "redFlags": [
         "Sốc nhiễm khuẩn: tay chân lạnh/ẩm, CRT >2 giây, mạch nhanh nhẹ, hạ huyết áp (dấu hiệu muộn ở trẻ em!), rối loạn tri giác, thiểu niệu <1 mL/kg/giờ.",
         "Ban xuất huyết hoại tử lan nhanh toàn thân kèm sốt cao → nghi Não mô cầu (N. meningitidis) hoặc tụ cầu → Ceftriaxone 100 mg/kg/ngày ngay lập tức + cách ly giọt bắn."
@@ -1435,7 +2122,7 @@
         "child-3m-5y",
         "child-5-15y"
       ],
-      "summary": "WHO tháng 12/2024 nhấn mạnh: Tiêu chảy phân nước cấp → TUYỆT ĐỐI KHÔNG dùng kháng sinh và KHÔNG dùng probiotic; điều trị cốt lõi là bù nước ORS áp lực thẩm thấu thấp + Kẽm 5 mg/ngày x 10–14 ngày (giảm từ mức 10–20 mg cũ). CHỈ dùng kháng sinh khi tiêu chảy CÓ MÁU trong phân (nghi Shigella/Campylobacter) hoặc tả nặng.",
+      "summary": "Tiêu chảy phân nước cấp: TUYỆT ĐỐI KHÔNG dùng kháng sinh và KHÔNG dùng probiotic thường quy (WHO 12/2024).\nBù dịch & Kẽm chuẩn WHO 12/2024: ORS áp lực thẩm thấu thấp + Kẽm 5 mg/ngày x 10–14 ngày (giảm từ mức 10–20 mg cũ).\nCHỈ dùng kháng sinh khi tiêu chảy CÓ MÁU (lỵ trực khuẩn Shigella/Campylobacter) hoặc tả nặng: đầu tay Ciprofloxacin 15 mg/kg q12h x 3 ngày.",
       "redFlags": [
         "Mất nước nặng (mắt trũng sâu, véo da mất rất chậm >2 giây, li bì/không uống được) → truyền Ringer Lactat ngay lập tức theo phác đồ C.",
         "KHÔNG tự ý dùng thuốc cầm tiêu chảy (Loperamide) ở trẻ em vì nguy cơ liệt ruột/lồng ruột/kéo dài nhiễm độc."
@@ -1489,7 +2176,7 @@
           "intervalLabel": "1 lần/ngày",
           "maxSingleDoseMg": 500,
           "maxDailyDoseMg": 500,
-          "duration": "4 ngày (WHO 2024) · 3 ngày (10–20 mg/kg BV Nhi TW)",
+          "duration": "3–4 ngày (WHO 2024: 4 ngày; BV Nhi TW: 3 ngày)",
           "suspensionKey": "azithromycin",
           "componentNote": null,
           "note": "Ưu tiên nếu vùng tỷ lệ Shigella kháng ciprofloxacin cao hoặc nghi Campylobacter (BV Nhi TW)."
@@ -1535,7 +2222,7 @@
           "intervalLabel": "1 lần/ngày",
           "maxSingleDoseMg": 2000,
           "maxDailyDoseMg": 2000,
-          "duration": "3–5 ngày",
+          "duration": "3–5 ngày (WHO 2024: 80 mg/kg q24h x 3 ngày)",
           "suspensionKey": null,
           "componentNote": null,
           "note": "WHO 12/2024: Ceftriaxone 80 mg/kg/ngày x 3 ngày (trẻ không dung nạp đường uống hoặc nhiễm trùng nặng/bất ổn)."
@@ -1601,7 +2288,7 @@
         "child-3m-5y",
         "child-5-15y"
       ],
-      "summary": "Nhiễm khuẩn tiểu có sốt ở trẻ <2 tuổi phải coi như Viêm thận bể thận cấp cho tới khi loại trừ được (AAP). Luôn lấy nước tiểu bằng đặt sonde tiểu hoặc chọc hút trên xương mu ở trẻ nhỏ chưa tự tiểu chủ động trước khi dùng kháng sinh (tránh dùng túi dán nước tiểu để cấy). Trẻ ≤2 tháng hoặc biểu hiện nhiễm độc BẮT BUỘC nhập viện tiêm TM.",
+      "summary": "Nhiễm khuẩn tiểu có sốt ở trẻ <2 tuổi phải xử trí như Viêm thận bể thận cấp (lấy mẫu bằng đặt sonde hoặc chọc trên xương mu, tránh túi dán).\nTrẻ ≤2 tháng hoặc nhiễm độc/nôn: BẮT BUỘC nhập viện tiêm TM (Ampicillin + Gentamicin hoặc Ceftriaxone/Cefotaxime).\nTrẻ >2 tháng ổn định, uống được: Cefixime 8 mg/kg/ngày hiệu quả tương đương đường tiêm (siêu âm hệ niệu cho mọi trẻ <24 tháng lần đầu).",
       "redFlags": [
         "Trẻ ≤2 tháng tuổi, nhiễm độc/li bì, mất nước, nôn không uống được hoặc suy giảm miễn dịch → BẮT BUỘC tiêm tĩnh mạch (Ampicillin + Gentamicin nếu sơ sinh/nhỏ; hoặc Ceftriaxone/Cefotaxime nếu >1–2 tháng).",
         "Siêu âm hệ tiết niệu cho tất cả trẻ <24 tháng có nhiễm khuẩn tiểu có sốt đầu tiên (AAP)."
@@ -1766,7 +2453,7 @@
         "child-3m-5y",
         "child-5-15y"
       ],
-      "summary": "Phân biệt tổn thương KHÔNG MỦ (chốc không bóng nước ít dùng Mupirocin tại chỗ; chốc lan rộng/viêm mô tế bào do S. pyogenes/MSSA dùng Cephalexin, Oxacillin/Cefazolin) với tổn thương CÓ MỦ / ÁP XE (rạch dẫn lưu là chính ± phủ CA-MRSA bằng TMP-SMX, Clindamycin hoặc Vancomycin nếu nặng/hội chứng bong vảy da do tụ cầu SSSS).",
+      "summary": "Tổn thương KHÔNG MỦ (Chốc lan rộng / Viêm mô tế bào — GAS/MSSA): Cephalexin uống hoặc Oxacillin/Cefazolin tiêm.\nTổn thương CÓ MỦ / Áp xe (CA-MRSA): Rạch dẫn lưu là chính ± TMP-SMX, Clindamycin hoặc Vancomycin nếu nặng.\nCấp cứu SSSS / Viêm cân cơ hoại tử: Beta-lactam kháng tụ cầu hoặc Vancomycin + Clindamycin (ức chế ngoại độc tố).",
       "redFlags": [
         "Hội chứng bong vảy da do tụ cầu (SSSS - trẻ nhỏ đỏ da lan tỏa, dấu hiệu Nikolsky dương tính, trợt da quanh miệng/mắt) → nhập viện cấp cứu Oxacillin/Nafcillin hoặc Vancomycin IV + chăm sóc như bỏng.",
         "Đau dữ dội vượt quá dấu hiệu ngoài da, bọng nước xuất huyết, sưng lan nhanh hàng giờ → nghi viêm cân cơ hoại tử (cấp cứu ngoại khoa + Vancomycin + Pip-tazo/Meropenem + Clindamycin)."
@@ -1925,7 +2612,7 @@
         "child-3m-5y",
         "child-5-15y"
       ],
-      "summary": "Theo PIDS/IDSA 2021 (Viêm xương tủy) & PIDS/IDSA 2023 (Viêm khớp nhiễm khuẩn): *Staphylococcus aureus* là căn nguyên số 1; ở trẻ <4 tuổi cần lưu ý thêm *Kingella kingae* (nhạy Cefazolin/Beta-lactam, kháng Vancomycin & Clindamycin). Cấy máu + chọc hút dịch khớp/sinh thiết xương trước KS nếu trẻ ổn định; dẫn lưu khẩn nếu khớp háng/vai hoặc có ổ áp xe >2 cm; CHUYỂN ĐƯỜNG UỐNG SỚM khi hết sốt và CRP giảm dần (AHO thường 3–4 tuần; ABA không biến chứng 10–14 ngày).",
+      "summary": "Theo PIDS/IDSA 2021 (Viêm xương tủy) & 2023 (Viêm khớp nhiễm khuẩn): S. aureus là tác nhân số 1; trẻ <4 tuổi lưu ý thêm Kingella kingae (kháng Vancomycin & Clindamycin, nhạy Cefazolin).\nCấy máu + chọc hút dịch khớp/dẫn lưu ổ áp xe >2 cm trước khi dùng kháng sinh nếu trẻ ổn định.\nChuyển đường uống sớm khi hết sốt và CRP giảm: ABA không biến chứng 10–14 ngày; AHO thường 3–4 tuần.",
       "redFlags": [
         "Trẻ nhũ nhi tự nhiên không cử động một bên tay/chân ('giả liệt' — pseudoparalysis) hoặc đi tập tễnh kèm sốt → nghi viêm khớp háng hoặc viêm xương tủy đầu xương dài.",
         "CHÚ Ý *Kingella kingae* ở trẻ 6–48 tháng tuổi: Clindamycin và Vancomycin KHÔNG diệt được Kingella — cần giữ Cefazolin hoặc Ceftriaxone nếu nghi ngờ!"
@@ -2021,8 +2708,8 @@
           "basis": "per_day",
           "mgPerKgMin": 100,
           "mgPerKgMax": 150,
-          "dosesPerDay": 3,
-          "intervalLabel": "mỗi 8 giờ (chia 3–4 lần)",
+          "dosesPerDay": 4,
+          "intervalLabel": "mỗi 6 giờ (chia 4 lần/ngày)",
           "maxSingleDoseMg": 1000,
           "maxDailyDoseMg": 4000,
           "duration": "Hoàn tất đủ 10–14d (ABA) hoặc 21–28d (AHO)",
@@ -2069,7 +2756,7 @@
         "child-3m-5y",
         "child-5-15y"
       ],
-      "summary": "Kháng sinh diệt *Bordetella pertussis* ở tỵ hầu giúp cắt lây truyền sau 5 ngày (và rút ngắn triệu chứng nếu cho trong giai đoạn viêm long 1–2 tuần đầu). Ở trẻ <1 tháng tuổi CHỈ ĐƯỢC chọn Azithromycin (cấm Erythromycin/Clarithromycin do nguy cơ hẹp phì đại cơ môn vị IHPS). Lưu ý đồng thuận 2024 cũng cảnh báo chủng B. pertussis kháng macrolide (ERBP) đang tăng ở Đông Á — cân nhắc TMP-SMX (trẻ ≥2 tháng) nếu không đáp ứng.",
+      "summary": "Kháng sinh diệt Bordetella pertussis giúp cắt lây truyền sau 5 ngày (hiệu quả giảm triệu chứng tốt nhất trong 1–2 tuần đầu).\nTrẻ <1 tháng tuổi: CHỈ ĐƯỢC chọn Azithromycin 10 mg/kg/ngày x 5 ngày (tránh Erythromycin/Clarithromycin vì nguy cơ IHPS).\nĐồng thuận 2024: Nếu nghi ho gà kháng Macrolide ở trẻ ≥2 tháng → chuyển TMP-SMX.",
       "redFlags": [
         "Trẻ <3–6 tháng tuổi nghi ho gà PHẢI NHẬP VIỆN THEO DÕI (nguy cơ cơn ngừng thở, tím tái, tăng bạch cầu ác tính/tăng áp phổi rất nặng dù không sốt).",
         "Điều trị dự phòng sau phơi nhiễm (PEP) cùng phác đồ 5 ngày Azithromycin cho người nhà tiếp xúc gần (đặc biệt phụ nữ mang thai quý 3 và gia đình có trẻ sơ sinh)."

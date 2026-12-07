@@ -87,6 +87,7 @@
     fcMastered: store.get("abx_fc_mastered_v1", []),
     quizTopic: "all",
     quizSession: null,
+    showAllExtras: store.get("abx_show_extras_v1", false),
   };
 
   // ---------- Text Normalization & Bilingual Synonym Expansion ----------
@@ -298,6 +299,7 @@
     if (aware === "Access") return '<span class="badge badge-access">WHO: Access</span>';
     if (aware === "Watch") return '<span class="badge badge-watch">WHO: Watch</span>';
     if (aware === "Reserve") return '<span class="badge badge-reserve">WHO: Reserve</span>';
+    if (aware === "Không khuyến cáo (WHO)") return '<span class="badge badge-notrec">WHO: Không khuyến cáo</span>';
     return `<span class="badge badge-new">WHO: ${escapeHtml(aware)}</span>`;
   }
 
@@ -325,6 +327,9 @@
     if (s.includes("tránh") || s.includes("chống chỉ định") || s.includes("không khuyến cáo")) {
       return "rec4";
     }
+    if (s.includes("ưu tiên") && !s.includes("cứu cánh") && !s.includes("thay thế")) {
+      return "rec1";
+    }
     if (
       s.includes("dị ứng") ||
       s.includes("thất bại") ||
@@ -335,16 +340,16 @@
       s.includes("giảm bc") ||
       s.includes("bệnh viện") ||
       s.includes("cứu cánh") ||
+      s.includes("bậc 4") ||
       s.includes("nặng / kháng") ||
-      s.includes("thay thế dị ứng") ||
-      s.includes("thay thế icu")
+      s.includes("thay thế")
     ) {
       return "rec3";
     }
     if (
+      s.includes("cân nhắc") ||
       s.includes("nguy cơ") ||
       s.includes("hàng 2") ||
-      s.includes("thay thế") ||
       s.includes("chuyển tiếp") ||
       s.includes("có mủ") ||
       s.includes("nghi tụ cầu") ||
@@ -366,6 +371,68 @@
         <span class="esc-legend-item"><span class="esc-swatch rec4"></span>Cảnh báo / Tránh dùng</span>
       </div>
     `;
+  }
+
+  function renderBulletListHtml(input) {
+    const rawItems = Array.isArray(input) ? input : [input];
+    const bullets = [];
+    rawItems.forEach((raw) => {
+      if (!raw) return;
+      String(raw)
+        .split(/\n+/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .forEach((line) => {
+          if (line.length > 130 && line.includes("; ")) {
+            const parts = line.split(/;\s+/).map((x) => x.trim()).filter(Boolean);
+            if (parts.length >= 2 && parts.every((p) => p.length >= 16)) {
+              parts.forEach((p) => {
+                const cap = p.charAt(0).toUpperCase() + p.slice(1);
+                bullets.push(cap);
+              });
+              return;
+            }
+          }
+          bullets.push(line);
+        });
+    });
+
+    if (!bullets.length) return "";
+    return `<ul class="esc-bullets">${bullets
+      .map((item) => {
+        const colonIdx = item.indexOf(":");
+        if (
+          colonIdx > 1 &&
+          colonIdx <= 48 &&
+          item[colonIdx + 1] === " " &&
+          !/https?/i.test(item.slice(0, colonIdx))
+        ) {
+          const head = item.slice(0, colonIdx + 1);
+          const rest = item.slice(colonIdx + 1).trimStart();
+          return `<li><strong>${escapeHtml(head)}</strong> ${escapeHtml(rest)}</li>`;
+        }
+        return `<li>${escapeHtml(item)}</li>`;
+      })
+      .join("")}</ul>`;
+  }
+
+  function renderExtraDetails(key, title, innerHtml) {
+    if (!innerHtml) return "";
+    return `
+      <details class="esc-extra-block" data-extra="${escapeHtml(key)}"${state.showAllExtras ? " open" : ""}>
+        <summary class="esc-extra-summary">
+          <span>${escapeHtml(title)}</span>
+          <span class="esc-extra-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="esc-extra-body">${innerHtml}</div>
+      </details>
+    `;
+  }
+
+  function toggleAllExtras() {
+    state.showAllExtras = !state.showAllExtras;
+    store.set("abx_show_extras_v1", state.showAllExtras);
+    renderCurrentView();
   }
 
   function yearBadgeHtml(year) {
@@ -436,6 +503,18 @@
     state.selectedDrugId = drugId;
     state.mobileDetailOpen.drugs = true;
     switchTab("drugs");
+  }
+
+  function openPedDiseaseById(pedId) {
+    state.syndromePopulation = "pediatric";
+    state.selectedPedDiseaseId = pedId;
+    state.pedAgeGroup = "all";
+    state.syndromeQuery = "";
+    const sf = document.getElementById("syndrome-filter-input");
+    if (sf) sf.value = "";
+    state.mobileDetailOpen.syndromes = true;
+    state.pedBarExpandedMobile = false;
+    switchTab("syndromes");
   }
 
   function openLearnTarget(targetId) {
@@ -574,6 +653,25 @@
     const activeCol = getActiveRenalColumn();
     const bookmarked = isBookmarked("drug", drug.id);
 
+    const formatDosingItems = (src) => {
+      const lines = [];
+      if (src.adult) lines.push(`Người lớn: ${src.adult}`);
+      if (src.pediatric) lines.push(`Trẻ em: ${src.pediatric}`);
+      if (src.extendedInfusion) lines.push(`Truyền kéo dài (PK/PD): ${src.extendedInfusion}`);
+      if (src.highCrclNote) lines.push(`Lưu ý CrCl cao / ARC: ${src.highCrclNote}`);
+      if (src.notes) lines.push(`Ghi chú: ${src.notes}`);
+      if (!lines.length) return "";
+      const splitLines = [];
+      lines.forEach((entry) => {
+        String(entry)
+          .split(/\n+/)
+          .map((x) => x.trim())
+          .filter(Boolean)
+          .forEach((x) => splitLines.push(x));
+      });
+      return renderBulletListHtml(splitLines);
+    };
+
     const dosingHtml = (drug.dosingSources || [])
       .map(
         (src) => `
@@ -586,11 +684,7 @@
           </div>
         </div>
         <div class="source-body">
-          ${src.adult ? `<div><strong>Người lớn:</strong> ${escapeHtml(src.adult)}</div>` : ""}
-          ${src.pediatric ? `<div style="margin-top:6px;"><strong>Trẻ em:</strong> ${escapeHtml(src.pediatric)}</div>` : ""}
-          ${src.extendedInfusion ? `<div style="margin-top:6px;"><strong>Truyền kéo dài (PK/PD):</strong> ${escapeHtml(src.extendedInfusion)}</div>` : ""}
-          ${src.highCrclNote ? `<div style="margin-top:6px;"><strong>Lưu ý CrCl cao / ARC:</strong> ${escapeHtml(src.highCrclNote)}</div>` : ""}
-          ${src.notes ? `<div>${escapeHtml(src.notes)}</div>` : ""}
+          ${formatDosingItems(src)}
         </div>
       </div>
     `
@@ -651,48 +745,78 @@
               `
               : ""
           }
-          ${r.note ? `<div style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">Ghi chú: ${escapeHtml(r.note)}</div>` : ""}
+          ${r.note ? `<div style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">${renderBulletListHtml(`Lưu ý chỉnh thận: ${r.note}`)}</div>` : ""}
         </div>
       `;
     } else {
       renalHtml = `
-        <div class="section-block">
-          <h3 class="section-heading">Hiệu chỉnh liều theo chức năng thận</h3>
-          <div style="font-size:13px; color:var(--text-muted);">Chưa có bảng chỉnh liều chi tiết trong nguồn VNACCM 2020 — tham khảo tài liệu hướng dẫn kê đơn của thuốc hoặc IDSA Supplemental Material.</div>
+        <div class="section-block" style="margin-top:10px;">
+          <div style="font-size:12.5px; color:var(--text-muted);">
+            <strong>Chỉnh liều thận:</strong> Không cần chỉnh liều thường quy hoặc chưa có bảng quy chuẩn VNACCM 2020 (đối chiếu tài liệu gốc khi CrCl thấp).
+          </div>
         </div>
       `;
     }
 
-    let clsiHtml = "";
+    let clsiExtraHtml = "";
     if (drug.clsi2026) {
       const c = drug.clsi2026;
-      clsiHtml = `
-        <div class="section-block">
-          <h3 class="section-heading">Điểm gãy nhạy cảm CLSI 2026 (IDSA Table 2)</h3>
-          <div class="table-wrap">
-            <table class="clinical-table">
-              <thead>
-                <tr>
-                  <th>Enterobacterales</th>
-                  <th>P. aeruginosa</th>
-                  <th>CRAB</th>
-                  <th>S. maltophilia</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>${escapeHtml(c.enterobacterales || "--")}</td>
-                  <td>${escapeHtml(c.pseudomonas || "--")}</td>
-                  <td>${escapeHtml(c.crab || "--")}</td>
-                  <td>${escapeHtml(c.s_maltophilia || "--")}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          ${c.notes ? `<div style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">${escapeHtml(c.notes)}</div>` : ""}
+      const clsiInner = `
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>Enterobacterales</th>
+                <th>P. aeruginosa</th>
+                <th>CRAB</th>
+                <th>S. maltophilia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>${escapeHtml(c.enterobacterales || "--")}</td>
+                <td>${escapeHtml(c.pseudomonas || "--")}</td>
+                <td>${escapeHtml(c.crab || "--")}</td>
+                <td>${escapeHtml(c.s_maltophilia || "--")}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+        ${c.notes ? `<div style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">${renderBulletListHtml(c.notes)}</div>` : ""}
       `;
+      clsiExtraHtml = renderExtraDetails("clsi", "🧪 Điểm gãy nhạy cảm CLSI 2026 (IDSA Table 2)", clsiInner);
     }
+
+    const pearlsExtraHtml =
+      drug.clinicalPearls && drug.clinicalPearls.length
+        ? renderExtraDetails(
+            "pearls",
+            `📌 Lưu ý lâm sàng chọn lọc (${drug.clinicalPearls.length} điểm)`,
+            `<div class="pearls-box">${renderBulletListHtml(drug.clinicalPearls)}</div>`
+          )
+        : "";
+
+    const pharmExtraHtml = drug.pharmacology
+      ? renderExtraDetails(
+          "pharm",
+          "🧬 Bản chất dược lý (Cơ chế · PK/PD · ADR kinh điển)",
+          `<div class="pharm-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+              <strong style="font-size:12.5px; text-transform:uppercase; color:var(--esc-navy);">Đặc tính dược lý học</strong>
+              <button type="button" class="btn btn-sm btn-primary" data-open-learn-target="${escapeHtml(drug.pharmacology.targetId || "cell-wall")}">🎓 Xem trên sơ đồ tế bào</button>
+            </div>
+            <div class="pharm-grid">
+              <div class="pharm-kv"><div class="pharm-k">Đích tác động</div><div class="pharm-v">${escapeHtml(drug.pharmacology.targetSite || "—")}</div></div>
+              <div class="pharm-kv"><div class="pharm-k">Tính chất</div><div class="pharm-v">${escapeHtml(drug.pharmacology.actionType || "—")}</div></div>
+              <div class="pharm-kv"><div class="pharm-k">Thông số PK/PD</div><div class="pharm-v">${escapeHtml(drug.pharmacology.pkpd || "—")}</div></div>
+              <div class="pharm-kv"><div class="pharm-k">ADR kinh điển</div><div class="pharm-v">${escapeHtml(drug.pharmacology.keyAdr || "—")}</div></div>
+            </div>
+            <div style="margin-top:8px; font-size:13px; line-height:1.5;">${renderBulletListHtml(`Cơ chế phân tử: ${drug.pharmacology.mechanism || "—"}`)}</div>
+          </div>`
+        )
+      : "";
+
+    const hasExtras = Boolean(pearlsExtraHtml || pharmExtraHtml || clsiExtraHtml);
 
     detailEl.innerHTML = `
       <div class="mobile-back-bar">
@@ -711,47 +835,30 @@
           </div>
         </div>
         <div class="detail-actions">
+          ${hasExtras ? `<button type="button" class="btn btn-sm toggle-extras-btn">${state.showAllExtras ? "⚡ Thu gọn bổ sung" : "📖 Mở hết bổ sung"}</button>` : ""}
           <button type="button" class="btn btn-sm" id="bm-drug-btn">${bookmarked ? "★ Đã lưu" : "☆ Lưu"}</button>
           <button type="button" class="btn btn-sm" id="copy-drug-btn">📋 Sao chép liều</button>
           <button type="button" class="btn btn-sm btn-primary" id="search-drug-ft-btn">🔍 Tìm trong ${DATA.docs.length} tài liệu</button>
         </div>
       </div>
 
-      <div class="esc-key-box"><div class="esc-key-label">Phổ tác dụng &amp; Định vị lâm sàng</div><div>${escapeHtml(drug.spectrum)}</div></div>
-
-      ${
-        drug.pharmacology
-          ? `<div class="section-block">
-              <div class="pharm-box">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-                  <h3 class="section-heading" style="margin:0;">Bản chất dược lý (Cơ chế · PK/PD · ADR kinh điển)</h3>
-                  <button type="button" class="btn btn-sm btn-primary" data-open-learn-target="${escapeHtml(drug.pharmacology.targetId || "cell-wall")}">🎓 Xem trên sơ đồ tế bào</button>
-                </div>
-                <div class="pharm-grid">
-                  <div class="pharm-kv"><div class="pharm-k">Đích tác động</div><div class="pharm-v">${escapeHtml(drug.pharmacology.targetSite || "—")}</div></div>
-                  <div class="pharm-kv"><div class="pharm-k">Tính chất</div><div class="pharm-v">${escapeHtml(drug.pharmacology.actionType || "—")}</div></div>
-                  <div class="pharm-kv"><div class="pharm-k">Thông số PK/PD</div><div class="pharm-v">${escapeHtml(drug.pharmacology.pkpd || "—")}</div></div>
-                  <div class="pharm-kv"><div class="pharm-k">ADR kinh điển</div><div class="pharm-v">${escapeHtml(drug.pharmacology.keyAdr || "—")}</div></div>
-                </div>
-                <div style="margin-top:8px; font-size:13px; line-height:1.5;"><strong>Cơ chế phân tử:</strong> ${escapeHtml(drug.pharmacology.mechanism || "—")}</div>
-              </div>
-            </div>`
-          : ""
-      }
+      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Phổ &amp; Định vị</div><div class="esc-bullets-wrap">${renderBulletListHtml(drug.spectrum)}</div></div>
 
       <div class="section-block">
-        <h3 class="section-heading">Liều dùng đối chiếu theo nguồn</h3>
+        <h3 class="section-heading">Liều dùng chính đối chiếu theo nguồn</h3>
         ${dosingHtml}
       </div>
 
       ${renalHtml}
-      ${clsiHtml}
 
       ${
-        drug.clinicalPearls && drug.clinicalPearls.length
-          ? `<div class="section-block"><h3 class="section-heading">Lưu ý lâm sàng quan trọng · Key Practice Points</h3><div class="pearls-box"><ul>${drug.clinicalPearls
-              .map((p) => `<li>${escapeHtml(p)}</li>`)
-              .join("")}</ul></div></div>`
+        hasExtras
+          ? `
+            <div class="esc-extra-zone-label"><span>Thông tin bổ sung (chọn lọc · Bấm để mở)</span></div>
+            ${pearlsExtraHtml}
+            ${pharmExtraHtml}
+            ${clsiExtraHtml}
+          `
           : ""
       }
     `;
@@ -764,6 +871,9 @@
         scrollPageTopIfMobile();
       });
     }
+    detailEl.querySelectorAll(".toggle-extras-btn").forEach((btn) => {
+      btn.addEventListener("click", toggleAllExtras);
+    });
     detailEl.querySelectorAll("[data-open-learn-target]").forEach((btn) => {
       btn.addEventListener("click", () => openLearnTarget(btn.dataset.openLearnTarget));
     });
@@ -933,6 +1043,24 @@
       .map((id) => DATA.drugs.find((d) => d.id === id))
       .filter(Boolean);
 
+    const allG = item.guidelines || [];
+    const mainG = allG.slice(0, 1);
+    const extraG = allG.slice(1);
+    const renderPathCard = (g) => `
+      <div class="source-card">
+        <div class="source-card-head">
+          <span class="source-title">${escapeHtml(g.source)}</span>
+          <div class="badges-row">
+            ${yearBadgeHtml(g.year)}
+            ${g.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(g.docId)}" data-anchor="${escapeHtml(g.searchAnchor || item.shortName)}">Đọc tài liệu gốc</button>` : ""}
+          </div>
+        </div>
+        <div class="source-body">
+          <ul>${(g.highlights || []).map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>
+        </div>
+      </div>
+    `;
+
     detailEl.innerHTML = `
       <div class="mobile-back-bar">
         <button type="button" class="btn btn-sm" id="back-pathogens-list">← Danh sách vi khuẩn</button>
@@ -945,12 +1073,13 @@
           <p class="detail-subtitle">${escapeHtml(item.gram)} — ${escapeHtml(item.species)}</p>
         </div>
         <div class="detail-actions">
+          <button type="button" class="btn btn-sm toggle-extras-btn">${state.showAllExtras ? "⚡ Thu gọn bổ sung" : "📖 Mở hết bổ sung"}</button>
           <button type="button" class="btn btn-sm" id="bm-path-btn">${bookmarked ? "★ Đã lưu" : "☆ Lưu"}</button>
           <button type="button" class="btn btn-sm btn-primary" id="search-path-ft-btn">🔍 Tìm toàn văn</button>
         </div>
       </div>
 
-      <div class="esc-key-box"><div class="esc-key-label">Điểm cốt lõi lâm sàng · Key Messages</div><div>${escapeHtml(item.summary)}</div></div>
+      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Key Messages</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
 
       ${
         linkedDrugs.length
@@ -964,30 +1093,26 @@
       }
 
       <div class="section-block">
-        <h3 class="section-heading">Đối chiếu khuyến cáo điều trị</h3>
-        ${(item.guidelines || [])
-          .map(
-            (g) => `
-          <div class="source-card">
-            <div class="source-card-head">
-              <span class="source-title">${escapeHtml(g.source)}</span>
-              <div class="badges-row">
-                ${yearBadgeHtml(g.year)}
-                ${g.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(g.docId)}" data-anchor="${escapeHtml(g.searchAnchor || item.shortName)}">Đọc tài liệu gốc</button>` : ""}
-              </div>
-            </div>
-            <div class="source-body">
-              <ul>${(g.highlights || []).map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>
-            </div>
-          </div>
-        `
-          )
-          .join("")}
+        <h3 class="section-heading">Khuyến cáo điều trị chính</h3>
+        ${mainG.map(renderPathCard).join("")}
       </div>
 
       ${
         item.avoidNotes
-          ? `<div class="section-block"><div class="esc-danger-box"><div class="esc-danger-label">⛔ Cảnh báo đề kháng &amp; Kháng sinh cần tránh</div><div>${escapeHtml(item.avoidNotes)}</div></div></div>`
+          ? `<div class="section-block"><div class="esc-danger-box"><div class="esc-danger-label">⛔ Cảnh báo đề kháng &amp; Kháng sinh cần tránh</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.avoidNotes)}</div></div></div>`
+          : ""
+      }
+
+      ${
+        extraG.length
+          ? `
+            <div class="esc-extra-zone-label"><span>Thông tin bổ sung (chọn lọc)</span></div>
+            ${renderExtraDetails(
+              "extra-guidelines",
+              `📚 Đối chiếu thêm tài liệu khác (${extraG.length} nguồn)`,
+              `<div style="margin-top:10px;">${extraG.map(renderPathCard).join("")}</div>`
+            )}
+          `
           : ""
       }
     `;
@@ -1000,6 +1125,9 @@
         scrollPageTopIfMobile();
       });
     }
+    detailEl.querySelectorAll(".toggle-extras-btn").forEach((btn) => {
+      btn.addEventListener("click", toggleAllExtras);
+    });
     detailEl.querySelectorAll("[data-jump-drug]").forEach((btn) => {
       btn.addEventListener("click", () => openDrugById(btn.dataset.jumpDrug));
     });
@@ -1283,12 +1411,24 @@
     const rows = (disease.pedDosing || []).slice();
     const selAge = state.pedAgeGroup;
 
-    const enriched = rows.map((r, idx) => {
+    // Group rows cleanly by severity/tier while preserving distinct group order
+    const hasGroups = rows.some((r) => Boolean(r.group));
+    const groupOrder = [];
+    const groupBuckets = new Map();
+    rows.forEach((r, idx) => {
+      const gKey = r.group || "__ungrouped__";
+      if (!groupBuckets.has(gKey)) {
+        groupOrder.push(gKey);
+        groupBuckets.set(gKey, []);
+      }
       const matchesAge = selAge === "all" || !r.ageScope || r.ageScope.includes(selAge);
-      return { row: r, idx, matchesAge };
+      groupBuckets.get(gKey).push({ row: r, idx, matchesAge });
     });
+
     if (selAge !== "all") {
-      enriched.sort((a, b) => (a.matchesAge === b.matchesAge ? a.idx - b.idx : a.matchesAge ? -1 : 1));
+      groupBuckets.forEach((arr) => {
+        arr.sort((a, b) => (a.matchesAge === b.matchesAge ? a.idx - b.idx : a.matchesAge ? -1 : 1));
+      });
     }
 
     const wNum = parseFloat(String(state.pedWeightKg || "").replace(",", "."));
@@ -1315,98 +1455,110 @@
       `;
     };
 
-    const tableRowsHtml = enriched
-      .map(({ row: r, matchesAge }) => {
-        const calc = computePedDose(r, state.pedWeightKg);
-        const prio = getEscPriorityLevel(r.line);
-        const rowCls = [selAge === "all" ? "" : matchesAge ? "ped-row-match" : "ped-row-other", `esc-row-${prio}`]
-          .filter(Boolean)
-          .join(" ");
-        const basisUnit = r.basis === "per_dose" ? "mg/kg/lần" : "mg/kg/ngày";
-        const mgKgLabel = r.mgPerKgMin === r.mgPerKgMax ? `${r.mgPerKgMin}` : `${r.mgPerKgMin}–${r.mgPerKgMax}`;
-        const maxInfo = [];
-        if (r.maxSingleDoseMg) maxInfo.push(`Max ${formatPedNum(r.maxSingleDoseMg, false)} mg/lần`);
-        if (r.maxDailyDoseMg) maxInfo.push(`Max ${formatPedNum(r.maxDailyDoseMg, false)} mg/ngày`);
+    const renderTableRow = ({ row: r, matchesAge }) => {
+      const calc = computePedDose(r, state.pedWeightKg);
+      const prio = getEscPriorityLevel(r.line);
+      const rowCls = [selAge === "all" ? "" : matchesAge ? "ped-row-match" : "ped-row-other", `esc-row-${prio}`]
+        .filter(Boolean)
+        .join(" ");
+      const basisUnit = r.basis === "per_dose" ? "mg/kg/lần" : "mg/kg/ngày";
+      const mgKgLabel = r.mgPerKgMin === r.mgPerKgMax ? `${r.mgPerKgMin}` : `${r.mgPerKgMin}–${r.mgPerKgMax}`;
+      const maxInfo = [];
+      if (r.maxSingleDoseMg) maxInfo.push(`Max ${formatPedNum(r.maxSingleDoseMg, false)} mg/lần`);
+      if (r.maxDailyDoseMg) maxInfo.push(`Max ${formatPedNum(r.maxDailyDoseMg, false)} mg/ngày`);
 
-        const calcCell = calc
-          ? `<div class="ped-calc-result">
-              <div class="ped-calc-main">${escapeHtml(calc.singleText)}</div>
-              <div style="font-size:12px;">Tổng ngày: <strong>${escapeHtml(calc.dailyText)}</strong></div>
-              ${calc.isCapped ? '<span class="ped-cap-badge">Đã chặn trần liều người lớn</span>' : ""}
-              ${buildSiroSelect(r, calc)}
-            </div>`
-          : `<span style="font-size:12px; color:var(--text-muted);">Chưa nhập cân nặng</span>`;
+      const calcCell = calc
+        ? `<div class="ped-calc-result">
+            <div class="ped-calc-main">${escapeHtml(calc.singleText)}</div>
+            <div style="font-size:12px;">Tổng ngày: <strong>${escapeHtml(calc.dailyText)}</strong></div>
+            ${calc.isCapped ? '<span class="ped-cap-badge">Đã chặn trần liều người lớn</span>' : ""}
+            ${buildSiroSelect(r, calc)}
+          </div>`
+        : `<span style="font-size:12px; color:var(--text-muted);">Chưa nhập cân nặng</span>`;
 
-        return `
-          <tr class="${rowCls}">
-            <td>
-              <div style="font-weight:700;">
-                <button type="button" class="drug-chip-btn" style="padding:3px 9px; font-size:12px;" data-jump-drug="${escapeHtml(r.drugId)}">${escapeHtml(r.drugName)} ↗</button>
-              </div>
-              <div class="badges-row" style="margin-top:5px;">
-                <span class="badge badge-esc-${prio}">${escapeHtml(r.line)}</span>
-                <span class="badge badge-neutral">${escapeHtml(r.route)}</span>
-                ${selAge !== "all" && matchesAge ? '<span class="badge badge-new">Phù hợp tuổi</span>' : ""}
-              </div>
-              ${r.ageLabel ? `<div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">Tuổi: ${escapeHtml(r.ageLabel)}</div>` : ""}
-            </td>
-            <td>
-              <div><strong>${escapeHtml(mgKgLabel)} ${basisUnit}</strong></div>
-              <div style="font-size:12px; color:var(--text-secondary);">${escapeHtml(r.intervalLabel)}</div>
-              <div style="font-size:12px; color:var(--text-muted);">Thời gian: ${escapeHtml(r.duration)}</div>
-              ${maxInfo.length ? `<div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${escapeHtml(maxInfo.join(" · "))}</div>` : ""}
-              ${r.componentNote ? `<div style="font-size:11.5px; color:var(--accent); margin-top:3px;">${escapeHtml(r.componentNote)}</div>` : ""}
-            </td>
-            <td>${calcCell}</td>
-            <td style="font-size:12.5px; line-height:1.45;">${escapeHtml(r.note || "—")}</td>
-          </tr>
-        `;
+      return `
+        <tr class="${rowCls}">
+          <td>
+            <div style="font-weight:700;">
+              <button type="button" class="drug-chip-btn" style="padding:3px 9px; font-size:12px;" data-jump-drug="${escapeHtml(r.drugId)}">${escapeHtml(r.drugName)} ↗</button>
+            </div>
+            <div class="badges-row" style="margin-top:5px;">
+              <span class="badge badge-esc-${prio}">${escapeHtml(r.line)}</span>
+              <span class="badge badge-neutral">${escapeHtml(r.route)}</span>
+              ${selAge !== "all" && matchesAge ? '<span class="badge badge-new">Phù hợp tuổi</span>' : ""}
+            </div>
+            ${r.ageLabel ? `<div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">Tuổi: ${escapeHtml(r.ageLabel)}</div>` : ""}
+          </td>
+          <td>
+            <div><strong>${escapeHtml(mgKgLabel)} ${basisUnit}</strong></div>
+            <div style="font-size:12px; color:var(--text-secondary);">${escapeHtml(r.intervalLabel)}</div>
+            <div style="font-size:12px; color:var(--text-muted);">Thời gian: ${escapeHtml(r.duration)}</div>
+            ${maxInfo.length ? `<div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${escapeHtml(maxInfo.join(" · "))}</div>` : ""}
+            ${r.componentNote ? `<div style="font-size:11.5px; color:var(--accent); margin-top:3px;">${escapeHtml(r.componentNote)}</div>` : ""}
+          </td>
+          <td>${calcCell}</td>
+          <td style="font-size:12.5px; line-height:1.45;">${r.note ? renderBulletListHtml(r.note) : "—"}</td>
+        </tr>
+      `;
+    };
+
+    const renderMobileCard = ({ row: r, matchesAge }) => {
+      const calc = computePedDose(r, state.pedWeightKg);
+      const prio = getEscPriorityLevel(r.line);
+      const cardCls = `ped-dose-card esc-card-${prio}${selAge === "all" ? "" : matchesAge ? " age-match" : " age-other"}`;
+      const basisUnit = r.basis === "per_dose" ? "mg/kg/lần" : "mg/kg/ngày";
+      const mgKgLabel = r.mgPerKgMin === r.mgPerKgMax ? `${r.mgPerKgMin}` : `${r.mgPerKgMin}–${r.mgPerKgMax}`;
+      const maxInfo = [];
+      if (r.maxSingleDoseMg) maxInfo.push(`Max ${formatPedNum(r.maxSingleDoseMg, false)} mg/lần`);
+      if (r.maxDailyDoseMg) maxInfo.push(`Max ${formatPedNum(r.maxDailyDoseMg, false)} mg/ngày`);
+
+      return `
+        <div class="${cardCls}">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="drug-chip-btn" style="padding:4px 10px; font-size:12.5px;" data-jump-drug="${escapeHtml(r.drugId)}">${escapeHtml(r.drugName)} ↗</button>
+            <div class="badges-row">
+              <span class="badge badge-esc-${prio}">${escapeHtml(r.line)}</span>
+              <span class="badge badge-neutral">${escapeHtml(r.route)}</span>
+              ${selAge !== "all" && matchesAge ? '<span class="badge badge-new">Phù hợp tuổi</span>' : ""}
+            </div>
+          </div>
+          <div style="font-size:12.5px;">
+            <strong>Liều chuẩn:</strong> ${escapeHtml(mgKgLabel)} ${basisUnit} · ${escapeHtml(r.intervalLabel)} · <strong>${escapeHtml(r.duration)}</strong>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted);">
+            Nhóm tuổi: ${escapeHtml(r.ageLabel)}${maxInfo.length ? ` · ${escapeHtml(maxInfo.join(" · "))}` : ""}
+          </div>
+          ${r.componentNote ? `<div style="font-size:12px; color:var(--accent);">${escapeHtml(r.componentNote)}</div>` : ""}
+          ${
+            calc
+              ? `<div class="ped-calc-result">
+                  <div>
+                    <span class="ped-calc-main">${escapeHtml(calc.singleText)}</span>
+                    <span style="font-size:12px;"> (${escapeHtml(calc.dailyText)})</span>
+                    ${calc.isCapped ? '<span class="ped-cap-badge">Đã chặn trần liều người lớn</span>' : ""}
+                  </div>
+                  ${buildSiroSelect(r, calc)}
+                </div>`
+              : ""
+          }
+          ${r.note ? `<div style="font-size:12.5px; color:var(--text-secondary); line-height:1.45;">${renderBulletListHtml(r.note)}</div>` : ""}
+        </div>
+      `;
+    };
+
+    const tableRowsHtml = groupOrder
+      .map((gKey) => {
+        const itemsHtml = groupBuckets.get(gKey).map(renderTableRow).join("");
+        if (!hasGroups || gKey === "__ungrouped__") return itemsHtml;
+        return `<tr class="ped-group-row"><td colspan="4">${escapeHtml(gKey)}</td></tr>${itemsHtml}`;
       })
       .join("");
 
-    const cardsHtml = enriched
-      .map(({ row: r, matchesAge }) => {
-        const calc = computePedDose(r, state.pedWeightKg);
-        const prio = getEscPriorityLevel(r.line);
-        const cardCls = `ped-dose-card esc-card-${prio}${selAge === "all" ? "" : matchesAge ? " age-match" : " age-other"}`;
-        const basisUnit = r.basis === "per_dose" ? "mg/kg/lần" : "mg/kg/ngày";
-        const mgKgLabel = r.mgPerKgMin === r.mgPerKgMax ? `${r.mgPerKgMin}` : `${r.mgPerKgMin}–${r.mgPerKgMax}`;
-        const maxInfo = [];
-        if (r.maxSingleDoseMg) maxInfo.push(`Max ${formatPedNum(r.maxSingleDoseMg, false)} mg/lần`);
-        if (r.maxDailyDoseMg) maxInfo.push(`Max ${formatPedNum(r.maxDailyDoseMg, false)} mg/ngày`);
-
-        return `
-          <div class="${cardCls}">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="drug-chip-btn" style="padding:4px 10px; font-size:12.5px;" data-jump-drug="${escapeHtml(r.drugId)}">${escapeHtml(r.drugName)} ↗</button>
-              <div class="badges-row">
-                <span class="badge badge-esc-${prio}">${escapeHtml(r.line)}</span>
-                <span class="badge badge-neutral">${escapeHtml(r.route)}</span>
-                ${selAge !== "all" && matchesAge ? '<span class="badge badge-new">Phù hợp tuổi</span>' : ""}
-              </div>
-            </div>
-            <div style="font-size:12.5px;">
-              <strong>Liều chuẩn:</strong> ${escapeHtml(mgKgLabel)} ${basisUnit} · ${escapeHtml(r.intervalLabel)} · <strong>${escapeHtml(r.duration)}</strong>
-            </div>
-            <div style="font-size:12px; color:var(--text-muted);">
-              Nhóm tuổi: ${escapeHtml(r.ageLabel)}${maxInfo.length ? ` · ${escapeHtml(maxInfo.join(" · "))}` : ""}
-            </div>
-            ${r.componentNote ? `<div style="font-size:12px; color:var(--accent);">${escapeHtml(r.componentNote)}</div>` : ""}
-            ${
-              calc
-                ? `<div class="ped-calc-result">
-                    <div>
-                      <span class="ped-calc-main">${escapeHtml(calc.singleText)}</span>
-                      <span style="font-size:12px;"> (${escapeHtml(calc.dailyText)})</span>
-                      ${calc.isCapped ? '<span class="ped-cap-badge">Đã chặn trần liều người lớn</span>' : ""}
-                    </div>
-                    ${buildSiroSelect(r, calc)}
-                  </div>`
-                : ""
-            }
-            ${r.note ? `<div style="font-size:12.5px; color:var(--text-secondary); line-height:1.45;">${escapeHtml(r.note)}</div>` : ""}
-          </div>
-        `;
+    const cardsHtml = groupOrder
+      .map((gKey) => {
+        const itemsHtml = groupBuckets.get(gKey).map(renderMobileCard).join("");
+        if (!hasGroups || gKey === "__ungrouped__") return itemsHtml;
+        return `<div class="ped-group-header">${escapeHtml(gKey)}</div>${itemsHtml}`;
       })
       .join("");
 
@@ -1475,6 +1627,26 @@
     const linkedDrugs = (item.drugLinks || [])
       .map((id) => DATA.drugs.find((d) => d.id === id))
       .filter(Boolean);
+    const primaryDocGuideline = (item.guidelines || []).find((g) => g.docId);
+
+    const guidelinesListHtml = (item.guidelines || [])
+      .map(
+        (g) => `
+          <div class="source-card" style="margin-top:10px; margin-bottom:0;">
+            <div class="source-card-head">
+              <span class="source-title">${escapeHtml(g.source)}</span>
+              <div class="badges-row">
+                ${yearBadgeHtml(g.year)}
+                ${g.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(g.docId)}" data-anchor="${escapeHtml(g.searchAnchor || item.shortName)}">Đọc tài liệu gốc</button>` : ""}
+              </div>
+            </div>
+            <div class="source-body">
+              <ul>${(g.regimens || []).map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
+            </div>
+          </div>
+        `
+      )
+      .join("");
 
     detailEl.innerHTML = `
       <div class="mobile-back-bar">
@@ -1488,12 +1660,14 @@
           <p class="detail-subtitle">Nhi khoa · ${escapeHtml(item.category)} · ${escapeHtml(item.setting)}</p>
         </div>
         <div class="detail-actions">
+          ${primaryDocGuideline ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(primaryDocGuideline.docId)}" data-anchor="${escapeHtml(primaryDocGuideline.searchAnchor || item.shortName)}">📖 Tài liệu gốc</button>` : ""}
+          <button type="button" class="btn btn-sm toggle-extras-btn">${state.showAllExtras ? "⚡ Thu gọn bổ sung" : "📖 Mở hết bổ sung"}</button>
           <button type="button" class="btn btn-sm" id="bm-ped-btn">${bookmarked ? "★ Đã lưu" : "☆ Lưu"}</button>
           <button type="button" class="btn btn-sm btn-primary" id="search-ped-ft-btn">🔍 Tìm toàn văn</button>
         </div>
       </div>
 
-      <div class="esc-key-box"><div class="esc-key-label">Điểm cốt lõi Nhi khoa · Key Messages</div><div>${escapeHtml(item.summary)}</div></div>
+      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Key Messages</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
 
       ${
         item.redFlags && item.redFlags.length
@@ -1506,40 +1680,44 @@
           : ""
       }
 
-      ${renderPedDoseRegimenBlock(item)}
-
       ${
-        linkedDrugs.length
-          ? `<div class="section-block"><h3 class="section-heading">Kháng sinh liên quan (bấm xem dược lý &amp; chi tiết)</h3><div class="badges-row">${linkedDrugs
-              .map(
-                (d) =>
-                  `<button type="button" class="drug-chip-btn" data-jump-drug="${escapeHtml(d.id)}">${escapeHtml(d.name)}</button>`
-              )
-              .join("")}</div></div>`
+        item.relatedPedLink
+          ? `<div class="ped-crosslink-bar">
+              <button type="button" class="btn ped-crosslink-btn" data-jump-ped="${escapeHtml(item.relatedPedLink.id)}">
+                <span>${escapeHtml(item.relatedPedLink.label)}</span>
+              </button>
+            </div>`
           : ""
       }
 
-      <div class="section-block">
-        <h3 class="section-heading">Tóm tắt theo từng tài liệu hướng dẫn</h3>
-        ${(item.guidelines || [])
-          .map(
-            (g) => `
-          <div class="source-card">
-            <div class="source-card-head">
-              <span class="source-title">${escapeHtml(g.source)}</span>
-              <div class="badges-row">
-                ${yearBadgeHtml(g.year)}
-                ${g.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(g.docId)}" data-anchor="${escapeHtml(g.searchAnchor || item.shortName)}">Đọc tài liệu gốc</button>` : ""}
-              </div>
-            </div>
-            <div class="source-body">
-              <ul>${(g.regimens || []).map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
-            </div>
-          </div>
-        `
-          )
-          .join("")}
-      </div>
+      ${renderPedDoseRegimenBlock(item)}
+
+      <div class="esc-extra-zone-label"><span>Thông tin bổ sung (chọn lọc)</span></div>
+
+      ${
+        (item.guidelines || []).length
+          ? renderExtraDetails(
+              "guidelines",
+              `📚 Đối chiếu chi tiết theo từng tài liệu (${item.guidelines.length} nguồn)`,
+              guidelinesListHtml
+            )
+          : ""
+      }
+
+      ${
+        linkedDrugs.length
+          ? renderExtraDetails(
+              "drugs",
+              `💊 Kháng sinh liên quan (${linkedDrugs.length} thuốc · bấm xem dược lý & chỉnh thận)`,
+              `<div class="badges-row" style="margin-top:10px;">${linkedDrugs
+                .map(
+                  (d) =>
+                    `<button type="button" class="drug-chip-btn" data-jump-drug="${escapeHtml(d.id)}">${escapeHtml(d.name)}</button>`
+                )
+                .join("")}</div>`
+            )
+          : ""
+      }
     `;
 
     const backBtn = document.getElementById("back-syndromes-list");
@@ -1552,6 +1730,12 @@
         scrollPageTopIfMobile();
       });
     }
+    detailEl.querySelectorAll(".toggle-extras-btn").forEach((btn) => {
+      btn.addEventListener("click", toggleAllExtras);
+    });
+    detailEl.querySelectorAll("[data-jump-ped]").forEach((btn) => {
+      btn.addEventListener("click", () => openPedDiseaseById(btn.dataset.jumpPed));
+    });
     detailEl.querySelectorAll("[data-jump-drug]").forEach((btn) => {
       btn.addEventListener("click", () => openDrugById(btn.dataset.jumpDrug));
     });
@@ -1635,6 +1819,31 @@
       .map((id) => DATA.drugs.find((d) => d.id === id))
       .filter(Boolean);
 
+    const allG = item.guidelines || [];
+    const primaryG = allG.filter((g) => (g.year || 0) >= 2020);
+    const mainGuidelines = primaryG.length ? primaryG : allG.slice(0, 1);
+    const secondaryGuidelines = allG.filter((g) => !mainGuidelines.includes(g));
+
+    const renderSynGuidelineCard = (g) => `
+      <div class="source-card">
+        <div class="source-card-head">
+          <span class="source-title">${escapeHtml(g.source)}</span>
+          <div class="badges-row">
+            ${yearBadgeHtml(g.year)}
+            ${g.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(g.docId)}" data-anchor="${escapeHtml(g.searchAnchor || item.shortName)}">Đọc tài liệu gốc</button>` : ""}
+          </div>
+        </div>
+        ${
+          g.outdatedWarning
+            ? `<div class="outdated-banner">⚠️ <strong>Lưu ý niên đại (${g.year}):</strong> ${escapeHtml(g.outdatedNote || "Tài liệu ban hành đã lâu, cần đối chiếu bản cập nhật mới hơn ở trên và kháng sinh đồ hiện hành.")}</div>`
+            : ""
+        }
+        <div class="source-body">
+          <ul>${(g.regimens || []).map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
+        </div>
+      </div>
+    `;
+
     detailEl.innerHTML = `
       <div class="mobile-back-bar">
         <button type="button" class="btn btn-sm" id="back-syndromes-list">← Danh sách bệnh lý</button>
@@ -1647,12 +1856,13 @@
           <p class="detail-subtitle">Nhóm bệnh lý: ${escapeHtml(item.category)}</p>
         </div>
         <div class="detail-actions">
+          <button type="button" class="btn btn-sm toggle-extras-btn">${state.showAllExtras ? "⚡ Thu gọn bổ sung" : "📖 Mở hết bổ sung"}</button>
           <button type="button" class="btn btn-sm" id="bm-syn-btn">${bookmarked ? "★ Đã lưu" : "☆ Lưu"}</button>
           <button type="button" class="btn btn-sm btn-primary" id="search-syn-ft-btn">🔍 Tìm toàn văn</button>
         </div>
       </div>
 
-      <div class="esc-key-box"><div class="esc-key-label">Điểm cốt lõi lâm sàng · Key Messages</div><div>${escapeHtml(item.summary)}</div></div>
+      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Key Messages</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
 
       ${
         linkedDrugs.length
@@ -1666,31 +1876,22 @@
       }
 
       <div class="section-block">
-        <h3 class="section-heading">Phác đồ theo từng tài liệu (mới nhất ở trên)</h3>
-        ${(item.guidelines || [])
-          .map(
-            (g) => `
-          <div class="source-card">
-            <div class="source-card-head">
-              <span class="source-title">${escapeHtml(g.source)}</span>
-              <div class="badges-row">
-                ${yearBadgeHtml(g.year)}
-                ${g.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(g.docId)}" data-anchor="${escapeHtml(g.searchAnchor || item.shortName)}">Đọc tài liệu gốc</button>` : ""}
-              </div>
-            </div>
-            ${
-              g.outdatedWarning
-                ? `<div class="outdated-banner">⚠️ <strong>Lưu ý niên đại (${g.year}):</strong> ${escapeHtml(g.outdatedNote || "Tài liệu ban hành đã lâu, cần đối chiếu bản cập nhật mới hơn ở trên và kháng sinh đồ hiện hành.")}</div>`
-                : ""
-            }
-            <div class="source-body">
-              <ul>${(g.regimens || []).map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
-            </div>
-          </div>
-        `
-          )
-          .join("")}
+        <h3 class="section-heading">Phác đồ trọng tâm hiện hành</h3>
+        ${mainGuidelines.map(renderSynGuidelineCard).join("")}
       </div>
+
+      ${
+        secondaryGuidelines.length
+          ? `
+            <div class="esc-extra-zone-label"><span>Thông tin bổ sung (chọn lọc)</span></div>
+            ${renderExtraDetails(
+              "old-guidelines",
+              `📚 Tài liệu tham khảo bổ sung / niên đại cũ hơn (${secondaryGuidelines.length} nguồn)`,
+              `<div style="margin-top:10px;">${secondaryGuidelines.map(renderSynGuidelineCard).join("")}</div>`
+            )}
+          `
+          : ""
+      }
     `;
 
     const backBtn = document.getElementById("back-syndromes-list");
@@ -1701,6 +1902,9 @@
         scrollPageTopIfMobile();
       });
     }
+    detailEl.querySelectorAll(".toggle-extras-btn").forEach((btn) => {
+      btn.addEventListener("click", toggleAllExtras);
+    });
     detailEl.querySelectorAll("[data-jump-drug]").forEach((btn) => {
       btn.addEventListener("click", () => openDrugById(btn.dataset.jumpDrug));
     });
@@ -2243,19 +2447,33 @@
 
     const exp = expandQuery(q, true);
     const matchObj = (hay) => exp.concepts.every((alts) => alts.some((a) => hay.includes(a)));
+    const rankExact = (items, toText) => {
+      if (!exp.normQ) return items;
+      return items.slice().sort((a, b) => {
+        const ha = normalizeText(toText(a)).includes(exp.normQ) ? 0 : 1;
+        const hb = normalizeText(toText(b)).includes(exp.normQ) ? 0 : 1;
+        return ha - hb;
+      });
+    };
 
-    const topDrugs = DATA.drugs
-      .filter((d) => matchObj(normalizeText(`${d.name} ${d.vnName} ${d.group} ${d.spectrum}`)))
-      .slice(0, 5);
-    const topPath = DATA.pathogens
-      .filter((p) => matchObj(normalizeText(`${p.name} ${p.shortName} ${p.species}`)))
-      .slice(0, 4);
-    const topSyn = DATA.syndromes
-      .filter((s) => matchObj(normalizeText(`${s.name} ${s.shortName} ${s.category}`)))
-      .slice(0, 4);
-    const topPed = ((DATA.pediatrics && DATA.pediatrics.diseases) || [])
-      .filter((p) => matchObj(normalizeText(`${p.name} ${p.shortName} ${p.category} ${p.summary}`)))
-      .slice(0, 5);
+    const topDrugs = rankExact(
+      DATA.drugs.filter((d) => matchObj(normalizeText(`${d.name} ${d.vnName} ${d.group} ${d.spectrum}`))),
+      (d) => `${d.name} ${d.vnName}`
+    ).slice(0, 5);
+    const topPath = rankExact(
+      DATA.pathogens.filter((p) => matchObj(normalizeText(`${p.name} ${p.shortName} ${p.species}`))),
+      (p) => `${p.name} ${p.shortName}`
+    ).slice(0, 4);
+    const topSyn = rankExact(
+      DATA.syndromes.filter((s) => matchObj(normalizeText(`${s.name} ${s.shortName} ${s.category}`))),
+      (s) => `${s.name} ${s.shortName}`
+    ).slice(0, 4);
+    const topPed = rankExact(
+      ((DATA.pediatrics && DATA.pediatrics.diseases) || []).filter((p) =>
+        matchObj(normalizeText(`${p.name} ${p.shortName} ${p.category} ${p.summary}`))
+      ),
+      (p) => `${p.name} ${p.shortName}`
+    ).slice(0, 5);
 
     let html = "";
     if (topDrugs.length) {

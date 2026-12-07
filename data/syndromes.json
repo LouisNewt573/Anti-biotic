@@ -1,10 +1,10 @@
 [
   {
     "id": "pneumonia",
-    "name": "Viêm phổi (CAP / HAP / VAP)",
+    "name": "Viêm phổi người lớn (CAP / HAP / VAP)",
     "shortName": "Viêm phổi",
     "category": "Hô hấp dưới (L-RTI)",
-    "summary": "Điều trị theo phân tầng nguy cơ nhiễm vi khuẩn đa kháng (VNACCM Nhóm 1–3), kết hợp đánh giá độ nặng (CURB-65, qSOFA) và dữ liệu vi sinh tại khoa phòng.",
+    "summary": "Điều trị theo phân tầng nguy cơ đa kháng (VNACCM Nhóm 1–3), đánh giá độ nặng (CURB-65, qSOFA) và kháng sinh đồ tại khoa.\nCAP ngoại trú/tầng thường: Amox-clav hoặc Cephalosporin 2–3 ± Macrolide/Doxycycline (lưu ý tỷ lệ phế cầu kháng Macrolide cao).\nHAP/VAP đa kháng (IDSA 2026): DTR-PA ưu tiên Ceftolozane-tazobactam; CRAB ưu tiên Sulbactam-durlobactam + Carbapenem (tránh Daptomycin).",
     "drugLinks": [
       "amoxicillin-clavulanate",
       "cefuroxime",
@@ -35,17 +35,6 @@
           "DTR P. aeruginosa viêm phổi: Ưu tiên Ceftolozane-tazobactam 3 g IV mỗi 8h (truyền 3h); lựa chọn khác: Ceftazidime-avibactam 2,5 g/8h hoặc Imipenem-relebactam 1,25 g/6h.",
           "CRAB viêm phổi xâm lấn: Ưu tiên Sulbactam-durlobactam 2 g/6h + Meropenem/Imipenem (hoặc bắc cầu bằng Ampicillin-sulbactam 9 g sulbactam/ngày + Cefiderocol/Minocycline/Polymyxin B).",
           "Không khuyến cáo sử dụng kháng sinh khí dung thường quy nếu đã có kháng sinh đường toàn thân còn nhạy."
-        ]
-      },
-      {
-        "source": "WHO Children Update (Viêm phổi trẻ 2 tháng–9 tuổi)",
-        "year": 2024,
-        "outdatedWarning": false,
-        "docId": "WHO_AWaRe_Update_Children_2024",
-        "searchAnchor": "Table 3. Pneumonia",
-        "regimens": [
-          "Trẻ 2–59 tháng thở nhanh (không rút lõm lồng ngực, không dấu hiệu nguy hiểm): Amoxicillin 40 mg/kg PO mỗi 12 giờ trong 3 ngày (vùng HIV thấp) hoặc 5 ngày (vùng HIV cao).",
-          "Trẻ 2–59 tháng có rút lõm lồng ngực (không dấu hiệu nguy hiểm): Amoxicillin 40 mg/kg PO mỗi 12 giờ trong 5 ngày kèm theo dõi sát."
         ]
       },
       {
@@ -90,7 +79,7 @@
     "name": "Nhiễm khuẩn đường tiết niệu (uUTI / cUTI)",
     "shortName": "Nhiễm khuẩn tiết niệu",
     "category": "Tiết niệu",
-    "summary": "IDSA 2026 đồng bộ định nghĩa theo IDSA cUTI 2025: uUTI là nhiễm khuẩn khu trú tại bàng quang ở người không sốt; cUTI là nhiễm khuẩn vượt ra ngoài bàng quang (viêm thận bể thận, sốt, nhiễm khuẩn huyết đường niệu, liên quan thông tiểu, viêm tuyến tiền liệt).",
+    "summary": "Phân biệt uUTI (bàng quang, không sốt) vs cUTI (viêm thận bể thận, sốt, sepsis, liên quan sonde tiểu, nam giới).\nuUTI do ESBL-E: Ưu tiên Nitrofurantoin, TMP-SMX, Pivmecillinam, Gepotidacin, Sulopenem hoặc Fosfomycin uống (chỉ E. coli); tránh Amox-clav.\ncUTI do CRE / DTR-PA: Hạ bậc xuống Ciprofloxacin/Levofloxacin/TMP-SMX nếu còn nhạy, hoặc dùng BL-BLI mới / Aminoglycoside 1 lần/ngày.",
     "drugLinks": [
       "nitrofurantoin",
       "tmp-smx",
@@ -154,7 +143,7 @@
     "name": "Nhiễm khuẩn huyết & Sốc nhiễm khuẩn (BSI / Sepsis)",
     "shortName": "Nhiễm khuẩn huyết",
     "category": "Toàn thân / ICU",
-    "summary": "Cấp cứu nội khoa tối khẩn cấp: cấy máu 2 mẫu trước khi dùng thuốc nhưng PHẢI truyền kháng sinh tĩnh mạch ngay trong giờ đầu tiên khi nghi sốc nhiễm khuẩn, kết hợp kiểm soát ổ nhiễm và xuống thang sau 48–72h.",
+    "summary": "Cấp cứu giờ vàng: Lấy 2 mẫu cấy máu và truyền kháng sinh tĩnh mạch đầy đủ liều tải trong 1 giờ đầu khi sốc nhiễm khuẩn.\nESBL-E BSI: Ưu tiên Meropenem/Imipenem (khi nặng/giảm albumin); xuống thang uống Cipro/Levo/TMP-SMX khi ổn định.\nCRE / CRAB / MRSA: Chọn thuốc theo kiểu gen (KPC/NDM/OXA-48); TUYỆT ĐỐI tránh Tigecycline/Eravacycline đơn trị cho nhiễm khuẩn huyết.",
     "drugLinks": [
       "meropenem",
       "imipenem-cilastatin",
@@ -217,7 +206,7 @@
     "name": "Nhiễm khuẩn ổ bụng (IAI) & Dịch báng (SBP)",
     "shortName": "Nhiễm khuẩn ổ bụng",
     "category": "Tiêu hóa / Ổ bụng",
-    "summary": "Bao gồm viêm phúc mạc tiên phát (SBP trên bệnh nhân xơ gan cổ trướng), viêm phúc mạc thứ phát/thì ba, nhiễm khuẩn đường mật và áp xe ổ bụng — kiểm soát ổ nhiễm ngoại khoa/dẫn lưu là yếu tố sống còn.",
+    "summary": "Kiểm soát ổ nhiễm ngoại khoa / dẫn lưu dịch ổ bụng là yếu tố sống còn song song với kháng sinh.\nCộng đồng (Nhóm 1–2): BL/BLI hoặc C3G + Metronidazole; vùng ESBL ≥20% hoặc tái phát cân nhắc Ertapenem đơn trị.\nHậu phẫu / Thì ba / ICU (Nhóm 3): Meropenem/Imipenem/Pip-tazo; CRE ổ bụng (không kèm BSI) có thể dùng Tigecycline liều cao hoặc Eravacycline.",
     "drugLinks": [
       "cefotaxime",
       "ceftriaxone",
@@ -274,7 +263,7 @@
     "name": "Nhiễm khuẩn da & mô mềm (SSTI)",
     "shortName": "Da & Mô mềm",
     "category": "Da – Mô mềm",
-    "summary": "Tác nhân phổ biến là liên cầu nhóm A/B và tụ cầu vàng (MSSA/MRSA); ở bệnh nhân đái tháo đường, chấn thương bẩn hoặc bệnh viện cần lưu ý Gram âm, kỵ khí và Burkholderia pseudomallei (Whitmore).",
+    "summary": "Tác nhân phổ biến: Liên cầu nhóm A/B và S. aureus (MSSA/MRSA); đái tháo đường/vết thương bẩn lưu ý thêm Gram âm, kỵ khí và Whitmore.\nViêm mô bào không mủ / MSSA: Cefazolin hoặc Oxacillin; nghi MRSA dùng Vancomycin, Teicoplanin, Linezolid hoặc Daptomycin.\nViêm cân cơ hoại tử / Whitmore: Cắt lọc ngoại khoa khẩn + Meropenem/Pip-tazo + Clindamycin/Vancomycin (Whitmore: Ceftazidime hoặc Meropenem).",
     "drugLinks": [
       "cefazolin",
       "cefuroxime",
@@ -319,7 +308,7 @@
     "name": "Viêm màng não nhiễm khuẩn cấp (Meningitis)",
     "shortName": "Viêm màng não",
     "category": "Thần kinh trung ương",
-    "summary": "Cấp cứu tối khẩn cấp — truyền kháng sinh đường tĩnh mạch càng sớm càng tốt (lý tưởng trong vòng 1 giờ). WHO 2025 cập nhật nhiều thay đổi quan trọng về ngưỡng tuổi Listeria (>60 tuổi), vai trò Vancomycin và rút ngắn thời gian điều trị khi hồi phục.",
+    "summary": "Cấp cứu tối khẩn — truyền kháng sinh tĩnh mạch liều màng não trong vòng 1 giờ đầu (Ceftriaxone 2 g q12h hoặc Cefotaxime 2 g q4–6h).\nCập nhật WHO 04/2025: Nâng mốc nguy cơ Listeria lên >60 tuổi hoặc suy giảm miễn dịch (thêm Ampicillin); thêm Vancomycin vùng kháng C3G.\nRút ngắn thời gian điều trị kinh nghiệm (khi hồi phục tốt, không rõ căn nguyên, ngoài vụ dịch) từ 10 xuống 7 ngày.",
     "drugLinks": [
       "ceftriaxone",
       "cefotaxime",
@@ -366,7 +355,7 @@
     "name": "Nhiễm khuẩn lây truyền qua đường tình dục (STI)",
     "shortName": "Bệnh lây truyền (STI)",
     "category": "Da liễu / Sản phụ khoa",
-    "summary": "WHO tháng 7/2024 cập nhật phác đồ mới đối phó tình trạng gia tăng MIC kháng thuốc của lậu cầu (nâng liều Ceftriaxone lên 1 g IM đơn trị) và ưu tiên Doxycycline 7 ngày cho Chlamydia.",
+    "summary": "Bệnh lậu (WHO 07/2024): Nâng liều Ceftriaxone lên 1 g IM liều duy nhất (đơn trị) do gia tăng MIC kháng thuốc.\nChlamydia: Đầu tay Doxycycline 100 mg mỗi 12h x 7 ngày (thai kỳ/cho con bú: Azithromycin 1 g liều đơn).\nGiang mai thai kỳ: Benzathine penicillin G 2,4 triệu đv IM; Trichomonas: Metronidazole 400–500 mg q12h x 7 ngày.",
     "drugLinks": [
       "ceftriaxone",
       "azithromycin",

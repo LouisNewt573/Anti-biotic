@@ -161,6 +161,10 @@
         {
           "label": "Pivmecillinam",
           "drugId": "pivmecillinam"
+        },
+        {
+          "label": "Ticarcillin-clavulanate (Kháng Ps)",
+          "drugId": "ticarcillin-clavulanate"
         }
       ]
     },
@@ -210,7 +214,7 @@
         },
         {
           "label": "Ceftaroline (TH5 phủ MRSA - Kinh điển)",
-          "drugId": null
+          "drugId": "ceftaroline"
         },
         {
           "label": "Ceftazidime-avibactam",
@@ -227,6 +231,18 @@
         {
           "label": "Cefiderocol (Siderophore)",
           "drugId": "cefiderocol"
+        },
+        {
+          "label": "Cefadroxil (TH1 uống)",
+          "drugId": "cefadroxil"
+        },
+        {
+          "label": "Cefdinir (TH3 uống)",
+          "drugId": "cefdinir"
+        },
+        {
+          "label": "Cefpodoxime (TH3 uống)",
+          "drugId": "cefpodoxime"
         }
       ]
     },
@@ -401,6 +417,10 @@
         {
           "label": "Plazomicin",
           "drugId": "plazomicin"
+        },
+        {
+          "label": "Netilmicin",
+          "drugId": "netilmicin"
         }
       ]
     },
@@ -456,7 +476,7 @@
         },
         {
           "label": "Erythromycin (Kinh điển)",
-          "drugId": null
+          "drugId": "erythromycin"
         }
       ]
     },
@@ -478,7 +498,7 @@
         },
         {
           "label": "Chloramphenicol (Kinh điển)",
-          "drugId": null
+          "drugId": "chloramphenicol"
         }
       ]
     },
@@ -514,7 +534,7 @@
       "examples": [
         {
           "label": "Ciprofloxacin",
-          "drugId": "ciprofloxacin"
+          "drugId": "ofloxacin"
         },
         {
           "label": "Levofloxacin",
@@ -543,6 +563,10 @@
         {
           "label": "Rifampicin (Kinh điển)",
           "drugId": null
+        },
+        {
+          "label": "Rifampicin (Rifampin - RNA Polymerase)",
+          "drugId": "rifampin"
         }
       ]
     }
@@ -647,7 +671,8 @@
         "group": "Penicillin kháng tụ cầu (Oxacillin) / Cefazolin (TH1)",
         "note": "Đặc hiệu MSSA & Liên cầu",
         "drugIds": [
-          "cefazolin"
+          "cefazolin",
+          "cefadroxil"
         ],
         "coverage": [
           2,
@@ -703,7 +728,9 @@
         "note": "Thấm màng não rất tốt",
         "drugIds": [
           "ceftriaxone",
-          "cefotaxime"
+          "cefotaxime",
+          "cefdinir",
+          "cefpodoxime"
         ],
         "coverage": [
           1,
@@ -757,7 +784,8 @@
         "group": "Piperacillin-tazobactam",
         "note": "Phổ rộng bệnh viện + kỵ khí",
         "drugIds": [
-          "piperacillin-tazobactam"
+          "piperacillin-tazobactam",
+          "ticarcillin-clavulanate"
         ],
         "coverage": [
           2,
@@ -832,7 +860,8 @@
         "group": "Ciprofloxacin",
         "note": "Mạnh Gram âm & Pseudomonas",
         "drugIds": [
-          "ciprofloxacin"
+          "ciprofloxacin",
+          "ofloxacin"
         ],
         "coverage": [
           1,
@@ -871,7 +900,8 @@
         "drugIds": [
           "amikacin",
           "gentamicin",
-          "tobramycin"
+          "tobramycin",
+          "netilmicin"
         ],
         "coverage": [
           1,
@@ -890,7 +920,8 @@
         "note": "Chủ lực không điển hình; Doxy phủ thêm MRSA nhẹ",
         "drugIds": [
           "azithromycin",
-          "doxycycline"
+          "doxycycline",
+          "erythromycin"
         ],
         "coverage": [
           1,
@@ -943,10 +974,11 @@
         ]
       },
       {
-        "group": "Linezolid",
+        "group": "Linezolid / Ceftaroline (TH5 MRSA)",
         "note": "MRSA (nhất là viêm phổi) & VRE",
         "drugIds": [
-          "linezolid"
+          "linezolid",
+          "ceftaroline"
         ],
         "coverage": [
           2,
