@@ -31,11 +31,14 @@
           <span id="active-renal-text">CrCl: --</span>
           <span id="active-renal-clear" title="Bỏ áp dụng CrCl" aria-label="Bỏ áp dụng">✕</span>
         </button>
+        <button id="learn-btn" class="btn btn-sm-mobile" type="button" title="Chế độ học tập phân nhóm &amp; cơ chế kháng sinh">
+          🎓 Học KS
+        </button>
         <button id="bookmarks-btn" class="btn btn-sm-mobile" type="button" title="Mục đã lưu">
           ★<span class="hide-xs"> Đã lưu</span> (<span id="bookmarks-count">0</span>)
         </button>
         <button id="theme-toggle" class="btn btn-sm-mobile" type="button" title="Chuyển chế độ Sáng / Ca trực đêm">
-          🌙 Trực đêm
+          🌙<span class="hide-xs"> Trực đêm</span>
         </button>
       </div>
 
@@ -271,6 +274,33 @@
           </article>
         </div>
       </div>
+    </section>
+
+    <!-- LEARN MODE: MECHANISMS, CLASSES, SPECTRUM MATRIX, FLASHCARDS & QUIZ -->
+    <section id="view-learn" class="view-panel" aria-label="Chế độ Học tập Kháng sinh">
+      <div class="learn-top-card">
+        <div class="learn-top-row">
+          <div>
+            <h2 style="margin:0 0 3px; font-size:19px;">🎓 Học &amp; Ghi nhớ Kháng sinh</h2>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">
+              Hiểu bản chất qua sơ đồ 5 đích tác động, phân nhóm 14 họ kháng sinh, ma trận phổ tác dụng và ôn tập chủ động.
+            </p>
+          </div>
+          <button id="exit-learn-btn" class="btn btn-sm" type="button">← Quay lại tra cứu</button>
+        </div>
+
+        <div class="learn-subtabs" role="tablist" aria-label="Công cụ học tập">
+          <button type="button" class="learn-subtab active" data-learn-tab="cell" id="ltab-cell">1. Sơ đồ Tế bào &amp; Cơ chế</button>
+          <button type="button" class="learn-subtab" data-learn-tab="classes" id="ltab-classes">2. Phân nhóm &amp; Mẹo nhớ</button>
+          <button type="button" class="learn-subtab" data-learn-tab="matrix" id="ltab-matrix">3. Ma trận Phổ</button>
+          <button type="button" class="learn-subtab" data-learn-tab="practice" id="ltab-practice">4. Flashcards &amp; Quiz</button>
+        </div>
+      </div>
+
+      <div id="learn-sub-cell" class="learn-subpanel active"></div>
+      <div id="learn-sub-classes" class="learn-subpanel"></div>
+      <div id="learn-sub-matrix" class="learn-subpanel"></div>
+      <div id="learn-sub-practice" class="learn-subpanel"></div>
     </section>
   </main>
 

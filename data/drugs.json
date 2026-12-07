@@ -53,7 +53,15 @@
       "Nếu dự kiến điều trị ≥72 giờ cần làm TDM (mục tiêu Ctrough <5 mg/L hoặc AUC0–24 200–300 mg·h/L).",
       "Nguy cơ độc thận và độc tai tăng theo thời gian dùng."
     ],
-    "tier": 3
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Ribosome 30S",
+      "targetId": "ribosome-30s",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "Cpeak/MIC ≥10–12 · PAE kéo dài",
+      "mechanism": "Gắn không hồi phục vào tiểu đơn vị 30S gây đọc sai mã mRNA; cần vận chuyển phụ thuộc Oxy nên không phủ kỵ khí.",
+      "keyAdr": "Độc thận (ống thận gần), độc tai không hồi phục (tiền đình/ốc tai), ức chế thần kinh-cơ."
+    }
   },
   {
     "id": "amoxicillin-clavulanate",
@@ -84,7 +92,15 @@
       "IDSA 2026 khuyến cáo không dùng amoxicillin-clavulanat cho nhiễm khuẩn tiết niệu do ESBL-E ngay cả khi kháng sinh đồ còn nhạy in vitro.",
       "Chú ý giới hạn liều tối đa của thành phần acid clavulanic (≤1,2 g/ngày ở người lớn) để tránh độc gan ứ mật."
     ],
-    "tier": 1
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Amoxicillin ức chế PBP thành tế bào; acid clavulanic ức chế beta-lactamase lớp A (tụ cầu, H. influenzae, kỵ khí).",
+      "keyAdr": "Tiêu chảy, dị ứng beta-lactam, vàng da/viêm gan ứ mật do clavulanate."
+    }
   },
   {
     "id": "ampicillin-sulbactam",
@@ -139,7 +155,15 @@
       "Đối với CRAB, cần phân biệt rõ liều thường quy (tối đa 4 g sulbactam/ngày) và liều cao đặc hiệu CRAB (9 g sulbactam = 27 g ampicillin-sulbactam/ngày).",
       "Chú ý pha loãng ở nồng độ tối đa cho phép theo tờ hướng dẫn khi truyền liều cao."
     ],
-    "tier": 1
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Ampicillin ức chế PBP; sulbactam vừa ức chế beta-lactamase vừa có ái lực gắn trực tiếp PBP1/PBP3 của Acinetobacter baumannii.",
+      "keyAdr": "Dị ứng beta-lactam, tiêu chảy, tăng nhẹ men gan."
+    }
   },
   {
     "id": "azithromycin",
@@ -176,7 +200,15 @@
       "WHO 2024 nâng liều azithromycin lên 2 g PO khi phối hợp điều trị lậu cầu để đối phó gia tăng MIC.",
       "Theo dõi khoảng QT khi phối hợp với fluoroquinolon hoặc các thuốc kéo dài QT."
     ],
-    "tier": 1
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Ribosome 50S",
+      "targetId": "ribosome-50s",
+      "actionType": "Kìm khuẩn",
+      "pkpd": "AUC0–24/MIC",
+      "mechanism": "Azalide/Macrolide gắn vào 23S rRNA của tiểu đơn vị 50S chặn kéo dài chuỗi peptide; tập trung cao trong đại thực bào và mô phổi.",
+      "keyAdr": "Kéo dài khoảng QT, rối loạn tiêu hóa nhẹ (ít ức chế CYP3A4 hơn clarithromycin/erythromycin)."
+    }
   },
   {
     "id": "aztreonam",
@@ -223,7 +255,15 @@
       "An toàn cho bệnh nhân dị ứng nặng với penicillin/cephalosporin (trừ trường hợp dị ứng chéo hiếm gặp với ceftazidime do giống chuỗi nhánh).",
       "Theo dõi men gan hàng tuần nếu dùng aztreonam liều 6–8 g/ngày."
     ],
-    "tier": 3
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP3 Gram âm)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Monobactam gắn chọn lọc PBP3 của trực khuẩn Gram âm hiếu khí; bền tự nhiên với MBL (NDM/VIM/IMP) nhưng bị ESBL/AmpC phá hủy.",
+      "keyAdr": "Tăng men gan khi truyền liều cao 6–8 g/ngày; hầu như không dị ứng chéo với penicillin."
+    }
   },
   {
     "id": "aztreonam-avibactam",
@@ -254,7 +294,15 @@
       "Là chế phẩm cố định được FDA phê duyệt mới (có trong IDSA 2026) để điều trị CRE sinh NDM và lựa chọn thay thế cho S. maltophilia.",
       "Giảm nguy cơ quá tải thể tích/sai sót pha truyền so với truyền đồng thời hai chai ceftazidime-avibactam + aztreonam."
     ],
-    "tier": 4
+    "tier": 4,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP3)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC (Truyền 3h)",
+      "mechanism": "Avibactam ức chế ESBL/AmpC/KPC/OXA-48 giúp bảo vệ Aztreonam tiêu diệt các chủng CRE sinh metallo-beta-lactamase (NDM).",
+      "keyAdr": "Tăng transaminase gan, thiếu máu, tiêu chảy; theo dõi men gan hàng tuần."
+    }
   },
   {
     "id": "cefazolin",
@@ -279,7 +327,15 @@
       "Lựa chọn ưu tiên hàng đầu điều trị nhiễm khuẩn huyết/viêm nội tâm mạc do MSSA (vượt trội hơn vancomycin).",
       "Kháng sinh chuẩn trong dự phòng phẫu thuật sạch và sạch-nhiễm."
     ],
-    "tier": 1
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Cephalosporin thế hệ 1 gắn PBP bền trước penicillinase tụ cầu; lựa chọn tốt nhất cho MSSA và dự phòng phẫu thuật.",
+      "keyAdr": "Dị ứng nhẹ, viêm tĩnh mạch tại chỗ tiêm."
+    }
   },
   {
     "id": "cefepime",
@@ -327,7 +383,15 @@
       "IDSA 2026 khuyến cáo tránh dùng cefepime cho cUTI hoặc nhiễm khuẩn ngoài đường tiểu do ESBL-E kể cả khi in vitro nhạy cảm.",
       "Bắt buộc chỉnh liều thận để phòng ngừa bệnh não do cefepime."
     ],
-    "tier": 3
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC (Truyền 3h)",
+      "mechanism": "Cephalosporin thế hệ 4 lưỡng tính xuyên porin nhanh, ít cảm ứng và ít bị thủy phân bởi men AmpC; phủ cả Pseudomonas và MSSA.",
+      "keyAdr": "Độc tính thần kinh (lú lẫn, thất ngôn, rung giật cơ, co giật không co cứng) nếu không chỉnh liều theo CrCl."
+    }
   },
   {
     "id": "cefepime-enmetazobactam",
@@ -363,7 +427,15 @@
       "Chiến lược tiết kiệm carbapenem mới (carbapenem-sparing) cho nhiễm khuẩn do ESBL-E.",
       "Cần kéo dài thời gian truyền lên 4 giờ khi bệnh nhân có tăng thanh thải thận (CrCL ≥130 mL/ph)."
     ],
-    "tier": 2
+    "tier": 2,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC (Truyền 2–4h)",
+      "mechanism": "Enmetazobactam ức chế men ESBL lớp A giúp khôi phục hoàn toàn hoạt tính của Cefepime trên Enterobacterales sinh ESBL.",
+      "keyAdr": "Tăng men gan thoáng qua, nhức đầu, tiêu chảy, độc thần kinh nếu quá liều suy thận."
+    }
   },
   {
     "id": "cefiderocol",
@@ -400,7 +472,15 @@
       "Ưu tiên cho NDM-CRE và DTR P. aeruginosa sinh MBL (NDM/VIM/IMP).",
       "Trong CRAB, IDSA 2026 xếp cefiderocol (phối hợp ≥1 thuốc khác) là lựa chọn thay thế khi không có sulbactam-durlobactam."
     ],
-    "tier": 4
+    "tier": 4,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP + Siderophore)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC (Truyền 3h)",
+      "mechanism": "Gắn nhóm catechol chelat hóa Fe3+ để xâm nhập qua kênh vận chuyển sắt của vi khuẩn và bền vững trước cả KPC, NDM, OXA-48.",
+      "keyAdr": "Tiêu chảy, tăng men gan, phản ứng tại vị trí truyền; lưu ý kết quả thử nghiệm CREDIBLE-CR trên CRAB."
+    }
   },
   {
     "id": "cefotaxime",
@@ -440,7 +520,15 @@
       "An toàn hơn ceftriaxone ở trẻ sơ sinh có tăng bilirubin máu.",
       "IDSA 2026 khuyến cáo không dùng cefotaxim cho nhiễm khuẩn xâm lấn do AmpC-E (nguy cơ chọn lọc đột biến kháng cảm ứng)."
     ],
-    "tier": 1
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Cephalosporin thế hệ 3 gắn PBP, thấm dịch não tủy tốt; chuyển hóa qua gan-thận và an toàn cho sơ sinh vàng da.",
+      "keyAdr": "Dị ứng, tiêu chảy, giảm bạch cầu hạt nếu dùng kéo dài."
+    }
   },
   {
     "id": "ceftazidime",
@@ -481,7 +569,15 @@
       "Kháng sinh chủ lực điều trị bệnh Melioidosis (Whitmore - Burkholderia pseudomallei) giai đoạn tấn công.",
       "Tuyệt đối không dùng điều trị Stenotrophomonas maltophilia."
     ],
-    "tier": 3
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP3)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Cephalosporin thế hệ 3 có chuỗi nhánh đặc hiệu gắn mạnh vào PBP3 của Pseudomonas aeruginosa và B. pseudomallei; yếu trên Gram dương.",
+      "keyAdr": "Bệnh não/giật cơ nếu không chỉnh liều suy thận; chọn lọc đề kháng AmpC/S. maltophilia."
+    }
   },
   {
     "id": "ceftazidime-avibactam",
@@ -518,7 +614,15 @@
       "Lựa chọn ưu tiên cho CRE sinh OXA-48 và KPC (nhưng tỷ lệ đột biến kháng khi điều trị KPC ~10%, cao hơn meropenem-vaborbactam và imipenem-relebactam <3%).",
       "Phối hợp ceftazidime-avibactam + aztreonam (Y-site) là phác đồ thay thế chuẩn cho CRE sinh NDM khi chưa có aztreonam-avibactam."
     ],
-    "tier": 4
+    "tier": 4,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC (Truyền 3h)",
+      "mechanism": "Avibactam (ức chế beta-lactamase không phải beta-lactam) bất hoạt ESBL, AmpC, KPC và OXA-48, bảo vệ ceftazidime; không ức chế NDM/MBL.",
+      "keyAdr": "Buồn nôn, tiêu chảy, tăng men gan, xuất hiện đột biến KPC kháng thuốc (~10%)."
+    }
   },
   {
     "id": "ceftolozane-tazobactam",
@@ -555,7 +659,15 @@
       "IDSA 2026 ưu tiên ceftolozane-tazobactam (liều 3 g mỗi 8h) cho viêm phổi bệnh viện/thở máy do DTR P. aeruginosa.",
       "Tỷ lệ xuất hiện kháng thuốc trong quá trình điều trị DTR P. aeruginosa khoảng 20% với các beta-lactam mới."
     ],
-    "tier": 4
+    "tier": 4,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC (Truyền 3h)",
+      "mechanism": "Ceftolozane có ái lực rất cao với các PBP của P. aeruginosa, né được cơ chế mất porin OprD và bơm tống thuốc; không tác dụng trên carbapenemase.",
+      "keyAdr": "Rối loạn tiêu hóa, tăng men gan, chọn lọc đề kháng AmpC nội tại P. aeruginosa."
+    }
   },
   {
     "id": "ceftriaxone",
@@ -586,7 +698,15 @@
       "Không cần chỉnh liều ở bệnh nhân suy thận đơn thuần (thải trừ kép qua thận và mật).",
       "IDSA 2026: E. coli, K. pneumoniae, K. oxytoca có MIC ceftriaxone ≥4 µg/mL được coi là dấu chỉ điểm sinh ESBL. Không dùng ceftriaxone cho nhiễm khuẩn xâm lấn do nhóm AmpC nguy cơ trung bình."
     ],
-    "tier": 1
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Cephalosporin thế hệ 3 thời gian bán thải dài, thấm màng não rất tốt; không phủ Pseudomonas và cảm ứng AmpC.",
+      "keyAdr": "Cặn bùn đường mật/sỏi mật giả; tương kỵ kết tủa với Canxi ở trẻ sơ sinh."
+    }
   },
   {
     "id": "cefuroxime",
@@ -620,7 +740,15 @@
     "clinicalPearls": [
       "Thuốc đường uống/tiêm phổ biến cho nhiễm khuẩn hô hấp, tiết niệu, da-mô mềm mức độ nhẹ-trung bình (nhóm nguy cơ thấp VNACCM)."
     ],
-    "tier": 1
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Cephalosporin thế hệ 2 ức chế PBP, bền hơn TH1 trước beta-lactamase của H. influenzae và M. catarrhalis.",
+      "keyAdr": "Rối loạn tiêu hóa, dị ứng beta-lactam."
+    }
   },
   {
     "id": "ciprofloxacin",
@@ -667,7 +795,15 @@
       "Sinh khả dụng đường uống rất cao (~70–80%), lý tưởng để chuyển đổi IV sang PO khi bệnh nhân ổn định và vi khuẩn còn nhạy.",
       "Thuộc Nhóm 2 cần giám sát theo BYT QĐ 5631/2115 để tránh lạm dụng trong viêm bàng quang đơn thuần hoặc nhiễm khuẩn hô hấp cộng đồng."
     ],
-    "tier": 2
+    "tier": 2,
+    "pharmacology": {
+      "targetSite": "DNA Gyrase & Topoisomerase IV",
+      "targetId": "nucleic-folate",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "AUC0–24/MIC ≥125 & Cpeak/MIC",
+      "mechanism": "Fluoroquinolone ức chế DNA gyrase (Gram âm) và Topoisomerase IV (Gram dương); mạnh nhất trên Gram âm & Pseudomonas trong nhóm uống.",
+      "keyAdr": "Đứt gân Achilles, kéo dài QT, phình/tách động mạch chủ, rối loạn đường huyết, ức chế CYP1A2 (tăng theophylline)."
+    }
   },
   {
     "id": "colistin",
@@ -715,7 +851,15 @@
       "Độc tính thận rất cao — theo dõi creatinin hàng ngày, tránh phối hợp thuốc độc thận khác nếu có thể.",
       "Colistin dạng tiền chất (CMS) đạt nồng độ nước tiểu cao nên được ưu tiên hơn polymyxin B nếu buộc phải dùng polymyxin trị UTI."
     ],
-    "tier": 4
+    "tier": 4,
+    "pharmacology": {
+      "targetSite": "Màng tế bào Gram âm (LPS)",
+      "targetId": "membrane",
+      "actionType": "Diệt khuẩn nhanh",
+      "pkpd": "AUC/MIC",
+      "mechanism": "Polymyxin E mang điện dương gắn lipid A màng ngoài Gram âm làm vỡ tính thấm màng; dùng dạng tiền chất CMS (thải nồng độ cao qua nước tiểu).",
+      "keyAdr": "Độc tính thận rất cao, độc thần kinh (tê quanh miệng, yếu cơ/suy hô hấp), co thắt phế quản khi khí dung."
+    }
   },
   {
     "id": "daptomycin",
@@ -739,7 +883,15 @@
       "CHỐNG CHỈ ĐỊNH trong viêm phổi vì bị chất hoạt diện phế nang (surfactant) bất hoạt.",
       "Theo dõi men cơ CPK hàng tuần (ngừng thuốc nếu tăng CPK kèm triệu chứng cơ)."
     ],
-    "tier": 4
+    "tier": 4,
+    "pharmacology": {
+      "targetSite": "Màng tế bào Gram dương",
+      "targetId": "membrane",
+      "actionType": "Diệt khuẩn nhanh",
+      "pkpd": "Cpeak/MIC & AUC/MIC",
+      "mechanism": "Lipopeptide phụ thuộc Ca2+ tạo kênh thoát K+ khử cực màng tế bào Gram dương (MRSA, VRE); bị chất surfactant phế nang bất hoạt.",
+      "keyAdr": "CHỐNG CHỈ ĐỊNH viêm phổi; tăng CPK / tiêu cơ vân, viêm phổi tăng bạch cầu ái toan."
+    }
   },
   {
     "id": "eravacycline",
@@ -769,7 +921,15 @@
       "IDSA 2026: KHÔNG khuyến cáo đơn trị liệu cho nhiễm khuẩn huyết hoặc nhiễm khuẩn đường tiết niệu do nồng độ huyết thanh và nước tiểu thấp.",
       "Không cần chỉnh liều ở bệnh nhân suy thận."
     ],
-    "tier": 4
+    "tier": 4,
+    "pharmacology": {
+      "targetSite": "Ribosome 30S",
+      "targetId": "ribosome-30s",
+      "actionType": "Kìm khuẩn",
+      "pkpd": "AUC0–24/MIC",
+      "mechanism": "Fluorocycline gắn 30S kháng lại các cơ chế kháng tetracycline kinh điển; phổ rất rộng trên CRE/CRAB/VRE nhưng không phủ Pseudomonas.",
+      "keyAdr": "Buồn nôn, viêm tĩnh mạch chỗ truyền; không dùng cho nhiễm khuẩn huyết hoặc UTI."
+    }
   },
   {
     "id": "ertapenem",
@@ -817,7 +977,15 @@
       "Carbapenem nhóm 1 ưu tiên trong chiến lược tiết kiệm carbapenem kháng Pseudomonas (dùng cho ESBL-E khi không nghi P. aeruginosa).",
       "IDSA 2026: Ở bệnh nhân hồi sức nặng hoặc giảm albumin máu nên ưu tiên meropenem hoặc imipenem hơn ertapenem vì ertapenem gắn protein huyết tương rất cao."
     ],
-    "tier": 2
+    "tier": 2,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Carbapenem nhóm 1 gắn protein huyết tương rất cao (thải chậm 24h), bền với ESBL và AmpC nhưng không vào được PBP của Pseudomonas/Acinetobacter.",
+      "keyAdr": "Giảm nồng độ Acid Valproic; co giật (ít hơn imipenem); hiệu quả giảm nếu giảm albumin máu nặng."
+    }
   },
   {
     "id": "fosfomycin",
@@ -853,7 +1021,15 @@
       "Fosfomycin đường uống không khuyến cáo cho nhiễm khuẩn ngoài E. coli hoặc viêm đài bể thận (nồng độ nhu mô thận thấp).",
       "Fosfomycin truyền TM có hàm lượng natri rất cao — thận trọng ở người cao tuổi và bệnh nhân suy tim."
     ],
-    "tier": 2
+    "tier": 2,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (Enzyme MurA)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "AUC/MIC & fT > MIC",
+      "mechanism": "Ức chế không hồi phục enzyme MurA ở khâu đầu tiên tổng hợp tiền chất thành tế bào trong bào tương; không kháng chéo beta-lactam.",
+      "keyAdr": "Tiêu chảy nhẹ (uống); tăng Na+ máu, hạ K+ máu và quá tải dịch (đường truyền tĩnh mạch)."
+    }
   },
   {
     "id": "gentamicin",
@@ -900,7 +1076,15 @@
       "Dùng AdjBW nếu bệnh nhân ≥125% IBW.",
       "Theo dõi nồng độ đáy <1 mg/L nếu truyền đa liều ≥72 giờ."
     ],
-    "tier": 1
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Ribosome 30S",
+      "targetId": "ribosome-30s",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "Cpeak/MIC ≥10–12 · PAE kéo dài",
+      "mechanism": "Gắn vào tiểu đơn vị 30S ức chế tổng hợp protein; hiệp đồng mạnh với beta-lactam khi trị Enterococcus hoặc nhiễm khuẩn sơ sinh.",
+      "keyAdr": "Độc thận, độc tiền đình/ốc tai không hồi phục, nhược cơ."
+    }
   },
   {
     "id": "gepotidacin",
@@ -930,7 +1114,15 @@
       "Không bị kháng chéo với đột biến đơn điểm gây kháng ciprofloxacin/levofloxacin.",
       "Tác dụng phụ hay gặp nhất là tiêu chảy nhẹ đến trung bình. Lưu ý thuốc có hoạt tính trên N. gonorrhoeae nên tránh lạm dụng."
     ],
-    "tier": 2
+    "tier": 2,
+    "pharmacology": {
+      "targetSite": "DNA Gyrase & Topoisomerase IV (Vị trí mới)",
+      "targetId": "nucleic-folate",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "AUC0–24/MIC",
+      "mechanism": "Triazaacenaphthylene ức chế DNA gyrase và Topo IV tại vị trí gắn hoàn toàn khác fluoroquinolone → không kháng chéo với đột biến kháng ciprofloxacin.",
+      "keyAdr": "Tiêu chảy nhẹ–trung bình, buồn nôn; tránh lạm dụng làm kháng N. gonorrhoeae."
+    }
   },
   {
     "id": "imipenem-cilastatin",
@@ -980,7 +1172,15 @@
       "Nguy cơ co giật cao hơn meropenem — tránh dùng cho viêm màng não hoặc bệnh nhân có ngưỡng co giật thấp/suy thận nặng không chỉnh liều.",
       "Giảm nồng độ acid valproic trong máu mạnh tương tự các carbapenem khác."
     ],
-    "tier": 3
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Imipenem gắn PBP1/PBP2 diệt khuẩn nhanh trên cả Gram âm, P. aeruginosa và E. faecalis; cilastatin ức chế enzyme DHP-1 bảo vệ imipenem tại ống thận.",
+      "keyAdr": "Nguy cơ co giật cao nhất trong nhóm Carbapenem (không dùng cho viêm màng não); giảm Acid Valproic."
+    }
   },
   {
     "id": "imipenem-cilastatin-relebactam",
@@ -1010,7 +1210,15 @@
       "Một trong 3 lựa chọn ưu tiên cho KPC-CRE (cùng meropenem-vaborbactam và ceftazidime-avibactam).",
       "Truyền 30 phút (không cần truyền 3 giờ như meropenem-vaborbactam)."
     ],
-    "tier": 4
+    "tier": 4,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Relebactam ức chế KPC và AmpC giúp phục hồi imipenem trên KPC-CRE và DTR P. aeruginosa; không tác dụng trên NDM và OXA-48.",
+      "keyAdr": "Buồn nôn, tiêu chảy, tăng men gan nhẹ, nguy cơ co giật ở người suy thận chưa chỉnh liều."
+    }
   },
   {
     "id": "levofloxacin",
@@ -1056,7 +1264,15 @@
       "Sinh khả dụng đường uống ~99% — thuận tiện xuống thang từ IV sang PO.",
       "Là thành phần trong phác đồ phối hợp thay thế cho S. maltophilia (IDSA 2026), cần theo dõi nguy cơ đứt gân, kéo dài QT và che lấp chẩn đoán lao."
     ],
-    "tier": 2
+    "tier": 2,
+    "pharmacology": {
+      "targetSite": "DNA Gyrase & Topoisomerase IV",
+      "targetId": "nucleic-folate",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "AUC0–24/MIC & Cpeak/MIC",
+      "mechanism": "Đồng phân L-ofloxacin ức chế DNA gyrase/Topo IV; gọi là Quinolone hô hấp vì phủ tốt cả S. pneumoniae, không điển hình và S. maltophilia.",
+      "keyAdr": "Đứt gân, kéo dài QT, hạ/tăng đường huyết, che lấp triệu chứng lao phổi nếu dùng đơn độc."
+    }
   },
   {
     "id": "linezolid",
@@ -1088,7 +1304,15 @@
       "Theo dõi công thức máu hàng tuần khi dùng >10–14 ngày (nguy cơ ức chế tủy xương, giảm tiểu cầu).",
       "Ức chế MAO yếu — thận trọng tương tác hội chứng serotonin với thuốc chống trầm cảm SSRI/SNRI."
     ],
-    "tier": 3
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Ribosome 50S",
+      "targetId": "ribosome-50s",
+      "actionType": "Kìm khuẩn (diệt yếu trên liên cầu)",
+      "pkpd": "AUC0–24/MIC & fT > MIC",
+      "mechanism": "Oxazolidinone gắn 50S ngăn tạo phức hợp khởi đầu 70S; thấm mô phổi cực tốt và sinh khả dụng uống 100%.",
+      "keyAdr": "Giảm tiểu cầu/ức chế tủy xương (>10–14 ngày), hội chứng Serotonin với SSRI, bệnh thần kinh thị giác, toan lactic."
+    }
   },
   {
     "id": "meropenem",
@@ -1138,7 +1362,15 @@
       "Liều đầu tiên cần truyền nhanh 30–60 phút để đạt nồng độ đỉnh sớm, các liều duy trì truyền kéo dài 3 giờ trong NaCl 0,9%.",
       "IDSA 2026 & BVBND đều khẳng định: phối hợp Colistin + Meropenem liều cao KHÔNG cải thiện hiệu quả với CRAB so với các lựa chọn khác."
     ],
-    "tier": 3
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC (Truyền 3h)",
+      "mechanism": "Carbapenem nhóm 2 gắn mạnh PBP2/PBP3 của Enterobacterales và P. aeruginosa; bền với DHP-1 ở thận và ổn định trước ESBL/AmpC.",
+      "keyAdr": "Tương tác giảm mạnh Acid Valproic; co giật (thấp hơn imipenem rất nhiều nên dùng được cho viêm màng não)."
+    }
   },
   {
     "id": "meropenem-vaborbactam",
@@ -1169,7 +1401,15 @@
       "Được IDSA 2026 ưu tiên hàng đầu cho KPC-CRE nhờ tỷ lệ phát sinh kháng thuốc trong điều trị thấp hơn ceftazidime-avibactam.",
       "Vaborbactam không ức chế được OXA-48 hoặc MBL (NDM)."
     ],
-    "tier": 4
+    "tier": 4,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC (Truyền 3h)",
+      "mechanism": "Vaborbactam (ức chế gốc acid boronic) bất hoạt cực mạnh men carbapenemase KPC (nhóm A), khôi phục meropenem; không ức chế NDM hay OXA-48.",
+      "keyAdr": "Nhức đầu, viêm tĩnh mạch tại vị trí truyền, giảm Acid Valproic."
+    }
   },
   {
     "id": "metronidazole",
@@ -1200,7 +1440,15 @@
       "Phổ kỵ khí kết hợp rất tốt với ceftriaxone/cefepime trong nhiễm khuẩn ổ bụng (chú ý không cần phối hợp thêm nếu đã dùng carbapenem hoặc piperacillin-tazobactam).",
       "Tránh rượu bia trong khi dùng thuốc và ít nhất 48h sau ngừng thuốc."
     ],
-    "tier": 1
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "DNA (Gốc tự do yếm khí)",
+      "targetId": "nucleic-folate",
+      "actionType": "Diệt khuẩn nhanh",
+      "pkpd": "Cpeak/MIC & AUC/MIC",
+      "mechanism": "Tiền chất được khử nhóm nitro chỉ trong tế bào kỵ khí tạo gốc tự do làm đứt gãy chuỗi xoắn DNA.",
+      "keyAdr": "Vị kim loại, phản ứng giống disulfiram khi uống rượu, bệnh thần kinh ngoại biên nếu dùng kéo dài."
+    }
   },
   {
     "id": "minocycline",
@@ -1230,7 +1478,15 @@
       "IDSA 2026: Dùng liều cao 200 mg mỗi 12h trong phác đồ phối hợp cho CRAB hoặc S. maltophilia.",
       "Không dùng đơn trị liệu trong nhiễm khuẩn tiết niệu do nồng độ nước tiểu thấp."
     ],
-    "tier": 3
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Ribosome 30S",
+      "targetId": "ribosome-30s",
+      "actionType": "Kìm khuẩn",
+      "pkpd": "AUC0–24/MIC",
+      "mechanism": "Tetracycline ưa lipid cao gắn 30S, vượt qua được một số bơm tống thuốc của CRAB và S. maltophilia.",
+      "keyAdr": "Chóng mặt/rối loạn tiền đình, tăng sắc tố da/niêm mạc khi dùng lâu, loét thực quản."
+    }
   },
   {
     "id": "nitrofurantoin",
@@ -1266,7 +1522,15 @@
       "Chỉ dùng cho viêm bàng quang cấp (uUTI); KHÔNG dùng cho viêm đài bể thận (cUTI) hay nhiễm khuẩn huyết vì không đạt nồng độ mô.",
       "Thận trọng/tránh dùng nếu CrCL <30 mL/ph do giảm hiệu quả tại nước tiểu và tăng nguy cơ độc tính."
     ],
-    "tier": 1
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "DNA / Ribosome (Tại nước tiểu)",
+      "targetId": "nucleic-folate",
+      "actionType": "Diệt khuẩn (tại đường niệu)",
+      "pkpd": "T > MIC (tại nước tiểu)",
+      "mechanism": "Bị khử bởi flavoprotein vi khuẩn thành chất trung gian hoạt tính gây hỏng DNA, RNA và protein; chỉ tập trung nồng độ điều trị trong nước tiểu.",
+      "keyAdr": "Buồn nôn, xơ phổi/viêm phổi kẽ khi dự phòng kéo dài, tan máu ở thiếu G6PD; tránh nếu CrCl <30 mL/ph."
+    }
   },
   {
     "id": "piperacillin-tazobactam",
@@ -1313,7 +1577,15 @@
       "Nếu đã khởi trị kinh nghiệm cho viêm bàng quang do ESBL-E và bệnh nhân cải thiện thì không cần đổi thuốc; nhưng với nhiễm khuẩn huyết do ESBL-E cần chuyển sang carbapenem.",
       "Thận trọng tăng nguy cơ tổn thương thận cấp khi phối hợp với vancomycin."
     ],
-    "tier": 3
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Ureidopenicillin gắn PBP (gồm P. aeruginosa) phối hợp tazobactam ức chế beta-lactamase phổ rộng cổ điển.",
+      "keyAdr": "Tăng mạnh nguy cơ tổn thương thận cấp (AKI) khi dùng chung Vancomycin; dị ứng, giảm tiểu cầu."
+    }
   },
   {
     "id": "pivmecillinam",
@@ -1342,7 +1614,15 @@
     "clinicalPearls": [
       "Là lựa chọn ưu tiên mới của IDSA 2026 cho viêm bàng quang không biến chứng do ESBL-E."
     ],
-    "tier": 2
+    "tier": 2,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP2)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Tiền chất uống của mecillinam; gắn chọn lọc PBP2 của trực khuẩn Gram âm và bền vững trước phần lớn men ESBL.",
+      "keyAdr": "Rối loạn tiêu hóa nhẹ, buồn nôn."
+    }
   },
   {
     "id": "plazomicin",
@@ -1371,7 +1651,15 @@
     "clinicalPearls": [
       "Cảnh báo: Nhiều chủng CRE sinh NDM mang đồng thời gen methyltransferase nên kháng tất cả aminoglycoside kể cả plazomicin."
     ],
-    "tier": 4
+    "tier": 4,
+    "pharmacology": {
+      "targetSite": "Ribosome 30S",
+      "targetId": "ribosome-30s",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "AUC0–24/MIC & Cpeak/MIC",
+      "mechanism": "Aminoglycoside tổng hợp kháng enzym biến đổi aminoglycoside (AME); vẫn mất tác dụng nếu vi khuẩn có 16S rRNA methyltransferase (hay gặp ở NDM).",
+      "keyAdr": "Độc thận, độc tai (theo dõi đáy <3 mg/L)."
+    }
   },
   {
     "id": "polymyxin-b",
@@ -1407,7 +1695,15 @@
       "Được ưa chuộng hơn colistin cho nhiễm khuẩn toàn thân ngoài đường niệu vì nồng độ huyết tương dễ dự đoán và ít độc thận hơn.",
       "Không dùng điều trị nhiễm khuẩn tiết niệu vì thải trừ qua thận ở dạng hoạt tính rất thấp."
     ],
-    "tier": 4
+    "tier": 4,
+    "pharmacology": {
+      "targetSite": "Màng tế bào Gram âm (LPS)",
+      "targetId": "membrane",
+      "actionType": "Diệt khuẩn nhanh",
+      "pkpd": "AUC/MIC",
+      "mechanism": "Phá vỡ trực tiếp lipid A màng ngoài vi khuẩn Gram âm; truyền dạng hoạt chất trực tiếp (không cần chuyển hóa ở thận và không chỉnh liều CrCl).",
+      "keyAdr": "Độc thận (ít hơn colistin), độc thần kinh ngoại biên, sạm da nhẹ khi dùng kéo dài."
+    }
   },
   {
     "id": "sulbactam-durlobactam",
@@ -1443,7 +1739,15 @@
       "IDSA 2026 & BVBND đều xếp sulbactam-durlobactam + carbapenem (meropenem hoặc imipenem) là lựa chọn ƯU TIÊN SỐ 1 cho nhiễm khuẩn xâm lấn do CRAB.",
       "Cẩn thận khi kê đơn/pha chế vì đóng gói phối hợp nhiều lọ riêng biệt (1 lọ 1 g sulbactam + 2 lọ 0,5 g durlobactam)."
     ],
-    "tier": 4
+    "tier": 4,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP1/PBP3 CRAB)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC (Truyền 3h)",
+      "mechanism": "Durlobactam ức chế các beta-lactamase nhóm A, C, D (OXA-23/24/58) của A. baumannii, giải phóng sulbactam gắn vào PBP của CRAB.",
+      "keyAdr": "Bất thường men gan, tiêu chảy, thiếu máu, giảm kali máu."
+    }
   },
   {
     "id": "sulopenem",
@@ -1473,7 +1777,15 @@
       "Lựa chọn ưu tiên đường uống mới cho ESBL-E uUTI (và dùng chuyển tiếp đường uống cho ESBL-E cUTI sau khi đã cải thiện với kháng sinh IV ban đầu).",
       "Thành phần probenecid ức chế bài tiết ở ống thận, có thể làm tăng nồng độ methotrexate, piperacillin, sulfonamide."
     ],
-    "tier": 2
+    "tier": 2,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Thiopenem đường uống (phối hợp probenecid làm chậm thải trừ qua ống thận), bền vững trước men ESBL của E. coli/Klebsiella.",
+      "keyAdr": "Tiêu chảy nhẹ; probenecid làm tăng nồng độ methotrexate, sulfonamide, một số beta-lactam."
+    }
   },
   {
     "id": "teicoplanin",
@@ -1497,7 +1809,15 @@
     "clinicalPearls": [
       "Bắt buộc dùng đủ 3 liều nạp mỗi 12h để nhanh chóng đạt nồng độ điều trị (thường sau 3–4 ngày mới đạt ổn định nếu không nạp)."
     ],
-    "tier": 3
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (D-Ala-D-Ala)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "AUC/MIC & Ctrough ≥15–20 mg/L",
+      "mechanism": "Glycopeptide gắn D-Ala-D-Ala tương tự vancomycin nhưng ưa lipid và gắn protein huyết tương cao, thời gian bán thải rất dài (cần 3 liều nạp).",
+      "keyAdr": "Ít độc thận và ít gây đỏ bừng hơn vancomycin; phát ban, giảm tiểu cầu hiếm gặp."
+    }
   },
   {
     "id": "tigecycline",
@@ -1540,7 +1860,15 @@
       "KHÔNG khuyến cáo cho nhiễm khuẩn huyết hoặc nhiễm khuẩn đường tiết niệu (nồng độ máu và nước tiểu thấp, tăng nguy cơ tử vong).",
       "Trong điều trị nhiễm khuẩn nặng/VAP/đa kháng do CRE hoặc CRAB, IDSA 2026 & BVBND dùng chế độ liều cao (200 mg tải → 100 mg mỗi 12h)."
     ],
-    "tier": 4
+    "tier": 4,
+    "pharmacology": {
+      "targetSite": "Ribosome 30S",
+      "targetId": "ribosome-30s",
+      "actionType": "Kìm khuẩn",
+      "pkpd": "AUC0–24/MIC",
+      "mechanism": "Glycylcycline gắn 30S với ái lực gấp 5 lần tetracycline, né được bơm tống thuốc và protein bảo vệ ribosome; nồng độ máu/nước tiểu rất thấp.",
+      "keyAdr": "Buồn nôn/nôn nhiều, tăng nguy cơ tử vong trong nhiễm khuẩn huyết (không dùng đơn trị cho BSI/UTI), giảm fibrinogen."
+    }
   },
   {
     "id": "tobramycin",
@@ -1580,7 +1908,15 @@
       "Dùng AdjBW nếu bệnh nhân ≥125% IBW.",
       "IDSA 2026: Có thể chọn làm thuốc thay thế đơn trị (1 lần/ngày) cho cUTI do DTR P. aeruginosa."
     ],
-    "tier": 3
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Ribosome 30S",
+      "targetId": "ribosome-30s",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "Cpeak/MIC ≥10–12 · PAE kéo dài",
+      "mechanism": "Gắn tiểu đơn vị 30S gây tổng hợp protein lỗi làm rò rỉ màng; hoạt tính trên P. aeruginosa thường trội hơn gentamicin.",
+      "keyAdr": "Độc thận, độc tai, ức chế dẫn truyền thần kinh-cơ."
+    }
   },
   {
     "id": "tmp-smx",
@@ -1616,7 +1952,15 @@
       "Sinh khả dụng đường uống rất tốt; là thuốc hàng đầu để xuống thang đường uống trong ESBL-E/CRE cUTI nếu còn nhạy.",
       "Theo dõi điện giải (tăng K+ máu), creatinin (lưu ý tăng giả creatinin do ức chế bài tiết ống thận) và công thức máu khi dùng liều cao."
     ],
-    "tier": 1
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Tổng hợp Acid Folic (DHPS + DHFR)",
+      "targetId": "nucleic-folate",
+      "actionType": "Hiệp đồng diệt khuẩn",
+      "pkpd": "T > MIC / AUC",
+      "mechanism": "Sulfamethoxazole ức chế DHPS (bước 1) và Trimethoprim ức chế DHFR (bước 2) trong chuỗi tổng hợp acid tetrahydrofolic tạo DNA vi khuẩn.",
+      "keyAdr": "Phản ứng da nặng (SJS/TEN), tăng K+ máu, tăng giả creatinin, giảm tế bào máu, tan máu nếu thiếu G6PD."
+    }
   },
   {
     "id": "vancomycin",
@@ -1658,7 +2002,15 @@
       "Hiện nay khuyến cáo TDM theo AUC0–24/MIC (400–600 mg·h/L) thay vì chỉ dựa vào Ctrough 15–20 mg/L để giảm nguy cơ độc thận.",
       "Theo dõi sát chức năng thận, đặc biệt khi phối hợp với piperacillin-tazobactam hoặc aminoglycoside."
     ],
-    "tier": 3
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (D-Ala-D-Ala)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn (trừ Enterococcus: Kìm)",
+      "pkpd": "AUC0–24/MIC = 400–600 mg·h/L",
+      "mechanism": "Glycopeptide gắn vào đầu D-Ala-D-Ala ngăn tổng hợp peptidoglycan; phân tử lớn không qua được màng ngoài Gram âm.",
+      "keyAdr": "Độc thận (tăng mạnh khi ghép Pip-tazo/Aminoglycoside), phản ứng đỏ bừng khi truyền nhanh (<60p), độc tai."
+    }
   },
   {
     "id": "cefoperazone-sulbactam",
@@ -1689,7 +2041,15 @@
       "Cefoperazon có chuỗi nhánh N-methylthiotetrazole (NMTT) có thể gây giảm prothrombin/chảy máu và phản ứng giống disulfiram với rượu.",
       "Cần chỉnh liều thành phần sulbactam nếu CrCL <30 mL/ph."
     ],
-    "tier": 3
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Cefoperazone ức chế PBP phổ Gram âm & Pseudomonas; sulbactam ức chế beta-lactamase và tác động lên Acinetobacter.",
+      "keyAdr": "Giảm prothrombin/chảy máu (nhóm NMTT, dự phòng bằng Vitamin K) và phản ứng giống disulfiram với rượu."
+    }
   },
   {
     "id": "cefoxitin",
@@ -1722,7 +2082,15 @@
     "clinicalPearls": [
       "Là chất cảm ứng mạnh men AmpC — không dùng cho các chủng thuộc nhóm AmpC-E."
     ],
-    "tier": 1
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Cephamycin (TH2) gắn PBP, phủ kỵ khí và bền in vitro trước ESBL nhưng cảm ứng rất mạnh gen AmpC.",
+      "keyAdr": "Dị ứng, tiêu chảy do C. difficile."
+    }
   },
   {
     "id": "doripenem",
@@ -1746,7 +2114,15 @@
       "Thuộc danh mục kháng sinh ưu tiên quản lý (Nhóm 1) theo BYT QĐ 5631/2115.",
       "Ít được dùng hơn meropenem/imipenem trong viêm phổi thở máy do dữ liệu thử nghiệm lâm sàng hạn chế."
     ],
-    "tier": 3
+    "tier": 3,
+    "pharmacology": {
+      "targetSite": "Thành tế bào (PBP)",
+      "targetId": "cell-wall",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Carbapenem nhóm 2 có cấu trúc tương đồng meropenem, bền trước ESBL/AmpC và có hoạt tính kháng Pseudomonas.",
+      "keyAdr": "Giảm Acid Valproic, buồn nôn, nhức đầu; thận trọng trong viêm phổi thở máy."
+    }
   },
   {
     "id": "moxifloxacin",
@@ -1776,7 +2152,15 @@
       "Không cần chỉnh liều suy thận; nhưng KHÔNG dùng điều trị nhiễm khuẩn tiết niệu vì thải trừ qua nước tiểu dạng hoạt tính rất thấp.",
       "Có hoạt tính trên Mycobacterium tuberculosis — cần loại trừ lao phổi trước khi kê đơn viêm phổi cộng đồng."
     ],
-    "tier": 2
+    "tier": 2,
+    "pharmacology": {
+      "targetSite": "DNA Gyrase & Topoisomerase IV",
+      "targetId": "nucleic-folate",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "AUC0–24/MIC",
+      "mechanism": "Quinolone hô hấp thế hệ mới phủ phế cầu, không điển hình và cả kỵ khí; thải trừ qua gan mật nên KHÔNG đạt nồng độ nước tiểu.",
+      "keyAdr": "Kéo dài QT rõ rệt nhất trong nhóm FQ, đứt gân, độc gan hiếm gặp; KHÔNG dùng cho nhiễm khuẩn tiết niệu."
+    }
   },
   {
     "id": "doxycycline",
@@ -1806,6 +2190,14 @@
       "IDSA 2026: Tránh dùng doxycycline điều trị ESBL-E uUTI vì chỉ 35–60% thuốc bài tiết qua nước tiểu dưới dạng không đổi.",
       "Uống với nhiều nước và giữ tư thế thẳng ít nhất 30 phút để tránh loét thực quản."
     ],
-    "tier": 1
+    "tier": 1,
+    "pharmacology": {
+      "targetSite": "Ribosome 30S",
+      "targetId": "ribosome-30s",
+      "actionType": "Kìm khuẩn",
+      "pkpd": "AUC0–24/MIC",
+      "mechanism": "Gắn thuận nghịch tiểu đơn vị 30S ngăn gắn aminoacyl-tRNA; thấm nội bào rất tốt nên hiệu quả cao với Chlamydia, Rickettsia, không điển hình.",
+      "keyAdr": "Loét thực quản (uống nhiều nước, ngồi thẳng ≥30p), nhạy cảm ánh sáng, biến màu răng ở trẻ <8 tuổi."
+    }
   }
 ]

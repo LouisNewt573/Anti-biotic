@@ -11,6 +11,7 @@ Kho lưu trữ các tài liệu hướng dẫn sử dụng kháng sinh mới nh�
   - **Vi khuẩn đa kháng (8 tác nhân):** ESBL-E, AmpC-E, CRE (KPC / NDM / OXA-48), DTR *P. aeruginosa*, CRAB, *S. maltophilia*, MRSA, VRE.
   - **Bệnh lý & Phác đồ (8 hội chứng):** Sắp xếp nguồn mới nhất ở trên kèm cảnh báo niên đại rõ ràng với BYT QĐ 708/2015.
   - **Máy tính CrCl / eGFR / IBW:** Hỗ trợ `µmol/L` và `mg/dL` (Cockcroft-Gault & CKD-EPI 2021), áp dụng trực tiếp để tự động highlight mức liều chỉnh thận phù hợp trên toàn hệ thống.
+  - **Học Kháng sinh (`🎓 Học KS`):** Chế độ học tập trực quan gồm: **Sơ đồ tế bào vi khuẩn SVG tương tác** (5 đích tác động + PK/PD + Diệt khuẩn/Kìm khuẩn), **14 phân nhóm kháng sinh & mẹo nhớ** + bảng so sánh 5 thế hệ Cephalosporin, **Ma trận phổ tác dụng** (18 nhóm × 9 nhóm vi khuẩn, bấm lọc theo tác nhân), cùng **36 Flashcards** (lưu tiến độ) và **Trắc nghiệm 32 câu** kèm giải thích chi tiết.
   - **Tìm kiếm toàn văn & Trình đọc tài liệu gốc:** Tìm không dấu + tự động mở rộng đồng nghĩa Việt ↔ Anh trên toàn bộ 11 tài liệu (821 phân đoạn), có chế độ **Ban ngày / Trực đêm** (`Dark Mode`), phím tắt `Ctrl+K` hoặc `/`, và **Bookmarks**.
 - **Cập nhật thêm tài liệu mới:** Đặt file `.md` mới vào thư mục `docs/` (hoặc cập nhật JSON trong `data/`) rồi chạy lại lệnh:
   ```bash

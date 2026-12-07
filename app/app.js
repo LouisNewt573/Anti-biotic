@@ -7,6 +7,15 @@
     syndromes: [],
     synonyms: [],
     tiers: { checklist: [], organs: [], tiers: [] },
+    learning: {
+      targets: [],
+      pkpdSummary: { pkpdRows: [], bactericidalVsStatic: {} },
+      classes: [],
+      cephalosporinGenerations: [],
+      spectrumMatrix: { bugs: [], rows: [] },
+      flashcards: [],
+      quiz: [],
+    },
     docs: [],
     chunks: [],
   };
@@ -32,6 +41,7 @@
 
   const state = {
     activeTab: "drugs",
+    lastClinicalTab: "drugs",
     selectedDrugId: DATA.drugs[0] ? DATA.drugs[0].id : null,
     selectedPathogenId: DATA.pathogens[0] ? DATA.pathogens[0].id : null,
     selectedSyndromeId: DATA.syndromes[0] ? DATA.syndromes[0].id : null,
@@ -53,6 +63,19 @@
     pathogenQuery: "",
     syndromeQuery: "",
     indexReady: false,
+    learnSubTab: "cell",
+    activeCellTarget: "cell-wall",
+    classFilterTarget: "",
+    classSearchQ: "",
+    matrixFilterBug: -1,
+    practiceMode: "flashcards",
+    fcTopic: "all",
+    fcUnmasteredOnly: false,
+    fcIndex: 0,
+    fcFlipped: false,
+    fcMastered: store.get("abx_fc_mastered_v1", []),
+    quizTopic: "all",
+    quizSession: null,
   };
 
   // ---------- Text Normalization & Bilingual Synonym Expansion ----------
@@ -315,6 +338,9 @@
   }
 
   function switchTab(tab) {
+    if (tab !== "learn") {
+      state.lastClinicalTab = tab;
+    }
     state.activeTab = tab;
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.tab === tab);
@@ -325,6 +351,10 @@
     document.querySelectorAll(".view-panel").forEach((panel) => {
       panel.classList.toggle("active", panel.id === `view-${tab}`);
     });
+    const learnBtn = document.getElementById("learn-btn");
+    if (learnBtn) {
+      learnBtn.classList.toggle("active", tab === "learn");
+    }
     renderCurrentView();
     scrollPageTopIfMobile();
   }
@@ -335,6 +365,7 @@
     else if (state.activeTab === "pathogens") renderPathogensView();
     else if (state.activeTab === "syndromes") renderSyndromesView();
     else if (state.activeTab === "calculator") renderCalculator();
+    else if (state.activeTab === "learn") renderLearnView();
     else if (state.activeTab === "search") {
       if (state.readerDocId) renderReader();
       else renderFullTextSearch();
@@ -345,6 +376,12 @@
     state.selectedDrugId = drugId;
     state.mobileDetailOpen.drugs = true;
     switchTab("drugs");
+  }
+
+  function openLearnTarget(targetId) {
+    state.learnSubTab = "cell";
+    state.activeCellTarget = targetId || "cell-wall";
+    switchTab("learn");
   }
 
   function openDocAt(docId, queryOrAnchor) {
@@ -622,6 +659,26 @@
 
       <div><strong>Phổ tác dụng chính:</strong> ${escapeHtml(drug.spectrum)}</div>
 
+      ${
+        drug.pharmacology
+          ? `<div class="section-block">
+              <div class="pharm-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                  <h3 class="section-heading" style="margin:0;">Bản chất dược lý (Cơ chế · PK/PD · ADR kinh điển)</h3>
+                  <button type="button" class="btn btn-sm btn-primary" data-open-learn-target="${escapeHtml(drug.pharmacology.targetId || "cell-wall")}">🎓 Xem trên sơ đồ tế bào</button>
+                </div>
+                <div class="pharm-grid">
+                  <div class="pharm-kv"><div class="pharm-k">Đích tác động</div><div class="pharm-v">${escapeHtml(drug.pharmacology.targetSite || "—")}</div></div>
+                  <div class="pharm-kv"><div class="pharm-k">Tính chất</div><div class="pharm-v">${escapeHtml(drug.pharmacology.actionType || "—")}</div></div>
+                  <div class="pharm-kv"><div class="pharm-k">Thông số PK/PD</div><div class="pharm-v">${escapeHtml(drug.pharmacology.pkpd || "—")}</div></div>
+                  <div class="pharm-kv"><div class="pharm-k">ADR kinh điển</div><div class="pharm-v">${escapeHtml(drug.pharmacology.keyAdr || "—")}</div></div>
+                </div>
+                <div style="margin-top:8px; font-size:13px; line-height:1.5;"><strong>Cơ chế phân tử:</strong> ${escapeHtml(drug.pharmacology.mechanism || "—")}</div>
+              </div>
+            </div>`
+          : ""
+      }
+
       <div class="section-block">
         <h3 class="section-heading">Liều dùng đối chiếu theo nguồn</h3>
         ${dosingHtml}
@@ -647,6 +704,9 @@
         scrollPageTopIfMobile();
       });
     }
+    detailEl.querySelectorAll("[data-open-learn-target]").forEach((btn) => {
+      btn.addEventListener("click", () => openLearnTarget(btn.dataset.openLearnTarget));
+    });
     detailEl.querySelectorAll(".open-doc-btn").forEach((btn) => {
       btn.addEventListener("click", () => openDocAt(btn.dataset.docId, btn.dataset.anchor));
     });
@@ -1668,6 +1728,899 @@
     dr.setAttribute("aria-hidden", "true");
   }
 
+  // ---------- Antibiotic Learning Mode (Cell Target, Classes, Matrix, Practice) ----------
+  const TOPIC_LABELS = {
+    all: "Tất cả chủ đề",
+    mechanism: "Cơ chế & Đích",
+    classes: "Phân nhóm & Thế hệ",
+    spectrum: "Phổ tác dụng & Kháng",
+    adr_pkpd: "ADR & PK/PD",
+  };
+
+  function getDrugLabelById(drugId) {
+    const found = DATA.drugs.find((d) => d.id === drugId);
+    return found ? found.name : drugId;
+  }
+
+  function renderLearnView() {
+    const subTabs = ["cell", "classes", "matrix", "practice"];
+    const activeSub = subTabs.includes(state.learnSubTab) ? state.learnSubTab : "cell";
+    state.learnSubTab = activeSub;
+
+    document.querySelectorAll(".learn-subtab").forEach((btn) => {
+      const isAct = btn.dataset.learnTab === activeSub;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-selected", isAct ? "true" : "false");
+    });
+
+    subTabs.forEach((t) => {
+      const panel = document.getElementById(`learn-sub-${t}`);
+      if (panel) {
+        const isAct = t === activeSub;
+        panel.classList.toggle("active", isAct);
+        panel.style.display = isAct ? "block" : "none";
+      }
+    });
+
+    if (activeSub === "cell") renderLearnCell();
+    else if (activeSub === "classes") renderLearnClasses();
+    else if (activeSub === "matrix") renderLearnMatrix();
+    else if (activeSub === "practice") renderLearnPractice();
+  }
+
+  function renderLearnCell() {
+    const root = document.getElementById("learn-sub-cell");
+    if (!root) return;
+    const learn = DATA.learning || {};
+    const targets = learn.targets || [];
+    const classes = learn.classes || [];
+    const pkpd = learn.pkpdSummary || {};
+    const bvs = pkpd.bactericidalVsStatic || {};
+
+    if (!targets.length) {
+      root.innerHTML = `<div class="card">Chưa có dữ liệu học tập.</div>`;
+      return;
+    }
+
+    const activeTarget = targets.find((t) => t.id === state.activeCellTarget) || targets[0];
+    state.activeCellTarget = activeTarget.id;
+    const matchingClasses = classes.filter((c) => (activeTarget.classIds || []).includes(c.id));
+
+    const zoneCls = (id) => `cell-zone${activeTarget.id === id ? " active" : ""}`;
+
+    root.innerHTML = `
+      <div class="cell-diagram-layout">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <h3 class="section-heading" style="margin:0;">Sơ đồ 5 đích tác động trên tế bào vi khuẩn</h3>
+            <span style="font-size:12px; color:var(--text-muted);">Chạm trực tiếp vào vùng trên hình</span>
+          </div>
+          <div class="cell-svg-wrap">
+            <svg viewBox="0 0 420 268" width="420" height="268" role="img" aria-label="Sơ đồ cấu trúc tế bào vi khuẩn và 5 đích tác động kháng sinh" style="width:100%; max-width:420px; height:auto; display:block; margin:0 auto;">
+              <!-- 1. Thành tế bào (Peptidoglycan) -->
+              <g class="${zoneCls("cell-wall")}" data-cell-target="cell-wall" role="button" tabindex="0" aria-label="Đích 1: Thành tế bào Peptidoglycan">
+                <rect x="16" y="20" width="388" height="222" rx="108" fill="rgba(13, 148, 136, 0.14)" stroke="#0f766e" stroke-width="6" stroke-dasharray="10 4" />
+                <rect x="122" y="8" width="176" height="24" rx="12" fill="#0f766e" />
+                <text x="210" y="24" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">1. Thành tế bào (PBP / D-Ala)</text>
+              </g>
+
+              <!-- 2. Màng tế bào chất -->
+              <g class="${zoneCls("membrane")}" data-cell-target="membrane" role="button" tabindex="0" aria-label="Đích 2: Màng tế bào chất">
+                <rect x="34" y="38" width="352" height="186" rx="92" fill="rgba(217, 119, 6, 0.10)" stroke="#d97706" stroke-width="4" />
+                <rect x="142" y="212" width="136" height="24" rx="12" fill="#b45309" />
+                <text x="210" y="228" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">2. Màng tế bào chất</text>
+              </g>
+
+              <!-- Bào tương nền -->
+              <rect x="42" y="46" width="336" height="170" rx="84" fill="rgba(148, 163, 184, 0.10)" pointer-events="none" />
+
+              <!-- 3. Ribosome 30S -->
+              <g class="${zoneCls("ribosome-30s")}" data-cell-target="ribosome-30s" role="button" tabindex="0" aria-label="Đích 3: Ribosome 30S">
+                <ellipse cx="106" cy="118" rx="44" ry="30" fill="rgba(37, 99, 235, 0.18)" stroke="#2563eb" stroke-width="2.5" />
+                <path d="M74 140 Q106 154 138 140" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3" />
+                <rect x="60" y="152" width="94" height="22" rx="11" fill="#1d4ed8" />
+                <text x="106" y="122" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="800">30S</text>
+                <text x="107" y="167" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3. Ribosome 30S</text>
+              </g>
+
+              <!-- 5. Nhân DNA / RNA & Folate -->
+              <g class="${zoneCls("nucleic-folate")}" data-cell-target="nucleic-folate" role="button" tabindex="0" aria-label="Đích 5: Nhân DNA RNA và tổng hợp Folate">
+                <ellipse cx="212" cy="130" rx="48" ry="44" fill="rgba(220, 38, 38, 0.14)" stroke="#dc2626" stroke-width="2.5" />
+                <path d="M182 118 C194 98, 224 106, 212 126 C196 146, 236 152, 240 124 C244 104, 200 132, 184 142" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round" />
+                <rect x="150" y="64" width="124" height="22" rx="11" fill="#b91c1c" />
+                <text x="212" y="79" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">5. DNA / RNA / Folate</text>
+              </g>
+
+              <!-- 4. Ribosome 50S -->
+              <g class="${zoneCls("ribosome-50s")}" data-cell-target="ribosome-50s" role="button" tabindex="0" aria-label="Đích 4: Ribosome 50S">
+                <path d="M276 116 C276 86, 352 86, 352 116 C352 134, 338 144, 314 144 C290 144, 276 134, 276 116 Z" fill="rgba(14, 116, 144, 0.18)" stroke="#0e7490" stroke-width="2.5" />
+                <rect x="267" y="152" width="94" height="22" rx="11" fill="#0e7490" />
+                <text x="314" y="121" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="800">50S</text>
+                <text x="314" y="167" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4. Ribosome 50S</text>
+              </g>
+            </svg>
+          </div>
+          <div class="cell-target-pills" style="margin-top:12px;">
+            ${targets
+              .map(
+                (t, idx) =>
+                  `<button type="button" class="organ-pill ${t.id === activeTarget.id ? "active" : ""}" data-cell-target="${escapeHtml(t.id)}">${idx + 1}. ${escapeHtml(t.shortName)}</button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="badges-row" style="margin-bottom:8px;">
+            <span class="badge badge-aware-access">${escapeHtml(activeTarget.actionType)}</span>
+            <span class="badge badge-tier-2">PK/PD: ${escapeHtml(activeTarget.pkpd)}</span>
+          </div>
+          <h3 style="margin:0 0 8px 0; font-size:18px;">${escapeHtml(activeTarget.name)}</h3>
+          <p style="margin:0 0 10px 0; font-size:13.5px; line-height:1.55;"><strong>Cơ chế tác động:</strong> ${escapeHtml(activeTarget.mechanism)}</p>
+          <div class="mnemonic-box" style="margin-bottom:12px;">
+            <strong>💡 Điểm mấu chốt / Mẹo nhớ:</strong> ${escapeHtml(activeTarget.keyPoint)}
+          </div>
+          <div style="font-size:13px; font-weight:700; margin-bottom:6px;">Các nhóm kháng sinh tác động tại đích này (${matchingClasses.length}):</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+            ${matchingClasses
+              .map(
+                (c) =>
+                  `<button type="button" class="drug-chip-btn" data-jump-target="${escapeHtml(activeTarget.id)}">${escapeHtml(c.name)} →</button>`
+              )
+              .join("")}
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" data-jump-target="${escapeHtml(activeTarget.id)}">📚 Xem chi tiết & mẹo nhớ các nhóm này</button>
+        </div>
+      </div>
+
+      <div class="section-block" style="margin-top:16px;">
+        <div class="card">
+          <h3 class="section-heading">Bảng PK/PD cốt lõi để tối ưu liều (VNACCM 2020 & QĐ 708/BYT)</h3>
+          <div class="table-wrap">
+            <table class="clinical-table">
+              <thead>
+                <tr>
+                  <th>Đặc tính diệt khuẩn</th>
+                  <th>Chỉ số PK/PD</th>
+                  <th>Nhóm kháng sinh</th>
+                  <th>Ứng dụng thực hành lâm sàng</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(pkpd.pkpdRows || [])
+                  .map(
+                    (row) => `
+                  <tr>
+                    <td><strong>${escapeHtml(row.type)}</strong></td>
+                    <td><code>${escapeHtml(row.index)}</code></td>
+                    <td>${escapeHtml(row.classes)}</td>
+                    <td>${escapeHtml(row.clinicalApplication)}</td>
+                  </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" style="margin-top:16px;">
+        <div class="card">
+          <h3 class="section-heading">Phân biệt nhanh: Diệt khuẩn (Bactericidal) vs Kìm khuẩn (Bacteriostatic)</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px;">
+            <div style="border:1px solid var(--border); border-radius:8px; padding:12px; background:var(--bg-soft, var(--surface-alt, transparent));">
+              <div style="font-weight:700; color:var(--accent, #0f766e); margin-bottom:6px;">⚔️ Kháng sinh Diệt khuẩn</div>
+              <ul style="margin:0; padding-left:18px; font-size:13px; line-height:1.55;">
+                ${(bvs.bactericidal || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>
+            <div style="border:1px solid var(--border); border-radius:8px; padding:12px; background:var(--bg-soft, var(--surface-alt, transparent));">
+              <div style="font-weight:700; color:#b45309; margin-bottom:6px;">⏸️ Kháng sinh Kìm khuẩn</div>
+              <ul style="margin:0; padding-left:18px; font-size:13px; line-height:1.55;">
+                ${(bvs.bacteriostatic || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+          ${bvs.note ? `<div class="pearls-box" style="margin-top:10px;"><strong>Lưu ý lâm sàng:</strong> ${escapeHtml(bvs.note)}</div>` : ""}
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll("[data-cell-target]").forEach((el) => {
+      const activate = () => {
+        state.activeCellTarget = el.dataset.cellTarget;
+        renderLearnCell();
+      };
+      el.addEventListener("click", activate);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate();
+        }
+      });
+    });
+
+    root.querySelectorAll("[data-jump-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.classFilterTarget = btn.dataset.jumpTarget || "";
+        state.classSearchQ = "";
+        state.learnSubTab = "classes";
+        renderLearnView();
+        scrollPageTopIfMobile();
+      });
+    });
+  }
+
+  function renderLearnClasses() {
+    const root = document.getElementById("learn-sub-classes");
+    if (!root) return;
+    const learn = DATA.learning || {};
+    const targets = learn.targets || [];
+    const classes = learn.classes || [];
+    const cephs = learn.cephalosporinGenerations || [];
+
+    if (!root.querySelector("#learn-class-search")) {
+      root.innerHTML = `
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+            <input type="search" id="learn-class-search" class="filter-input" style="flex:1; min-width:220px;" placeholder="Tìm phân nhóm, thuốc, mẹo nhớ (vd: LAME, KPC, Linezolid, Colistin)..." value="${escapeHtml(state.classSearchQ)}" />
+          </div>
+          <div class="organ-pills" id="learn-class-target-pills" style="margin-top:0;"></div>
+        </div>
+        <div id="learn-classes-results"></div>
+      `;
+
+      root.querySelector("#learn-class-search").addEventListener("input", (e) => {
+        state.classSearchQ = e.target.value;
+        renderLearnClassesResults();
+      });
+    } else {
+      const inp = root.querySelector("#learn-class-search");
+      if (inp && inp.value !== state.classSearchQ) {
+        inp.value = state.classSearchQ;
+      }
+    }
+
+    const pillsEl = root.querySelector("#learn-class-target-pills");
+    if (pillsEl) {
+      pillsEl.innerHTML = `
+        <button type="button" class="organ-pill ${!state.classFilterTarget ? "active" : ""}" data-cls-target="">Tất cả (${classes.length})</button>
+        ${targets
+          .map(
+            (t) =>
+              `<button type="button" class="organ-pill ${state.classFilterTarget === t.id ? "active" : ""}" data-cls-target="${escapeHtml(t.id)}">${escapeHtml(t.shortName)}</button>`
+          )
+          .join("")}
+      `;
+      pillsEl.querySelectorAll("[data-cls-target]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.classFilterTarget = btn.dataset.clsTarget;
+          renderLearnClasses();
+        });
+      });
+    }
+
+    renderLearnClassesResults(classes, cephs);
+  }
+
+  function renderLearnClassesResults(classesArg, cephsArg) {
+    const resEl = document.getElementById("learn-classes-results");
+    if (!resEl) return;
+    const learn = DATA.learning || {};
+    const classes = classesArg || learn.classes || [];
+    const cephs = cephsArg || learn.cephalosporinGenerations || [];
+
+    const normQ = normalizeText(state.classSearchQ);
+    const filtered = classes.filter((c) => {
+      if (state.classFilterTarget && c.targetId !== state.classFilterTarget) return false;
+      if (!normQ) return true;
+      const hay = normalizeText(
+        [
+          c.name,
+          c.targetLabel,
+          c.actionType,
+          c.pkpd,
+          c.mechanism,
+          c.mnemonic,
+          c.classicAdr,
+          c.resistance,
+          (c.examples || []).map((e) => e.label).join(" "),
+        ].join(" ")
+      );
+      return hay.includes(normQ);
+    });
+
+    const cardsHtml = filtered.length
+      ? `<div class="class-grid">
+          ${filtered
+            .map(
+              (c) => `
+            <div class="class-card">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+                <h4 class="class-card-title">${escapeHtml(c.name)}</h4>
+              </div>
+              <div class="badges-row">
+                <span class="badge badge-tier-1">${escapeHtml(c.targetLabel)}</span>
+                <span class="badge badge-aware-access">${escapeHtml(c.actionType)}</span>
+                <span class="badge badge-tier-2">${escapeHtml(c.pkpd)}</span>
+              </div>
+              <div style="font-size:13px; line-height:1.5;"><strong>Cơ chế:</strong> ${escapeHtml(c.mechanism)}</div>
+              <div class="mnemonic-box"><strong>💡 Mẹo nhớ:</strong> ${escapeHtml(c.mnemonic)}</div>
+              <div style="font-size:12.5px; line-height:1.45;"><strong>⚠️ ADR kinh điển:</strong> ${escapeHtml(c.classicAdr)}</div>
+              <div style="font-size:12.5px; line-height:1.45; color:var(--text-muted);"><strong>🛡️ Đề kháng:</strong> ${escapeHtml(c.resistance)}</div>
+              <div style="font-size:12px; font-weight:700;">Thuốc tiêu biểu (bấm để xem liều):</div>
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                ${(c.examples || [])
+                  .map((ex) =>
+                    ex.drugId
+                      ? `<button type="button" class="drug-chip-btn" data-open-drug="${escapeHtml(ex.drugId)}">${escapeHtml(ex.label)} ↗</button>`
+                      : `<span class="drug-chip-btn" style="opacity:0.78; cursor:default; pointer-events:none;">${escapeHtml(ex.label)}</span>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+            )
+            .join("")}
+        </div>`
+      : `<div class="card">Không tìm thấy phân nhóm kháng sinh phù hợp với bộ lọc.</div>`;
+
+    const cephHtml = `
+      <div class="section-block" style="margin-top:16px;">
+        <div class="card">
+          <h3 class="section-heading">So sánh nhanh 5 Thế hệ Cephalosporin &amp; Siderophore</h3>
+          <div class="table-wrap">
+            <table class="clinical-table">
+              <thead>
+                <tr>
+                  <th>Thế hệ</th>
+                  <th>Đại diện</th>
+                  <th>Gram dương</th>
+                  <th>Gram âm</th>
+                  <th>Pseudomonas</th>
+                  <th>Thấm DNT</th>
+                  <th>Điểm nhớ lâm sàng</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${cephs
+                  .map(
+                    (g) => `
+                  <tr>
+                    <td><strong>${escapeHtml(g.gen)}</strong></td>
+                    <td>${escapeHtml(g.examples)}</td>
+                    <td>${escapeHtml(g.gramPos)}</td>
+                    <td>${escapeHtml(g.gramNeg)}</td>
+                    <td>${escapeHtml(g.pseudomonas)}</td>
+                    <td>${escapeHtml(g.csf)}</td>
+                    <td>${escapeHtml(g.pearl)}</td>
+                  </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+
+    resEl.innerHTML = cardsHtml + cephHtml;
+
+    resEl.querySelectorAll("[data-open-drug]").forEach((btn) => {
+      btn.addEventListener("click", () => openDrugById(btn.dataset.openDrug));
+    });
+  }
+
+  function renderLearnMatrix() {
+    const root = document.getElementById("learn-sub-matrix");
+    if (!root) return;
+    const matrix = (DATA.learning && DATA.learning.spectrumMatrix) || {};
+    const bugs = matrix.bugs || [];
+    const allRows = matrix.rows || [];
+
+    const bugIdx = state.matrixFilterBug;
+    const rows =
+      bugIdx >= 0
+        ? allRows
+            .filter((r) => (r.coverage && r.coverage[bugIdx]) > 0)
+            .sort((a, b) => (b.coverage[bugIdx] || 0) - (a.coverage[bugIdx] || 0))
+        : allRows;
+
+    const covText = (v) => (v === 2 ? "✓+" : v === 1 ? "~" : "—");
+    const covTitle = (v) => (v === 2 ? "Phủ tốt / Ưu tiên" : v === 1 ? "Phủ một phần / Giới hạn" : "Không phủ / Kháng tự nhiên");
+
+    root.innerHTML = `
+      <div class="card" style="margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h3 class="section-heading" style="margin:0 0 4px 0;">Ma trận Phổ tác dụng (18 nhóm kháng sinh × 9 nhóm vi khuẩn)</h3>
+            <div style="font-size:12.5px; color:var(--text-muted);">Chạm vào tên vi khuẩn để lọc nhanh các kháng sinh có hiệu lực. Kéo ngang bảng trên màn hình nhỏ.</div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:12px;">
+            <span><strong class="cov-2" style="padding:2px 6px; border-radius:4px;">✓+</strong> Phủ tốt</span>
+            <span><strong class="cov-1" style="padding:2px 6px; border-radius:4px;">~</strong> Một phần</span>
+            <span><strong class="cov-0" style="padding:2px 6px; border-radius:4px;">—</strong> Không phủ</span>
+          </div>
+        </div>
+        <div class="organ-pills">
+          <button type="button" class="organ-pill ${bugIdx < 0 ? "active" : ""}" data-matrix-bug="-1">Tất cả (${allRows.length} nhóm)</button>
+          ${bugs
+            .map(
+              (b, idx) =>
+                `<button type="button" class="organ-pill ${bugIdx === idx ? "active" : ""}" data-matrix-bug="${idx}">${escapeHtml(b.label)}</button>`
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Nhóm kháng sinh</th>
+                ${bugs
+                  .map(
+                    (b, idx) =>
+                      `<th data-matrix-bug="${idx}" class="${bugIdx === idx ? "bug-col-active" : ""}" style="cursor:pointer;" title="Nhấn để lọc theo ${escapeHtml(b.label)}">${escapeHtml(b.label)}</th>`
+                  )
+                  .join("")}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows
+                .map(
+                  (r) => `
+                <tr>
+                  <td>
+                    <div style="font-weight:700; font-size:12.5px; line-height:1.3;">${escapeHtml(r.group)}</div>
+                    <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${escapeHtml(r.note || "")}</div>
+                    ${
+                      r.drugIds && r.drugIds.length
+                        ? `<div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:5px;">
+                            ${r.drugIds
+                              .map(
+                                (id) =>
+                                  `<button type="button" class="drug-chip-btn" style="font-size:11px; padding:2px 7px;" data-open-drug="${escapeHtml(id)}">${escapeHtml(getDrugLabelById(id))} ↗</button>`
+                              )
+                              .join("")}
+                          </div>`
+                        : ""
+                    }
+                  </td>
+                  ${bugs
+                    .map((b, idx) => {
+                      const v = r.coverage ? r.coverage[idx] : 0;
+                      return `<td class="cov-${v} ${bugIdx === idx ? "bug-col-active" : ""}" title="${escapeHtml(b.label)}: ${covTitle(v)}">${covText(v)}</td>`;
+                    })
+                    .join("")}
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll("[data-matrix-bug]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const clicked = Number(el.dataset.matrixBug);
+        state.matrixFilterBug = clicked === state.matrixFilterBug && clicked >= 0 ? -1 : clicked;
+        renderLearnMatrix();
+      });
+    });
+
+    root.querySelectorAll("[data-open-drug]").forEach((btn) => {
+      btn.addEventListener("click", () => openDrugById(btn.dataset.openDrug));
+    });
+  }
+
+  function startNewQuiz(topic) {
+    const learn = DATA.learning || {};
+    const bank = learn.quiz || [];
+    const activeTopic = topic || state.quizTopic || "all";
+    state.quizTopic = activeTopic;
+    const pool = activeTopic === "all" ? bank.slice() : bank.filter((q) => q.topic === activeTopic);
+    for (let i = pool.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = pool[i];
+      pool[i] = pool[j];
+      pool[j] = tmp;
+    }
+    state.quizSession = {
+      topic: activeTopic,
+      questions: pool.slice(0, Math.min(10, pool.length)),
+      index: 0,
+      answers: {},
+      finished: false,
+    };
+  }
+
+  function renderLearnPractice() {
+    const root = document.getElementById("learn-sub-practice");
+    if (!root) return;
+    const learn = DATA.learning || {};
+    const allCards = learn.flashcards || [];
+    const allQuiz = learn.quiz || [];
+    const mode = state.practiceMode === "quiz" ? "quiz" : "flashcards";
+    state.practiceMode = mode;
+
+    const topics = ["all", "mechanism", "classes", "spectrum", "adr_pkpd"];
+
+    let bodyHtml = "";
+    if (mode === "flashcards") {
+      const masteredSet = new Set(state.fcMastered || []);
+      const masteredCount = allCards.filter((c) => masteredSet.has(c.id)).length;
+      const totalCount = allCards.length;
+      const pct = totalCount ? Math.round((masteredCount / totalCount) * 100) : 0;
+
+      const deck = allCards.filter((c) => {
+        if (state.fcTopic !== "all" && c.topic !== state.fcTopic) return false;
+        if (state.fcUnmasteredOnly && masteredSet.has(c.id)) return false;
+        return true;
+      });
+      if (state.fcIndex >= deck.length) state.fcIndex = 0;
+      if (state.fcIndex < 0) state.fcIndex = 0;
+      const current = deck[state.fcIndex] || null;
+
+      bodyHtml = `
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <strong style="font-size:13.5px;">Tiến độ thuộc bài: ${masteredCount}/${totalCount} thẻ (${pct}%)</strong>
+            <button type="button" class="btn btn-sm" id="fc-reset-btn">↺ Đặt lại tiến độ</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${pct}%;"></div>
+          </div>
+          <div class="organ-pills">
+            ${topics
+              .map(
+                (t) =>
+                  `<button type="button" class="organ-pill ${state.fcTopic === t ? "active" : ""}" data-fc-topic="${t}">${escapeHtml(TOPIC_LABELS[t])}</button>`
+              )
+              .join("")}
+            <button type="button" class="organ-pill ${state.fcUnmasteredOnly ? "active" : ""}" id="fc-unmastered-toggle">Chỉ thẻ chưa thuộc</button>
+          </div>
+        </div>
+
+        ${
+          current
+            ? `
+          <div class="flashcard-box ${state.fcFlipped ? "flipped" : ""}" id="fc-card-surface" role="button" tabindex="0" aria-label="Lật thẻ flashcard">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; width:100%; margin-bottom:12px;">
+              <span class="badge badge-tier-2">${escapeHtml(TOPIC_LABELS[current.topic] || current.topic)}</span>
+              <span style="font-size:12.5px; color:var(--text-muted); font-weight:600;">
+                Thẻ ${state.fcIndex + 1} / ${deck.length}
+                ${masteredSet.has(current.id) ? ' · <strong style="color:var(--accent, #0f766e);">✓ Đã thuộc</strong>' : ""}
+              </span>
+            </div>
+
+            ${
+              !state.fcFlipped
+                ? `
+              <div style="padding:18px 8px; text-align:center;">
+                <div class="flashcard-face-label" style="margin-bottom:8px;">Mặt trước · Câu hỏi gợi nhớ</div>
+                <div class="flashcard-main">${escapeHtml(current.front)}</div>
+                <div style="font-size:12.5px; color:var(--text-muted); margin-top:14px;">Chạm vào thẻ hoặc bấm "Lật thẻ" để xem đáp án</div>
+              </div>
+            `
+                : `
+              <div style="padding:10px 4px;">
+                <div class="flashcard-face-label" style="color:var(--accent, #0f766e); margin-bottom:6px;">Mặt sau · Đáp án chuẩn</div>
+                <div class="flashcard-main" style="margin-bottom:12px;">${escapeHtml(current.back)}</div>
+                ${
+                  current.tip
+                    ? `<div class="mnemonic-box"><strong>💡 Mẹo nhớ / Lâm sàng:</strong> ${escapeHtml(current.tip)}</div>`
+                    : ""
+                }
+              </div>
+            `
+            }
+          </div>
+
+          <div class="flashcard-actions">
+            <button type="button" class="btn btn-sm" id="fc-prev-btn">← Trước</button>
+            <button type="button" class="btn btn-sm btn-primary" id="fc-flip-btn">🔄 Lật thẻ</button>
+            <button type="button" class="btn btn-sm" id="fc-next-btn">Tiếp →</button>
+            <button type="button" class="btn btn-sm" id="fc-unmark-btn">✕ Cần ôn lại</button>
+            <button type="button" class="btn btn-sm btn-primary" id="fc-mark-btn">✓ Đã thuộc</button>
+          </div>
+        `
+            : `
+          <div class="card" style="text-align:center; padding:24px;">
+            <div style="font-size:16px; font-weight:700; margin-bottom:8px;">🎉 Bạn đã thuộc hết các thẻ trong bộ lọc này!</div>
+            <button type="button" class="btn btn-sm btn-primary" id="fc-show-all-btn">Xem lại toàn bộ thẻ</button>
+          </div>
+        `
+        }
+      `;
+    } else {
+      if (!state.quizSession || !state.quizSession.questions.length) {
+        startNewQuiz(state.quizTopic);
+      }
+      const qs = state.quizSession;
+      const questions = qs.questions || [];
+      const correctCount = questions.reduce(
+        (acc, q) => acc + (qs.answers[q.id] === q.answerIndex ? 1 : 0),
+        0
+      );
+
+      const topicBarHtml = `
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <strong style="font-size:13.5px;">Ngân hàng ${allQuiz.length} câu · Đề trắc nghiệm ${questions.length} câu ngẫu nhiên</strong>
+            <button type="button" class="btn btn-sm btn-primary" id="quiz-new-btn">🎲 Tạo đề mới</button>
+          </div>
+          <div class="organ-pills">
+            ${topics
+              .map(
+                (t) =>
+                  `<button type="button" class="organ-pill ${qs.topic === t ? "active" : ""}" data-quiz-topic="${t}">${escapeHtml(TOPIC_LABELS[t])}</button>`
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+
+      if (qs.finished) {
+        const pct = questions.length ? Math.round((correctCount / questions.length) * 100) : 0;
+        bodyHtml =
+          topicBarHtml +
+          `
+          <div class="quiz-card" style="text-align:center;">
+            <h3 style="margin:0 0 8px 0;">Kết quả bài kiểm tra</h3>
+            <div style="font-size:28px; font-weight:800; color:var(--accent, #0f766e); margin-bottom:6px;">${correctCount} / ${questions.length} câu đúng (${pct}%)</div>
+            <p style="margin:0 0 14px 0; color:var(--text-muted); font-size:13.5px;">
+              ${pct >= 80 ? "Xuất sắc! Bạn đã nắm vững cơ chế và phổ kháng sinh." : pct >= 50 ? "Khá tốt! Ôn thêm các câu giải thích bên dưới để chắc kiến thức hơn." : "Hãy ôn lại Sơ đồ tế bào và Ma trận phổ tác dụng rồi thử làm lại nhé!"}
+            </p>
+            <button type="button" class="btn btn-primary" id="quiz-retry-btn">🎲 Làm bộ đề mới</button>
+          </div>
+          <div class="section-block" style="margin-top:14px;">
+            ${questions
+              .map((q, idx) => {
+                const userAns = qs.answers[q.id];
+                const isRight = userAns === q.answerIndex;
+                return `
+                  <div class="card" style="margin-bottom:10px;">
+                    <div style="font-weight:700; font-size:13.5px; margin-bottom:6px;">
+                      Câu ${idx + 1}: ${isRight ? '<span style="color:#15803d;">✓ Đúng</span>' : '<span style="color:#b91c1c;">✕ Sai</span>'} — ${escapeHtml(q.question)}
+                    </div>
+                    <div style="font-size:13px; margin-bottom:6px;">
+                      <strong>Đáp án đúng:</strong> ${escapeHtml(q.options[q.answerIndex])}
+                      ${!isRight && userAns !== undefined ? ` · <span style="color:#b91c1c;">Bạn chọn: ${escapeHtml(q.options[userAns])}</span>` : ""}
+                    </div>
+                    <div class="quiz-explain">${escapeHtml(q.explanation)}</div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+      } else {
+        const q = questions[qs.index];
+        const chosen = qs.answers[q.id];
+        const answered = chosen !== undefined;
+        const letters = ["A", "B", "C", "D"];
+
+        bodyHtml =
+          topicBarHtml +
+          `
+          <div class="quiz-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+              <span class="badge badge-tier-2">${escapeHtml(TOPIC_LABELS[q.topic] || q.topic)}</span>
+              <span style="font-size:12.5px; font-weight:600; color:var(--text-muted);">Câu ${qs.index + 1} / ${questions.length} · Đúng: ${correctCount}</span>
+            </div>
+            <div style="font-size:16px; font-weight:700; line-height:1.45; margin-bottom:14px;">${escapeHtml(q.question)}</div>
+            <div class="quiz-options">
+              ${q.options
+                .map((opt, idx) => {
+                  let cls = "quiz-option";
+                  if (answered) {
+                    if (idx === q.answerIndex) cls += " correct";
+                    else if (idx === chosen) cls += " wrong";
+                  }
+                  return `<button type="button" class="${cls}" data-quiz-opt="${idx}" ${answered ? "disabled" : ""}><strong>${letters[idx]}.</strong> ${escapeHtml(opt)}</button>`;
+                })
+                .join("")}
+            </div>
+            ${
+              answered
+                ? `<div class="quiz-explain" style="margin-top:12px;">
+                    <strong>${chosen === q.answerIndex ? "✓ Chính xác!" : "✕ Chưa đúng."}</strong> ${escapeHtml(q.explanation)}
+                  </div>`
+                : ""
+            }
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:14px;">
+              <button type="button" class="btn btn-sm" id="quiz-prev-btn" ${qs.index === 0 ? "disabled" : ""}>← Câu trước</button>
+              <button type="button" class="btn btn-sm btn-primary" id="quiz-next-btn" ${!answered ? "disabled" : ""}>
+                ${qs.index + 1 >= questions.length ? "Xem kết quả ✓" : "Câu tiếp theo →"}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    root.innerHTML = `
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button type="button" class="btn btn-sm ${mode === "flashcards" ? "btn-primary" : ""}" data-practice-mode="flashcards">🗂️ Flashcards (${allCards.length} thẻ)</button>
+        <button type="button" class="btn btn-sm ${mode === "quiz" ? "btn-primary" : ""}" data-practice-mode="quiz">📝 Trắc nghiệm nhanh (${allQuiz.length} câu)</button>
+      </div>
+      ${bodyHtml}
+    `;
+
+    root.querySelectorAll("[data-practice-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.practiceMode = btn.dataset.practiceMode;
+        if (state.practiceMode === "quiz" && !state.quizSession) {
+          startNewQuiz(state.quizTopic);
+        }
+        renderLearnPractice();
+      });
+    });
+
+    if (mode === "flashcards") {
+      root.querySelectorAll("[data-fc-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.fcTopic = btn.dataset.fcTopic;
+          state.fcIndex = 0;
+          state.fcFlipped = false;
+          renderLearnPractice();
+        });
+      });
+      const unmBtn = document.getElementById("fc-unmastered-toggle");
+      if (unmBtn) {
+        unmBtn.addEventListener("click", () => {
+          state.fcUnmasteredOnly = !state.fcUnmasteredOnly;
+          state.fcIndex = 0;
+          state.fcFlipped = false;
+          renderLearnPractice();
+        });
+      }
+      const resetBtn = document.getElementById("fc-reset-btn");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          state.fcMastered = [];
+          store.set("abx_fc_mastered_v1", []);
+          state.fcIndex = 0;
+          state.fcFlipped = false;
+          renderLearnPractice();
+        });
+      }
+      const showAllBtn = document.getElementById("fc-show-all-btn");
+      if (showAllBtn) {
+        showAllBtn.addEventListener("click", () => {
+          state.fcUnmasteredOnly = false;
+          state.fcTopic = "all";
+          state.fcIndex = 0;
+          renderLearnPractice();
+        });
+      }
+
+      const masteredSet = new Set(state.fcMastered || []);
+      const deck = allCards.filter((c) => {
+        if (state.fcTopic !== "all" && c.topic !== state.fcTopic) return false;
+        if (state.fcUnmasteredOnly && masteredSet.has(c.id)) return false;
+        return true;
+      });
+      const current = deck[state.fcIndex] || null;
+
+      const flipCard = () => {
+        if (!current) return;
+        state.fcFlipped = !state.fcFlipped;
+        renderLearnPractice();
+      };
+      const surf = document.getElementById("fc-card-surface");
+      if (surf) {
+        surf.addEventListener("click", flipCard);
+        surf.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            flipCard();
+          }
+        });
+      }
+      const flipBtn = document.getElementById("fc-flip-btn");
+      if (flipBtn) flipBtn.addEventListener("click", flipCard);
+
+      const prevBtn = document.getElementById("fc-prev-btn");
+      if (prevBtn && deck.length) {
+        prevBtn.addEventListener("click", () => {
+          state.fcIndex = (state.fcIndex - 1 + deck.length) % deck.length;
+          state.fcFlipped = false;
+          renderLearnPractice();
+        });
+      }
+      const nextBtn = document.getElementById("fc-next-btn");
+      if (nextBtn && deck.length) {
+        nextBtn.addEventListener("click", () => {
+          state.fcIndex = (state.fcIndex + 1) % deck.length;
+          state.fcFlipped = false;
+          renderLearnPractice();
+        });
+      }
+      const markBtn = document.getElementById("fc-mark-btn");
+      if (markBtn && current) {
+        markBtn.addEventListener("click", () => {
+          if (!state.fcMastered.includes(current.id)) {
+            state.fcMastered = [...state.fcMastered, current.id];
+            store.set("abx_fc_mastered_v1", state.fcMastered);
+          }
+          state.fcFlipped = false;
+          if (!state.fcUnmasteredOnly && deck.length) {
+            state.fcIndex = (state.fcIndex + 1) % deck.length;
+          }
+          renderLearnPractice();
+        });
+      }
+      const unmarkBtn = document.getElementById("fc-unmark-btn");
+      if (unmarkBtn && current) {
+        unmarkBtn.addEventListener("click", () => {
+          state.fcMastered = (state.fcMastered || []).filter((id) => id !== current.id);
+          store.set("abx_fc_mastered_v1", state.fcMastered);
+          state.fcFlipped = false;
+          if (deck.length) {
+            state.fcIndex = (state.fcIndex + 1) % deck.length;
+          }
+          renderLearnPractice();
+        });
+      }
+    } else {
+      root.querySelectorAll("[data-quiz-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          startNewQuiz(btn.dataset.quizTopic);
+          renderLearnPractice();
+        });
+      });
+      const newBtn = document.getElementById("quiz-new-btn");
+      if (newBtn) {
+        newBtn.addEventListener("click", () => {
+          startNewQuiz(state.quizTopic);
+          renderLearnPractice();
+        });
+      }
+      const retryBtn = document.getElementById("quiz-retry-btn");
+      if (retryBtn) {
+        retryBtn.addEventListener("click", () => {
+          startNewQuiz(state.quizTopic);
+          renderLearnPractice();
+        });
+      }
+      const qs = state.quizSession;
+      if (qs && !qs.finished) {
+        const q = qs.questions[qs.index];
+        root.querySelectorAll("[data-quiz-opt]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (qs.answers[q.id] === undefined) {
+              qs.answers[q.id] = Number(btn.dataset.quizOpt);
+              renderLearnPractice();
+            }
+          });
+        });
+        const qPrev = document.getElementById("quiz-prev-btn");
+        if (qPrev) {
+          qPrev.addEventListener("click", () => {
+            if (qs.index > 0) {
+              qs.index -= 1;
+              renderLearnPractice();
+            }
+          });
+        }
+        const qNext = document.getElementById("quiz-next-btn");
+        if (qNext) {
+          qNext.addEventListener("click", () => {
+            if (qs.index + 1 >= qs.questions.length) {
+              qs.finished = true;
+            } else {
+              qs.index += 1;
+            }
+            renderLearnPractice();
+          });
+        }
+      }
+    }
+  }
+
   // ---------- Theme & Initialization ----------
   function applyTheme(theme) {
     state.theme = theme;
@@ -1684,6 +2637,31 @@
     // Desktop Tabs + Mobile Bottom Nav
     document.querySelectorAll(".tab-btn, .bottom-nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // Learning Mode Entry, Exit & Sub-tabs
+    const learnBtn = document.getElementById("learn-btn");
+    if (learnBtn) {
+      learnBtn.addEventListener("click", () => {
+        if (state.activeTab === "learn") {
+          switchTab(state.lastClinicalTab || "drugs");
+        } else {
+          switchTab("learn");
+        }
+      });
+    }
+    const exitLearnBtn = document.getElementById("exit-learn-btn");
+    if (exitLearnBtn) {
+      exitLearnBtn.addEventListener("click", () => {
+        switchTab(state.lastClinicalTab || "drugs");
+      });
+    }
+    document.querySelectorAll(".learn-subtab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.learnSubTab = btn.dataset.learnTab;
+        renderLearnView();
+        scrollPageTopIfMobile();
+      });
     });
 
     // Theme & Disclaimer

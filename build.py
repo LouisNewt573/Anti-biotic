@@ -209,16 +209,29 @@ def build():
     syndromes = load_json("syndromes.json")
     synonyms = load_json("synonyms.json")
     tiers = load_json("tiers.json")
+    learning = load_json("learning.json")
 
     drug_ids = {d["id"] for d in drugs}
+    target_ids = {t["id"] for t in learning.get("targets", [])}
     for d in drugs:
         if d.get("tier") not in (1, 2, 3, 4):
             raise ValueError(f"Drug {d['id']} has invalid or missing tier: {d.get('tier')}")
+        ph = d.get("pharmacology")
+        if not ph or ph.get("targetId") not in target_ids:
+            raise ValueError(f"Drug {d['id']} has missing/invalid pharmacology targetId")
     for t_obj in tiers.get("tiers", []):
         for organ_id, organ_data in t_obj.get("byOrgan", {}).items():
             for ref in organ_data.get("gramNegDrugs", []) + organ_data.get("gramPosOtherDrugs", []):
                 if ref not in drug_ids:
                     raise ValueError(f"tiers.json tier {t_obj['level']} ({organ_id}) references unknown drug: {ref}")
+    for cls in learning.get("classes", []):
+        for ex in cls.get("examples", []):
+            if ex.get("drugId") and ex["drugId"] not in drug_ids:
+                raise ValueError(f"learning.json class {cls['id']} references unknown drug: {ex['drugId']}")
+    for row in learning.get("spectrumMatrix", {}).get("rows", []):
+        for did in row.get("drugIds", []):
+            if did not in drug_ids:
+                raise ValueError(f"learning.json matrix row {row['group']} references unknown drug: {did}")
 
     docs_meta = []
     all_chunks = []
@@ -271,6 +284,7 @@ def build():
         "syndromes": syndromes,
         "synonyms": synonyms,
         "tiers": tiers,
+        "learning": learning,
         "docs": docs_meta,
         "chunks": all_chunks,
     }
@@ -294,6 +308,7 @@ def build():
     print(f"Output     : {OUT_HTML} ({size_kb:,.1f} KB)")
     print(f"Drugs      : {len(drugs)}")
     print(f"Tiers      : {len(tiers.get('tiers', []))}")
+    print(f"Learn      : {len(learning.get('classes', []))} classes, {len(learning.get('flashcards', []))} flashcards, {len(learning.get('quiz', []))} quiz")
     print(f"Pathogens  : {len(pathogens)}")
     print(f"Syndromes  : {len(syndromes)}")
     print(f"Synonyms   : {len(synonyms)} groups")

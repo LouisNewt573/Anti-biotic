@@ -1,0 +1,829 @@
+{
+  "targets": [
+    {
+      "id": "cell-wall",
+      "name": "Thành tế bào (Peptidoglycan)",
+      "shortName": "Thành tế bào",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT>MIC (Beta-lactam) · AUC/MIC (Glycopeptide)",
+      "mechanism": "Ức chế tổng hợp hoặc liên kết chéo mạng lưới peptidoglycan của vách tế bào vi khuẩn, khiến vách suy yếu và tế bào bị ly giải do áp suất thẩm thấu (tác động mạnh nhất trên vi khuẩn đang phân chia).",
+      "keyPoint": "Beta-lactam gắn vào enzyme PBP (Penicillin-Binding Proteins); Glycopeptide (Vancomycin/Teicoplanin) gắn trực tiếp vào đầu D-Ala-D-Ala của tiền chất peptidoglycan.",
+      "classIds": ["penicillin", "cephalosporin", "carbapenem", "monobactam", "glycopeptide", "fosfomycin"]
+    },
+    {
+      "id": "membrane",
+      "name": "Màng tế bào chất",
+      "shortName": "Màng tế bào",
+      "actionType": "Diệt khuẩn nhanh",
+      "pkpd": "Cpeak/MIC hoặc AUC/MIC",
+      "mechanism": "Phá vỡ trực tiếp cấu trúc và tính thấm chọn lọc của màng tế bào vi khuẩn, gây thoát ion K+ và chất nội bào ra ngoài, dẫn tới khử cực màng và chết tế bào ngay cả khi vi khuẩn không đang phân chia.",
+      "keyPoint": "Polymyxin (Colistin/Polymyxin B) gắn vào LPS màng ngoài vi khuẩn Gram âm; Daptomycin chèn vào màng tế bào Gram dương phụ thuộc ion Ca2+.",
+      "classIds": ["polymyxin", "lipopeptide"]
+    },
+    {
+      "id": "ribosome-30s",
+      "name": "Tiểu đơn vị Ribosome 30S",
+      "shortName": "Ribosome 30S",
+      "actionType": "Kìm khuẩn (trừ Aminoglycoside: Diệt khuẩn)",
+      "pkpd": "Cpeak/MIC (Aminoglycoside) · AUC/MIC (Tetracycline)",
+      "mechanism": "Gắn vào tiểu đơn vị 30S của ribosome vi khuẩn (70S), cản trở gắn aminoacyl-tRNA hoặc gây đọc sai mã mRNA trong quá trình tổng hợp protein.",
+      "keyPoint": "Mẹo nhớ 'Buy AT 30, CCEL at 50': Aminoglycoside & Tetracycline đánh vào 30S! Trong đó Aminoglycoside là ngoại lệ DIỆT KHUẨN dù tác động lên ribosome.",
+      "classIds": ["aminoglycoside", "tetracycline"]
+    },
+    {
+      "id": "ribosome-50s",
+      "name": "Tiểu đơn vị Ribosome 50S",
+      "shortName": "Ribosome 50S",
+      "actionType": "Kìm khuẩn (một số trường hợp diệt khuẩn theo chủng)",
+      "pkpd": "AUC/MIC hoặc fT>MIC",
+      "mechanism": "Gắn vào tiểu đơn vị 50S của ribosome vi khuẩn (70S), ức chế quá trình chuyển vị peptidyl-tRNA, enzyme peptidyl transferase hoặc ngăn hình thành phức hợp khởi đầu 70S (Linezolid).",
+      "keyPoint": "Nhớ 'CCEL at 50': Clindamycin, Chloramphenicol, Erythromycin (Macrolide), Linezolid (Oxazolidinone). Có thể đối kháng nhau nếu phối hợp cùng lúc do cạnh tranh vị trí gắn trên 50S.",
+      "classIds": ["macrolide", "lincosamide", "oxazolidinone", "phenicol"]
+    },
+    {
+      "id": "nucleic-folate",
+      "name": "Nhân DNA / RNA & Tổng hợp Folate",
+      "shortName": "DNA / Folate",
+      "actionType": "Diệt khuẩn (FQ, Nitroimidazole, Rifamycin) · Kìm khuẩn (TMP-SMX đơn lẻ)",
+      "pkpd": "AUC/MIC hoặc Cpeak/MIC",
+      "mechanism": "Ức chế trực tiếp sao chép/phiên mã DNA-RNA (Fluoroquinolone ức chế DNA gyrase & Topoisomerase IV; Rifampicin ức chế RNA polymerase; Metronidazole tạo gốc tự do làm đứt gãy DNA) hoặc chặn chuỗi tổng hợp acid folic (Sulfonamide + Trimethoprim).",
+      "keyPoint": "TMP-SMX kết hợp 2 thuốc kìm khuẩn chặn 2 khâu liên tiếp của con đường tổng hợp acid folic (DHPS và DHFR) → tạo hiệu lực hiệp đồng diệt khuẩn.",
+      "classIds": ["fluoroquinolone", "sulfonamide-tmp", "nitroimidazole", "rifamycin"]
+    }
+  ],
+  "pkpdSummary": {
+    "pkpdRows": [
+      {
+        "type": "Phụ thuộc thời gian (Time-dependent), PAE ngắn/không có",
+        "index": "fT > MIC (≥40–50% khoảng cách liều; ICU hướng tới 100% fT>MIC)",
+        "classes": "Beta-lactam (Penicillin, Cephalosporin, Carbapenem, Aztreonam)",
+        "clinicalApplication": "Chia nhiều lần/ngày hoặc truyền kéo dài 3–4 giờ (hay truyền liên tục) với liều nạp đầu tiên truyền nhanh 30–60 phút."
+      },
+      {
+        "type": "Phụ thuộc nồng độ (Concentration-dependent), PAE kéo dài",
+        "index": "Cpeak / MIC (≥10–12) & AUC0–24 / MIC",
+        "classes": "Aminoglycoside, Daptomycin, Metronidazole, Fluoroquinolone (AUC/MIC ≥125 cho Gram âm)",
+        "clinicalApplication": "Dùng liều cao tập trung 1 lần/ngày (ODA cho Aminoglycoside) để đạt đỉnh cao và giảm tích lũy độc thận."
+      },
+      {
+        "type": "Phụ thuộc thời gian + Tổng phơi nhiễm, PAE trung bình",
+        "index": "AUC0–24 / MIC",
+        "classes": "Vancomycin (AUC/MIC 400–600), Macrolide, Clindamycin, Tetracycline/Tigecycline, Linezolid",
+        "clinicalApplication": "Đảm bảo đủ tổng liều/ngày và làm TDM theo AUC cho Vancomycin thay vì chỉ đo nồng độ đáy đơn thuần."
+      }
+    ],
+    "bactericidalVsStatic": {
+      "bactericidal": [
+        "Beta-lactam (Penicillin, Cephalosporin, Carbapenem, Aztreonam)",
+        "Glycopeptide (Vancomycin, Teicoplanin)",
+        "Aminoglycoside (ngoại lệ diệt khuẩn trong nhóm gắn 30S)",
+        "Fluoroquinolone & Gepotidacin",
+        "Polymyxin (Colistin, Polymyxin B)",
+        "Daptomycin",
+        "Metronidazole",
+        "Fosfomycin & Rifampicin"
+      ],
+      "bacteriostatic": [
+        "Macrolide (Azithromycin, Clarithromycin, Erythromycin)",
+        "Tetracycline & Glycylcycline (Doxycycline, Minocycline, Tigecycline, Eravacycline)",
+        "Lincosamide (Clindamycin)",
+        "Oxazolidinone (Linezolid — kìm khuẩn với tụ cầu/Enterococcus)",
+        "Chloramphenicol",
+        "Sulfonamide / Trimethoprim đơn lẻ (phối hợp TMP-SMX tạo hiệp đồng diệt khuẩn)"
+      ],
+      "note": "Trong các nhiễm khuẩn nặng đe dọa tính mạng, viêm nội tâm mạc, viêm màng não mủ hoặc bệnh nhân giảm bạch cầu trung tính, luôn ưu tiên kháng sinh DIỆT KHUẨN."
+    }
+  },
+  "classes": [
+    {
+      "id": "penicillin",
+      "name": "1. Penicillin & Phối hợp ức chế Beta-lactamase",
+      "targetId": "cell-wall",
+      "targetLabel": "Thành tế bào (PBP)",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Vòng beta-lactam gắn vào enzyme PBP (transpeptidase), ngăn liên kết chéo chuỗi peptidoglycan thành tế bào. Chất ức chế beta-lactamase (clavulanat, sulbactam, tazobactam) bảo vệ penicillin khỏi bị thủy phân.",
+      "mnemonic": "Phân 4 nhóm nhỏ: (1) Tự nhiên [Pen G/V - giang mai, liên cầu], (2) Kháng tụ cầu [Oxacillin/Cloxacillin - MSSA], (3) Phổ mở rộng [Amox/Ampicillin ± BLI], (4) Kháng Pseudomonas [Piperacillin-tazobactam].",
+      "classicAdr": "Phản ứng quá mẫn / sốc phản vệ (dị ứng penicillin), tiêu chảy, tăng men gan ứ mật (amox-clav), tăng độc thận khi phối hợp Vancomycin + Pip-tazo.",
+      "resistance": "Tiết beta-lactamase (penicillinase, ESBL), đột biến PBP (PBP2a ở MRSA kháng mọi beta-lactam trừ ceftaroline).",
+      "examples": [
+        { "label": "Penicillin G / Benzathine Penicillin (Kinh điển)", "drugId": null },
+        { "label": "Oxacillin / Cloxacillin (MSSA - Kinh điển)", "drugId": null },
+        { "label": "Amoxicillin-clavulanate", "drugId": "amoxicillin-clavulanate" },
+        { "label": "Ampicillin-sulbactam", "drugId": "ampicillin-sulbactam" },
+        { "label": "Piperacillin-tazobactam", "drugId": "piperacillin-tazobactam" },
+        { "label": "Pivmecillinam", "drugId": "pivmecillinam" }
+      ]
+    },
+    {
+      "id": "cephalosporin",
+      "name": "2. Cephalosporin (Thế hệ 1 → 5 & Siderophore)",
+      "targetId": "cell-wall",
+      "targetLabel": "Thành tế bào (PBP)",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Gắn vào PBP tương tự penicillin nhưng bền vững hơn trước penicillinase tụ cầu. Từ thế hệ 1 lên 4: phổ Gram âm mở rộng dần, ổn định hơn với beta-lactamase thường nhưng không bền trước ESBL (trừ khi ghép chất ức chế thế hệ mới như avibactam/enmetazobactam hoặc dùng Cefiderocol).",
+      "mnemonic": "Nhớ nhanh 'LAME' là 4 con Cephalosporin BỎ SÓT: Listeria, Atypicals (không điển hình), MRSA (trừ Ceftaroline thế hệ 5), Enterococci.",
+      "classicAdr": "Dị ứng chéo thấp (~1–2% nếu khác chuỗi nhánh R1), sỏi mật giả ở trẻ sơ sinh (Ceftriaxone), rối loạn đông máu NMTT (Cefoperazone), bệnh não/co giật nếu không chỉnh liều thận (Cefepime).",
+      "resistance": "Men ESBL, AmpC cảm ứng, KPC/NDM/OXA-48, đột biến kênh porin.",
+      "examples": [
+        { "label": "Cefazolin (TH1)", "drugId": "cefazolin" },
+        { "label": "Cefuroxime (TH2)", "drugId": "cefuroxime" },
+        { "label": "Cefoxitin (Cephamycin)", "drugId": "cefoxitin" },
+        { "label": "Ceftriaxone (TH3)", "drugId": "ceftriaxone" },
+        { "label": "Ceftazidime (TH3 kháng Ps)", "drugId": "ceftazidime" },
+        { "label": "Cefepime (TH4)", "drugId": "cefepime" },
+        { "label": "Ceftaroline (TH5 phủ MRSA - Kinh điển)", "drugId": null },
+        { "label": "Ceftazidime-avibactam", "drugId": "ceftazidime-avibactam" },
+        { "label": "Ceftolozane-tazobactam", "drugId": "ceftolozane-tazobactam" },
+        { "label": "Cefepime-enmetazobactam", "drugId": "cefepime-enmetazobactam" },
+        { "label": "Cefiderocol (Siderophore)", "drugId": "cefiderocol" }
+      ]
+    },
+    {
+      "id": "carbapenem",
+      "name": "3. Carbapenem & Carbapenem/BLI mới",
+      "targetId": "cell-wall",
+      "targetLabel": "Thành tế bào (PBP)",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC (Truyền kéo dài 3–4h)",
+      "mechanism": "Cấu trúc vòng beta-lactam gắn thêm nhóm hydroxyethyl giúp kháng lại sự thủy phân của cả ESBL lẫn AmpC; phổ rộng nhất trong các beta-lactam cổ điển.",
+      "mnemonic": "Ertapenem = Nhóm 1 (KHÔNG phủ Pseudomonas/Acinetobacter, dùng 1 lần/ngày); Imipenem/Meropenem/Doripenem = Nhóm 2 (CÓ phủ Pseudomonas). Imipenem phải đi kèm Cilastatin chống phân hủy ở thận và dễ gây co giật nhất.",
+      "classicAdr": "Co giật (cao nhất ở Imipenem), giảm mạnh nồng độ Acid Valproic trong máu (gây động kinh tái phát nếu đang dùng valproate).",
+      "resistance": "Men Carbapenemase: KPC (nhóm A), NDM/VIM/IMP (nhóm B - MBL), OXA-48 (nhóm D) và mất porin OprD.",
+      "examples": [
+        { "label": "Ertapenem", "drugId": "ertapenem" },
+        { "label": "Meropenem", "drugId": "meropenem" },
+        { "label": "Imipenem-cilastatin", "drugId": "imipenem-cilastatin" },
+        { "label": "Doripenem", "drugId": "doripenem" },
+        { "label": "Meropenem-vaborbactam", "drugId": "meropenem-vaborbactam" },
+        { "label": "Imipenem-cilastatin-relebactam", "drugId": "imipenem-cilastatin-relebactam" },
+        { "label": "Sulopenem (Thiopenem uống)", "drugId": "sulopenem" }
+      ]
+    },
+    {
+      "id": "monobactam",
+      "name": "4. Monobactam (Aztreonam & Aztreonam-avibactam)",
+      "targetId": "cell-wall",
+      "targetLabel": "Thành tế bào (PBP3 Gram âm)",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "fT > MIC",
+      "mechanism": "Cấu trúc beta-lactam đơn vòng chỉ gắn vào PBP3 của trực khuẩn Gram âm hiếu khí (KHÔNG tác dụng trên Gram dương hay kỵ khí). Điểm vàng: bền vững tự nhiên trước men metallo-beta-lactamase (NDM, VIM, IMP).",
+      "mnemonic": "An toàn khi dị ứng penicillin! Đơn độc bị ESBL/AmpC phá hủy nên khi trị NDM-CRE phải ghép với Avibactam (Aztreonam-avibactam hoặc Ceftazidime-avibactam + Aztreonam).",
+      "classicAdr": "Tăng men gan khi dùng liều cao 6–8 g/ngày; hiếm dị ứng chéo (chú ý dị ứng chéo tiềm tàng với ceftazidime do giống chuỗi nhánh).",
+      "resistance": "Bị thủy phân bởi ESBL, AmpC, KPC nếu không có avibactam đi kèm.",
+      "examples": [
+        { "label": "Aztreonam", "drugId": "aztreonam" },
+        { "label": "Aztreonam-avibactam", "drugId": "aztreonam-avibactam" }
+      ]
+    },
+    {
+      "id": "glycopeptide",
+      "name": "5. Glycopeptide (Vancomycin, Teicoplanin)",
+      "targetId": "cell-wall",
+      "targetLabel": "Thành tế bào (D-Ala-D-Ala)",
+      "actionType": "Diệt khuẩn (trừ Enterococcus: Kìm khuẩn)",
+      "pkpd": "AUC0–24 / MIC (mục tiêu 400–600 mg·h/L)",
+      "mechanism": "Phân tử lớn gắn trực tiếp vào đầu tận cùng D-alanyl-D-alanine của chuỗi pentapeptide tiền thân peptidoglycan, chặn bước transglycosylation và transpeptidation. Không qua được màng ngoài vi khuẩn Gram âm nên CHỈ phủ Gram dương.",
+      "mnemonic": "Chỉ đánh Gram dương! Nếu cấy ra MSSA thì phải xuống thang ngay sang Cefazolin/Oxacillin (Vancomycin diệt MSSA kém hơn beta-lactam).",
+      "classicAdr": "Hội chứng đỏ bừng cổ/người khi truyền nhanh (Red man / Vancomycin infusion reaction — truyền chậm ≥60–90 phút), độc thận (tăng mạnh khi ghép Pip-tazo hoặc Aminoglycoside), độc tai.",
+      "resistance": "VRE đổi đầu D-Ala-D-Ala thành D-Ala-D-Lac (gen vanA, vanB).",
+      "examples": [
+        { "label": "Vancomycin", "drugId": "vancomycin" },
+        { "label": "Teicoplanin", "drugId": "teicoplanin" }
+      ]
+    },
+    {
+      "id": "fosfomycin",
+      "name": "6. Fosfomycin (Phosphonic acid)",
+      "targetId": "cell-wall",
+      "targetLabel": "Thành tế bào (Khâu đầu tiên MurA)",
+      "actionType": "Diệt khuẩn",
+      "pkpd": "AUC / MIC hoặc fT > MIC",
+      "mechanism": "Ức chế không hồi phục enzyme MurA (enolpyruvyl transferase), chặn bước đầu tiên tổng hợp acid N-acetylmuramic trong bào tương trước khi tạo peptidoglycan.",
+      "mnemonic": "Phân tử siêu nhỏ thấm nước tiểu và dịch não tủy cực tốt; dạng uống chỉ trị uUTI do E. coli (K. pneumoniae thường có gen fosA tự kháng).",
+      "classicAdr": "Tiêu chảy nhẹ (dạng uống); tăng natri máu, hạ kali máu và quá tải dịch ở suy tim/người già (dạng truyền TM chứa hàm lượng Na+ rất cao).",
+      "resistance": "Gen fosA thủy phân thuốc (phổ biến ở Klebsiella, Pseudomonas) hoặc đột biến kênh vận chuyển GlpT/UhpT.",
+      "examples": [
+        { "label": "Fosfomycin (Uống 3g & IV)", "drugId": "fosfomycin" }
+      ]
+    },
+    {
+      "id": "polymyxin",
+      "name": "7. Polymyxin (Colistin, Polymyxin B)",
+      "targetId": "membrane",
+      "targetLabel": "Màng ngoài & màng tế bào Gram âm",
+      "actionType": "Diệt khuẩn nhanh",
+      "pkpd": "AUC / MIC",
+      "mechanism": "Phân tử mang điện dương gắn tĩnh điện vào phần lipid A (mang điện âm) của LPS màng ngoài vi khuẩn Gram âm, đẩy ion Ca2+/Mg2+ làm phá vỡ màng tế bào chất như chất tẩy.",
+      "mnemonic": "Kháng tự nhiên 'PPMS' + Gram dương: Proteus, Providencia, Morganella, Serratia (và Burkholderia). Colistin (CMS) thải qua thận tốt cho UTI; Polymyxin B không cần chỉnh liều thận tốt cho nhiễm toàn thân.",
+      "classicAdr": "Độc tính thận rất cao (tổn thương ống thận cấp), độc thần kinh (tê quanh miệng, chóng mặt, yếu cơ/suy hô hấp), co thắt phế quản khi khí dung.",
+      "resistance": "Biến đổi lipid A qua gen mcr-1 (plasmid) hoặc đột biến nhiễm sắc thể (mgrB, pmrAB).",
+      "examples": [
+        { "label": "Colistin (Polymyxin E)", "drugId": "colistin" },
+        { "label": "Polymyxin B", "drugId": "polymyxin-b" }
+      ]
+    },
+    {
+      "id": "lipopeptide",
+      "name": "8. Lipopeptide (Daptomycin)",
+      "targetId": "membrane",
+      "targetLabel": "Màng tế bào Gram dương",
+      "actionType": "Diệt khuẩn nhanh theo nồng độ",
+      "pkpd": "Cpeak / MIC & AUC / MIC",
+      "mechanism": "Phụ thuộc ion Ca2+ để gắn vào màng tế bào vi khuẩn Gram dương, tạo kênh thoát K+ làm khử cực màng nhanh chóng và ngừng tổng hợp DNA/RNA/protein.",
+      "mnemonic": "Vũ khí hàng đầu trị MRSA/VRE nhiễm khuẩn huyết & viêm nội tâm mạc, NHƯNG 'Daptomycin BỊ PHỔI NUỐT CHỬNG' (bất hoạt bởi chất surfactant phế nang → CHỐNG CHỈ ĐỊNH trong viêm phổi).",
+      "classicAdr": "Tăng men cơ CPK, đau cơ/tiêu cơ vân (cần theo dõi CPK hàng tuần), viêm phổi tăng bạch cầu ái toan (hiếm).",
+      "resistance": "Đổi điện tích bề mặt màng tế bào (gen mprF).",
+      "examples": [
+        { "label": "Daptomycin", "drugId": "daptomycin" }
+      ]
+    },
+    {
+      "id": "aminoglycoside",
+      "name": "9. Aminoglycoside (Amikacin, Gentamicin, Tobramycin, Plazomicin)",
+      "targetId": "ribosome-30s",
+      "targetLabel": "Ribosome 30S (Diệt khuẩn)",
+      "actionType": "Diệt khuẩn (Hiệp đồng với Beta-lactam)",
+      "pkpd": "Cpeak / MIC ≥ 10–12 (Hiệu ứng hậu KS kéo dài)",
+      "mechanism": "Cần oxy để vận chuyển chủ động qua màng (vì thế KHÔNG tác dụng trên vi khuẩn kỵ khí), gắn không hồi phục vào tiểu đơn vị 30S gây đọc sai mã mRNA và tạo protein dị thường làm hỏng màng.",
+      "mnemonic": "Mẹo: 'Ngoại lệ DIỆT KHUẨN ở 30S · KHÔNG KỴ KHÍ · ODA 1 lần/ngày giảm độc thận'. Phối hợp beta-lactam tạo hiệu ứng hiệp đồng (beta-lactam mở vách cho aminoglycoside chui vào).",
+      "classicAdr": "Độc thận (hồi phục nếu ngừng sớm), độc tai không hồi phục (tiền đình & ốc tai), ức chế dẫn truyền thần kinh–cơ (tránh ở bệnh nhân nhược cơ).",
+      "resistance": "Enzyme biến đổi aminoglycoside (AME) và 16S rRNA methyltransferase (làm kháng cả plazomicin ở chủng NDM).",
+      "examples": [
+        { "label": "Amikacin", "drugId": "amikacin" },
+        { "label": "Gentamicin", "drugId": "gentamicin" },
+        { "label": "Tobramycin", "drugId": "tobramycin" },
+        { "label": "Plazomicin", "drugId": "plazomicin" }
+      ]
+    },
+    {
+      "id": "tetracycline",
+      "name": "10. Tetracycline & Glycylcycline / Fluorocycline",
+      "targetId": "ribosome-30s",
+      "targetLabel": "Ribosome 30S (Kìm khuẩn)",
+      "actionType": "Kìm khuẩn",
+      "pkpd": "AUC0–24 / MIC",
+      "mechanism": "Gắn thuận nghịch vào vị trí A của tiểu đơn vị 30S, ngăn aminoacyl-tRNA gắn vào phức hợp mRNA–ribosome, qua đó ức chế kéo dài chuỗi polypeptide.",
+      "mnemonic": "Phủ cực tốt vi khuẩn NỘI BÀO/KHÔNG ĐIỂN HÌNH (Chlamydia, Mycoplasma, Rickettsia/sốt mò). Tigecycline & Eravacycline kháng được nhiều bơm tống thuốc nên đánh được CRE/CRAB/VRE nhưng KHÔNG phủ Pseudomonas/Proteus và KHÔNG dùng cho nhiễm khuẩn huyết hoặc UTI.",
+      "classicAdr": "Loét thực quản (Doxycycline — uống nhiều nước, ngồi thẳng 30p), biến màu răng & chậm phát triển xương ở trẻ <8 tuổi/thai kỳ (tránh trừ khi tối cần thiết), buồn nôn/nôn và tăng tỷ lệ tử vong nếu dùng Tigecycline cho BSI.",
+      "resistance": "Bơm tống thuốc (efflux pumps) và protein bảo vệ ribosome.",
+      "examples": [
+        { "label": "Doxycycline", "drugId": "doxycycline" },
+        { "label": "Minocycline", "drugId": "minocycline" },
+        { "label": "Tigecycline (Glycylcycline)", "drugId": "tigecycline" },
+        { "label": "Eravacycline (Fluorocycline)", "drugId": "eravacycline" }
+      ]
+    },
+    {
+      "id": "macrolide",
+      "name": "11. Macrolide (Azithromycin, Clarithromycin, Erythromycin)",
+      "targetId": "ribosome-50s",
+      "targetLabel": "Ribosome 50S",
+      "actionType": "Kìm khuẩn",
+      "pkpd": "AUC / MIC (Azithromycin) · fT > MIC",
+      "mechanism": "Gắn vào vị trí 23S rRNA thuộc tiểu đơn vị 50S, chặn đường hầm thoát polypeptide và ngăn bước chuyển vị (translocation).",
+      "mnemonic": "Chủ lực cho vi khuẩn không điển hình (Legionella, Mycoplasma, Chlamydia), ho gà, Campylobacter. Lưu ý tỷ lệ S. pneumoniae kháng macrolide ở Việt Nam rất cao (>70–80%) nên không dùng đơn trị cho viêm phổi cộng đồng nặng.",
+      "classicAdr": "Kéo dài khoảng QT (xoắn đỉnh), rối loạn tiêu hóa (kích thích motilin — mạnh nhất ở Erythromycin), ức chế men gan CYP3A4 (mạnh ở Erythromycin & Clarithromycin; Azithromycin ít tương tác CYP nhất).",
+      "resistance": "Methyl hóa 23S rRNA (gen erm) và bơm tống thuốc (mef).",
+      "examples": [
+        { "label": "Azithromycin", "drugId": "azithromycin" },
+        { "label": "Clarithromycin / Erythromycin (Kinh điển)", "drugId": null }
+      ]
+    },
+    {
+      "id": "lincosamide",
+      "name": "12. Lincosamide (Clindamycin) & Phenicol",
+      "targetId": "ribosome-50s",
+      "targetLabel": "Ribosome 50S",
+      "actionType": "Kìm khuẩn",
+      "pkpd": "AUC / MIC hoặc fT > MIC",
+      "mechanism": "Gắn vào tiểu đơn vị 50S ức chế kéo dài chuỗi peptide; đặc biệt Clindamycin còn ức chế sản xuất ngoại độc tố của liên cầu/tụ cầu trong viêm cân cơ hoại tử hoặc hội chứng sốc độc tố.",
+      "mnemonic": "Quy tắc kinh điển: 'Clindamycin trị kỵ khí TRÊN CƠ HOÀNH (họng, phổi hít, áp xe phổi), Metronidazole trị kỵ khí DƯỚI CƠ HOÀNH (ổ bụng, C. difficile)'. Chloramphenicol ức chế peptidyl transferase 50S, thấm não rất tốt nhưng dễ suy tủy.",
+      "classicAdr": "Clindamycin: nguy cơ rất cao gây tiêu chảy do Clostridioides difficile. Chloramphenicol: suy tủy xương (thiếu máu bất sản không hồi phục) và hội chứng xám ở trẻ sơ sinh.",
+      "resistance": "Gen erm (kháng chéo nhóm MLSB: Macrolide–Lincosamide–Streptogramin B, test D-zone dương tính).",
+      "examples": [
+        { "label": "Clindamycin (Kinh điển)", "drugId": null },
+        { "label": "Chloramphenicol (Kinh điển)", "drugId": null }
+      ]
+    },
+    {
+      "id": "oxazolidinone",
+      "name": "13. Oxazolidinone (Linezolid)",
+      "targetId": "ribosome-50s",
+      "targetLabel": "Ribosome 50S (Khâu khởi đầu 70S)",
+      "actionType": "Kìm khuẩn (diệt khuẩn yếu trên liên cầu)",
+      "pkpd": "AUC0–24 / MIC & fT > MIC",
+      "mechanism": "Gắn vào tiểu đơn vị 50S tại vị trí đặc hiệu ngăn hình thành phức hợp khởi đầu 70S (cơ chế khác biệt nên ít kháng chéo với Macrolide/Clindamycin).",
+      "mnemonic": "Sinh khả dụng uống 100%, KHÔNG cần chỉnh liều suy thận, thấm mô phổi vượt trội Vancomycin (lựa chọn hàng đầu cho viêm phổi MRSA và VRE).",
+      "classicAdr": "Ức chế tủy xương / giảm tiểu cầu (tăng mạnh khi dùng >10–14 ngày), bệnh thần kinh ngoại biên/thị giác khi dùng kéo dài, hội chứng Serotonin nếu phối hợp SSRI/SNRI (do ức chế MAO yếu), nhiễm toan lactic.",
+      "resistance": "Đột biến 23S rRNA hoặc gen cfr.",
+      "examples": [
+        { "label": "Linezolid", "drugId": "linezolid" }
+      ]
+    },
+    {
+      "id": "fluoroquinolone",
+      "name": "14. Fluoroquinolone & Đường DNA / Folate",
+      "targetId": "nucleic-folate",
+      "targetLabel": "DNA / RNA & Acid Folic",
+      "actionType": "Diệt khuẩn (FQ, Metronidazole, Rifampicin, TMP-SMX phối hợp)",
+      "pkpd": "AUC / MIC & Cpeak / MIC",
+      "mechanism": "• Fluoroquinolone (& Gepotidacin): ức chế DNA gyrase (ưu thế ở Gram âm) và Topoisomerase IV (ưu thế ở Gram dương).\n• TMP-SMX: chặn 2 bước tổng hợp THF (SMX ức chế DHPS, TMP ức chế DHFR).\n• Metronidazole: khử nhóm nitro trong môi trường kỵ khí tạo gốc tự do làm đứt gãy DNA.\n• Rifampicin: ức chế RNA polymerase phụ thuộc DNA.",
+      "mnemonic": "Ciprofloxacin mạnh trên Gram âm & Pseudomonas; Levofloxacin/Moxifloxacin gọi là 'Quinolone hô hấp' (phủ phế cầu), nhưng Moxifloxacin KHÔNG đạt nồng độ nước tiểu nên KHÔNG dùng cho UTI!",
+      "classicAdr": "FQ: đứt gân Achilles, kéo dài QT, phình/tách động mạch chủ, rối loạn đường huyết/thần kinh TW, chống chỉ định tương đối trẻ em/thai kỳ. TMP-SMX: tăng K+ máu, hội chứng Stevens-Johnson, thiếu máu hồng cầu to, tan máu ở thiếu G6PD. Rifampicin: dịch tiết màu đỏ cam, cảm ứng CYP450 cực mạnh.",
+      "resistance": "Đột biến gyrA/parC (QRDR), plasmid qnr, hoặc biến đổi enzyme đích DHFR/DHPS.",
+      "examples": [
+        { "label": "Ciprofloxacin", "drugId": "ciprofloxacin" },
+        { "label": "Levofloxacin", "drugId": "levofloxacin" },
+        { "label": "Moxifloxacin", "drugId": "moxifloxacin" },
+        { "label": "Gepotidacin (Mới 2025)", "drugId": "gepotidacin" },
+        { "label": "Trimethoprim-sulfamethoxazole", "drugId": "tmp-smx" },
+        { "label": "Metronidazole", "drugId": "metronidazole" },
+        { "label": "Nitrofurantoin (Làm hỏng DNA)", "drugId": "nitrofurantoin" },
+        { "label": "Rifampicin (Kinh điển)", "drugId": null }
+      ]
+    }
+  ],
+  "cephalosporinGenerations": [
+    {
+      "gen": "Thế hệ 1",
+      "examples": "Cefazolin (IV), Cefalexin (PO)",
+      "gramPos": "Rất mạnh (MSSA, Streptococcus)",
+      "gramNeg": "Hẹp (E. coli, Klebsiella cộng đồng)",
+      "pseudomonas": "Không",
+      "csf": "Kém (không trị viêm màng não)",
+      "pearl": "Chuẩn mực dự phòng phẫu thuật & nhiễm khuẩn huyết do MSSA."
+    },
+    {
+      "gen": "Thế hệ 2",
+      "examples": "Cefuroxime (IV/PO), Cefaclor (PO) · Cephamycin: Cefoxitin",
+      "gramPos": "Trung bình (kém TH1 một chút)",
+      "gramNeg": "Mở rộng thêm H. influenzae, M. catarrhalis; Cephamycin thêm kỵ khí",
+      "pseudomonas": "Không",
+      "csf": "Cefuroxime thấm được nhưng KHÔNG còn dùng trị viêm màng não",
+      "pearl": "Phù hợp nhiễm khuẩn hô hấp/tiết niệu/da cộng đồng nhẹ."
+    },
+    {
+      "gen": "Thế hệ 3 (Không phủ Ps)",
+      "examples": "Ceftriaxone, Cefotaxime, Cefixime (PO)",
+      "gramPos": "Tốt trên S. pneumoniae, liên cầu (kém trên tụ cầu)",
+      "gramNeg": "Mạnh trên Enterobacterales không ESBL, N. meningitidis, N. gonorrhoeae",
+      "pseudomonas": "Không",
+      "csf": "Rất tốt (đầu tay viêm màng não mủ)",
+      "pearl": "Cảm ứng AmpC → tránh dùng cho E. cloacae, K. aerogenes, C. freundii, H. alvei."
+    },
+    {
+      "gen": "Thế hệ 3 (Phủ Pseudomonas)",
+      "examples": "Ceftazidime, Cefoperazone (± Sulbactam)",
+      "gramPos": "Yếu hơn Ceftriaxone rõ rệt",
+      "gramNeg": "Mạnh Gram âm + P. aeruginosa + B. pseudomallei (Whitmore)",
+      "pseudomonas": "Có (trừ khi kháng)",
+      "csf": "Ceftazidime thấm tốt (viêm màng não sau phẫu thuật sọ não)",
+      "pearl": "KHÔNG dùng đơn độc trị liên cầu/phế cầu cộng đồng hoặc S. maltophilia."
+    },
+    {
+      "gen": "Thế hệ 4",
+      "examples": "Cefepime (+ mới: Cefepime-enmetazobactam)",
+      "gramPos": "Mạnh tương đương Ceftriaxone (cả MSSA, phế cầu)",
+      "gramNeg": "Mạnh + BỀN VỮNG với AmpC cảm ứng; Cefepime-enmetazobactam phủ cả ESBL",
+      "pseudomonas": "Có",
+      "csf": "Tốt",
+      "pearl": "Lựa chọn số 1 của IDSA 2026 cho AmpC-E; bắt buộc chỉnh liều thận tránh co giật."
+    },
+    {
+      "gen": "Thế hệ 5 & Siderophore",
+      "examples": "Ceftaroline (TH5) · Cefiderocol (Siderophore)",
+      "gramPos": "Ceftaroline: DUY NHẤT trong nhóm Cephalosporin phủ được MRSA",
+      "gramNeg": "Cefiderocol: Phủ CRE (gồm cả NDM/MBL), DTR-PA, CRAB, S. maltophilia",
+      "pseudomonas": "Ceftaroline: Không · Cefiderocol: Có (kể cả DTR)",
+      "csf": "Dữ liệu hạn chế",
+      "pearl": "Ceftaroline không phủ Pseudomonas/ESBL; Cefiderocol là vũ khí cứu cánh Bậc 4."
+    }
+  ],
+  "spectrumMatrix": {
+    "bugs": [
+      { "id": "mssa", "label": "MSSA" },
+      { "id": "mrsa", "label": "MRSA" },
+      { "id": "strep", "label": "Phế cầu / Strep" },
+      { "id": "entero", "label": "Enterococcus" },
+      { "id": "gnb", "label": "Gram âm thường" },
+      { "id": "esbl", "label": "ESBL-E" },
+      { "id": "pseudo", "label": "P. aeruginosa" },
+      { "id": "anaerobe", "label": "Kỵ khí" },
+      { "id": "atypical", "label": "Không điển hình" }
+    ],
+    "rows": [
+      {
+        "group": "Penicillin kháng tụ cầu (Oxacillin) / Cefazolin (TH1)",
+        "note": "Đặc hiệu MSSA & Liên cầu",
+        "drugIds": ["cefazolin"],
+        "coverage": [2, 0, 2, 0, 1, 0, 0, 0, 0]
+      },
+      {
+        "group": "Amoxicillin-clavulanate / Ampicillin-sulbactam",
+        "note": "Phủ thêm kỵ khí & cộng đồng",
+        "drugIds": ["amoxicillin-clavulanate", "ampicillin-sulbactam"],
+        "coverage": [2, 0, 2, 2, 1, 0, 0, 2, 0]
+      },
+      {
+        "group": "Cefuroxime (TH2)",
+        "note": "Hô hấp/tiết niệu nhẹ",
+        "drugIds": ["cefuroxime"],
+        "coverage": [2, 0, 2, 0, 1, 0, 0, 0, 0]
+      },
+      {
+        "group": "Ceftriaxone / Cefotaxime (TH3 không Ps)",
+        "note": "Thấm màng não rất tốt",
+        "drugIds": ["ceftriaxone", "cefotaxime"],
+        "coverage": [1, 0, 2, 0, 2, 0, 0, 0, 0]
+      },
+      {
+        "group": "Ceftazidime (TH3 kháng Ps)",
+        "note": "Mạnh Pseudomonas & Whitmore",
+        "drugIds": ["ceftazidime"],
+        "coverage": [0, 0, 0, 0, 2, 0, 2, 0, 0]
+      },
+      {
+        "group": "Cefepime (TH4)",
+        "note": "Ưu tiên AmpC-E & Pseudomonas",
+        "drugIds": ["cefepime"],
+        "coverage": [2, 0, 2, 0, 2, 0, 2, 0, 0]
+      },
+      {
+        "group": "Piperacillin-tazobactam",
+        "note": "Phổ rộng bệnh viện + kỵ khí",
+        "drugIds": ["piperacillin-tazobactam"],
+        "coverage": [2, 0, 2, 2, 2, 1, 2, 2, 0]
+      },
+      {
+        "group": "Ertapenem (Carbapenem Nhóm 1)",
+        "note": "Phủ ESBL, KHÔNG phủ Ps",
+        "drugIds": ["ertapenem"],
+        "coverage": [2, 0, 2, 0, 2, 2, 0, 2, 0]
+      },
+      {
+        "group": "Meropenem / Imipenem (Carbapenem Nhóm 2)",
+        "note": "Phổ cực rộng ICU",
+        "drugIds": ["meropenem", "imipenem-cilastatin", "doripenem"],
+        "coverage": [2, 0, 2, 1, 2, 2, 2, 2, 0]
+      },
+      {
+        "group": "Ceftazidime-avibactam / Meropenem-vaborbactam",
+        "note": "Bậc 4 (CRE KPC/OXA-48; CAZ-AVI phủ cả DTR-PA)",
+        "drugIds": ["ceftazidime-avibactam", "meropenem-vaborbactam"],
+        "coverage": [0, 0, 0, 0, 2, 2, 2, 0, 0]
+      },
+      {
+        "group": "Ciprofloxacin",
+        "note": "Mạnh Gram âm & Pseudomonas",
+        "drugIds": ["ciprofloxacin"],
+        "coverage": [1, 0, 0, 0, 2, 1, 2, 0, 2]
+      },
+      {
+        "group": "Levofloxacin / Moxifloxacin (Quinolone hô hấp)",
+        "note": "Moxifloxacin thêm kỵ khí nhưng bỏ Pseudomonas & UTI",
+        "drugIds": ["levofloxacin", "moxifloxacin"],
+        "coverage": [1, 0, 2, 0, 2, 1, 1, 1, 2]
+      },
+      {
+        "group": "Aminoglycoside (Amikacin, Gentamicin, Tobramycin)",
+        "note": "Diệt khuẩn Gram âm; KHÔNG kỵ khí",
+        "drugIds": ["amikacin", "gentamicin", "tobramycin"],
+        "coverage": [1, 0, 0, 1, 2, 1, 2, 0, 0]
+      },
+      {
+        "group": "Macrolide (Azithromycin) / Doxycycline",
+        "note": "Chủ lực không điển hình; Doxy phủ thêm MRSA nhẹ",
+        "drugIds": ["azithromycin", "doxycycline"],
+        "coverage": [1, 1, 1, 0, 0, 0, 0, 0, 2]
+      },
+      {
+        "group": "TMP-SMX (Co-trimoxazole)",
+        "note": "MRSA cộng đồng, UTI, S. maltophilia, PJP",
+        "drugIds": ["tmp-smx"],
+        "coverage": [2, 2, 1, 0, 2, 1, 0, 0, 0]
+      },
+      {
+        "group": "Vancomycin / Teicoplanin / Daptomycin",
+        "note": "Đặc hiệu Gram dương (MRSA); Daptomycin phủ cả VRE",
+        "drugIds": ["vancomycin", "teicoplanin", "daptomycin"],
+        "coverage": [2, 2, 2, 2, 0, 0, 0, 1, 0]
+      },
+      {
+        "group": "Linezolid",
+        "note": "MRSA (nhất là viêm phổi) & VRE",
+        "drugIds": ["linezolid"],
+        "coverage": [2, 2, 2, 2, 0, 0, 0, 1, 0]
+      },
+      {
+        "group": "Metronidazole / Clindamycin",
+        "note": "Metronidazole thuần kỵ khí dưới cơ hoành; Clindamycin thêm Gram dương",
+        "drugIds": ["metronidazole"],
+        "coverage": [1, 1, 1, 0, 0, 0, 0, 2, 0]
+      }
+    ]
+  },
+  "flashcards": [
+    { "id": "fc1", "topic": "mechanism", "front": "5 đích tác động chính của kháng sinh trên tế bào vi khuẩn là gì?", "back": "1. Thành tế bào (Peptidoglycan)\n2. Màng tế bào chất\n3. Tiểu đơn vị Ribosome 30S\n4. Tiểu đơn vị Ribosome 50S\n5. Tổng hợp DNA / RNA & Acid Folic", "tip": "Nhớ quy tắc Ribosome: 'Buy AT 30 (Aminoglycoside, Tetracycline), CCEL at 50 (Clindamycin, Chloramphenicol, Erythromycin/Macrolide, Linezolid)'." },
+    { "id": "fc2", "topic": "mechanism", "front": "Kháng sinh nào tác động lên Ribosome 30S nhưng lại có tác dụng DIỆT KHUẨN thay vì kìm khuẩn?", "back": "Nhóm Aminoglycoside (Amikacin, Gentamicin, Tobramycin, Plazomicin).", "tip": "Chúng gây đọc sai mã mRNA tạo protein dị thường chèn làm hỏng màng tế bào vi khuẩn." },
+    { "id": "fc3", "topic": "mechanism", "front": "Vì sao nhóm Glycopeptide (Vancomycin) chỉ diệt được Gram dương mà không diệt được Gram âm?", "back": "Do phân tử Vancomycin rất lớn, không thể chui qua kênh porin của màng ngoài tế bào vi khuẩn Gram âm để tiếp cận đầu D-Ala-D-Ala.", "tip": "Vancomycin gắn trực tiếp vào đầu D-Ala-D-Ala chứ KHÔNG gắn PBP như beta-lactam." },
+    { "id": "fc4", "topic": "mechanism", "front": "Cơ chế tác động của Daptomycin là gì và vì sao CHỐNG CHỈ ĐỊNH trong viêm phổi?", "back": "Daptomycin phụ thuộc Ca2+ chèn vào màng tế bào Gram dương gây thoát K+ và khử cực màng nhanh. Bị chất hoạt diện phế nang (surfactant) bất hoạt nên KHÔNG được dùng cho viêm phổi.", "tip": "Cực kỳ hiệu quả cho nhiễm khuẩn huyết và viêm nội tâm mạc do MRSA hoặc VRE." },
+    { "id": "fc5", "topic": "mechanism", "front": "Sự khác biệt đích tác động giữa Beta-lactam và Fosfomycin trên thành tế bào là gì?", "back": "Fosfomycin ức chế enzyme MurA (khâu đầu tiên tổng hợp tiền chất trong bào tương); Beta-lactam ức chế PBP/transpeptidase (khâu cuối liên kết chéo peptidoglycan ngoài màng).", "tip": "Fosfomycin không bị kháng chéo với beta-lactam." },
+    { "id": "fc6", "topic": "mechanism", "front": "Tại sao Aminoglycoside hoàn toàn vô hiệu trên vi khuẩn kỵ khí?", "back": "Quá trình vận chuyển chủ động Aminoglycoside qua màng tế bào chất vi khuẩn đòi hỏi năng lượng phụ thuộc Oxy (O2-dependent electron transport).", "tip": "Khi trị nhiễm khuẩn ổ bụng cần phối hợp thêm Metronidazole nếu dùng Aminoglycoside." },
+    { "id": "fc7", "topic": "mechanism", "front": "Cơ chế hiệp đồng diệt khuẩn khi phối hợp Beta-lactam và Aminoglycoside?", "back": "Beta-lactam phá vỡ lớp thành tế bào peptidoglycan bên ngoài, tạo điều kiện cho phân tử Aminoglycoside thấm vào bên trong tế bào dễ dàng hơn.", "tip": "Ví dụ kinh điển: Ampicillin + Gentamicin trong viêm nội tâm mạc do Enterococcus hoặc nhiễm khuẩn sơ sinh." },
+    { "id": "fc8", "topic": "mechanism", "front": "Aztreonam bền vững tự nhiên với loại men carbapenemase nào nhưng lại bị men nào phá hủy?", "back": "Bền vững tự nhiên với Metallo-beta-lactamase (NDM, VIM, IMP), nhưng bị phá hủy bởi ESBL, AmpC và KPC.", "tip": "Do đó trị NDM-CRE phải ghép Aztreonam với Avibactam (Aztreonam-avibactam hoặc Ceftazidime-avibactam + Aztreonam)." },
+    { "id": "fc9", "topic": "mechanism", "front": "Cơ chế gây đề kháng Vancomycin của VRE (Enterococcus kháng Vancomycin) là gì?", "back": "Vi khuẩn thay đổi đầu tận cùng của tiền chất peptidoglycan từ D-Ala-D-Ala thành D-Ala-D-Lac (qua cụm gen vanA/vanB), làm Vancomycin mất ái lực gắn.", "tip": "Điều trị VRE: dùng Linezolid hoặc Daptomycin liều cao." },
+
+    { "id": "fc10", "topic": "classes", "front": "4 nhóm vi khuẩn mà hầu hết Cephalosporin thế hệ 1–4 ĐỀU BỎ SÓT (Mẹo 'LAME')?", "back": "L: Listeria monocytogenes\nA: Atypicals (Mycoplasma, Chlamydia, Legionella)\nM: MRSA (trừ Ceftaroline thế hệ 5)\nE: Enterococcus spp.", "tip": "Muốn phủ Listeria ở viêm màng não người >60 tuổi hoặc sơ sinh phải thêm Ampicillin!" },
+    { "id": "fc11", "topic": "classes", "front": "Sự khác biệt cốt lõi giữa Ertapenem (Carbapenem Nhóm 1) và Meropenem/Imipenem (Nhóm 2)?", "back": "Ertapenem phủ tốt ESBL-E và kỵ khí, dùng 1 lần/ngày, nhưng KHÔNG có hoạt tính trên Pseudomonas và Acinetobacter. Meropenem/Imipenem phủ cả Pseudomonas.", "tip": "Dùng Ertapenem ở bệnh nhân nguy cơ trung bình (VNACCM Nhóm 2) để tiết kiệm Carbapenem Nhóm 2." },
+    { "id": "fc12", "topic": "classes", "front": "Thế hệ Cephalosporin nào BỀN VỮNG nhất với men AmpC cảm ứng (nhóm E. cloacae, K. aerogenes, C. freundii, H. alvei)?", "back": "Cefepime (Thế hệ 4) — là lựa chọn ưu tiên hàng đầu của IDSA 2026 khi MIC ≤8 µg/mL.", "tip": "Tránh dùng Ceftriaxone, Cefotaxime, Ceftazidime hoặc Pip-tazo cho nhiễm khuẩn xâm lấn do nhóm AmpC nguy cơ trung bình." },
+    { "id": "fc13", "topic": "classes", "front": "Điểm khác biệt của Cefiderocol so với mọi Cephalosporin khác?", "back": "Là Cephalosporin gắn nhóm Siderophore (chất mang sắt), mượn kênh vận chuyển sắt của vi khuẩn ('Con ngựa thành Troy') để vào chu chất và ổn định trước cả KPC, NDM, OXA-48.", "tip": "IDSA 2026 xếp Cefiderocol đơn trị là ưu tiên số 1 cho S. maltophilia xâm lấn." },
+    { "id": "fc14", "topic": "classes", "front": "Kể tên 3 thuốc mới trong nhóm BL/BLI có hoạt tính trên CRE sinh KPC.", "back": "1. Meropenem-vaborbactam\n2. Imipenem-cilastatin-relebactam\n3. Ceftazidime-avibactam", "tip": "Meropenem-vaborbactam và Imipenem-relebactam có tỷ lệ phát sinh kháng thuốc khi trị KPC (<3%) thấp hơn Ceftazidime-avibactam (~10%)." },
+    { "id": "fc15", "topic": "classes", "front": "Trong các Fluoroquinolone, thuốc nào được gọi là 'Quinolone hô hấp' và thuốc nào KHÔNG dùng trị UTI?", "back": "Levofloxacin và Moxifloxacin là Quinolone hô hấp (phủ tốt S. pneumoniae). Riêng Moxifloxacin thải trừ qua gan mật, nồng độ nước tiểu rất thấp → KHÔNG dùng cho UTI.", "tip": "Ciprofloxacin thải tốt qua thận và mạnh trên Pseudomonas, nhưng yếu trên phế cầu." },
+    { "id": "fc16", "topic": "classes", "front": "Sự khác biệt lớn nhất giữa Colistin (CMS) và Polymyxin B trong lâm sàng?", "back": "Colistin thải trừ dạng hoạt tính cao trong nước tiểu (dùng được cho UTI) và PHẢI chỉnh liều theo CrCl. Polymyxin B đạt nồng độ máu ổn định hơn, ít độc thận hơn, KHÔNG cần chỉnh liều thận nhưng KHÔNG dùng cho UTI.", "tip": "Cả hai đều cần liều nạp (loading dose) ban đầu." },
+    { "id": "fc17", "topic": "classes", "front": "Thế hệ Cephalosporin nào là thế hệ 3 có khả năng tiêu diệt Pseudomonas aeruginosa?", "back": "Ceftazidime và Cefoperazone (khác với Ceftriaxone và Cefotaxime không phủ được Pseudomonas).", "tip": "Ceftazidime đồng thời là thuốc chủ lực điều trị bệnh Melioidosis (Whitmore)." },
+    { "id": "fc18", "topic": "classes", "front": "Tác dụng ức chế ngoại độc tố nổi bật của nhóm Lincosamide (Clindamycin) hoặc Linezolid là gì?", "back": "Ức chế tổng hợp protein tại Ribosome 50S nên chặn ngay vi khuẩn tiết ngoại độc tố gây hoại tử và sốc nhiễm độc (rất cần phối hợp trong viêm cân cơ hoại tử, viêm phổi tụ cầu sinh độc tố PVL).", "tip": "Kháng sinh beta-lactam không chặn trực tiếp quá trình tổng hợp độc tố nhanh như Clindamycin/Linezolid." },
+
+    { "id": "fc19", "topic": "spectrum", "front": "Nhóm trực khuẩn Gram âm nào ĐỀ KHÁNG TỰ NHIÊN với Colistin / Polymyxin B (Mẹo 'PPMS')?", "back": "Proteus, Providencia, Morganella, Serratia (cộng thêm Burkholderia spp.).", "tip": "Nếu cấy ra Proteus hoặc Serratia kháng carbapenem, tuyệt đối không dùng Colistin!" },
+    { "id": "fc20", "topic": "spectrum", "front": "Tại sao TUYỆT ĐỐI KHÔNG dùng Ceftazidime hay Carbapenem đơn thuần để trị Stenotrophomonas maltophilia?", "back": "S. maltophilia mang sẵn gen beta-lactamase nội tại L1 (metallo-beta-lactamase thủy phân mọi carbapenem) và L2 (cephalosporinase thủy phân ceftazidime).", "tip": "Chọn Cefiderocol (ưu tiên IDSA 2026) hoặc TMP-SMX, Minocycline, Levofloxacin, Aztreonam-avibactam." },
+    { "id": "fc21", "topic": "spectrum", "front": "Nếu cấy máu ra tụ cầu vàng nhạy methicillin (MSSA), nên dùng Vancomycin hay Cefazolin/Oxacillin?", "back": "Bắt buộc xuống thang dùng Cefazolin hoặc Oxacillin/Cloxacillin.", "tip": "Vancomycin có tỷ lệ tử vong và tái phát nhiễm khuẩn huyết do MSSA cao hơn rõ rệt so với beta-lactam." },
+    { "id": "fc22", "topic": "spectrum", "front": "Tigecycline và Eravacycline có phổ cực rộng (CRE, CRAB, VRE) nhưng có 2 ổ nhiễm nào KHÔNG được dùng đơn trị và 1 vi khuẩn nào kháng tự nhiên?", "back": "Không dùng đơn trị cho: (1) Nhiễm khuẩn huyết (BSI) và (2) Nhiễm khuẩn tiết niệu (UTI) do nồng độ máu & nước tiểu thấp.\nKháng tự nhiên: Pseudomonas aeruginosa (và Proteus/Providencia/Morganella).", "tip": "Rất phù hợp cho nhiễm khuẩn ổ bụng và mô mềm đa kháng không kèm nhiễm khuẩn huyết." },
+    { "id": "fc23", "topic": "spectrum", "front": "So sánh phạm vi trị vi khuẩn kỵ khí giữa Clindamycin và Metronidazole?", "back": "Metronidazole phủ rất mạnh kỵ khí dưới cơ hoành (Bacteroides fragilis, C. difficile). Clindamycin phủ tốt kỵ khí trên cơ hoành (khoang miệng, viêm phổi hít), hiện tỷ lệ Bacteroides ổ bụng kháng Clindamycin tăng cao.", "tip": "Nếu đã dùng Carbapenem hoặc Pip-tazo hoặc Amox-clav thì KHÔNG cần thêm Metronidazole nữa (trừ khi nghi nhiễm C. difficile)." },
+    { "id": "fc24", "topic": "spectrum", "front": "Các kháng sinh đường uống ưu tiên mới trong IDSA 2026 cho viêm bàng quang cấp (uUTI) do ESBL-E?", "back": "Nitrofurantoin, TMP-SMX, Pivmecillinam, Gepotidacin, Sulopenem (và Aminoglycoside tiêm 1 liều). Thay thế: Fosfomycin 3g liều đơn (chỉ E. coli).", "tip": "IDSA 2026 khuyến cáo TRÁNH Amoxicillin-clavulanate và Doxycycline cho ESBL-E uUTI." },
+    { "id": "fc25", "topic": "spectrum", "front": "Khi CRE mang gen NDM (metallo-beta-lactamase), thuốc nào trong 3 thuốc sau có hiệu quả: Ceftazidime-avibactam đơn độc, Meropenem-vaborbactam, Aztreonam-avibactam?", "back": "CHỈ CÓ Aztreonam-avibactam (hoặc Ceftazidime-avibactam + Aztreonam, hoặc Cefiderocol).", "tip": "Avibactam, Vaborbactam và Relebactam KHÔNG ức chế được enzym NDM." },
+    { "id": "fc26", "topic": "spectrum", "front": "Phác đồ ưu tiên số 1 của IDSA 2026 cho nhiễm khuẩn xâm lấn do CRAB (Acinetobacter baumannii kháng carbapenem)?", "back": "Sulbactam-durlobactam phối hợp với Imipenem-cilastatin hoặc Meropenem.", "tip": "Nếu chưa có sulbactam-durlobactam: dùng Ampicillin-sulbactam liều cao (27 g/ngày = 9 g sulbactam) + Polymyxin B / Minocycline / Cefiderocol." },
+    { "id": "fc27", "topic": "spectrum", "front": "Ở Việt Nam, tại sao KHÔNG khuyến cáo dùng Macrolide đơn trị cho viêm phổi cộng đồng do phế cầu?", "back": "Tỷ lệ S. pneumoniae kháng macrolide (Azithromycin, Clarithromycin) tại Việt Nam rất cao (thường >70–80%).", "tip": "Ưu tiên Beta-lactam liều chuẩn/cao (Amoxicillin-clavulanate, Ceftriaxone) hoặc Quinolone hô hấp khi cần." },
+
+    { "id": "fc28", "topic": "adr_pkpd", "front": "3 chỉ số PK/PD chính của kháng sinh và đại diện tương ứng theo VNACCM 2020?", "back": "1. fT > MIC: Beta-lactam\n2. Cpeak / MIC (và AUC/MIC): Aminoglycoside, Daptomycin, Metronidazole\n3. AUC0–24 / MIC: Vancomycin, Fluoroquinolone, Macrolide, Clindamycin, Tetracycline", "tip": "Mục tiêu TDM Vancomycin hiện nay là AUC0–24/MIC = 400–600 mg·h/L." },
+    { "id": "fc29", "topic": "adr_pkpd", "front": "Cách tối ưu truyền kéo dài (TKD) nhóm Beta-lactam (Meropenem, Ceftazidime-avibactam...) tại bệnh viện?", "back": "Liều ĐẦU TIÊN truyền nhanh 30–60 phút để đạt nồng độ điều trị sớm; các liều duy trì tiếp theo truyền kéo dài ≥3–4 giờ.", "tip": "Riêng Imipenem chỉ nên truyền kéo dài cho liều 500 mg (không truyền 3 giờ cho liều 1 g vì kém ổn định sau pha)." },
+    { "id": "fc30", "topic": "adr_pkpd", "front": "Tăng thanh thải thận (ARC - CrCl ≥120–130 mL/ph) ảnh hưởng thế nào đến liều kháng sinh thải qua thận?", "back": "Làm thuốc thải nhanh quá mức dẫn đến không đạt fT>MIC (thất bại điều trị). Cần tăng liều/tần suất (vd: Meropenem 2 g/8h, Cefiderocol 2 g/6h, Sulbactam-durlobactam 2 g/4h) hoặc truyền liên tục Vancomycin.", "tip": "ARC hay gặp ở bệnh nhân ICU trẻ tuổi, chấn thương nặng, bỏng, nhiễm khuẩn huyết giai đoạn sớm." },
+    { "id": "fc31", "topic": "adr_pkpd", "front": "Tác dụng phụ huyết học đặc trưng của Linezolid khi dùng kéo dài >10–14 ngày và tương tác thuốc nguy hiểm?", "back": "Giảm tiểu cầu / ức chế tủy xương (cần kiểm tra CTM hàng tuần). Tương tác: ức chế MAO yếu gây hội chứng Serotonin nếu dùng chung SSRI/SNRI.", "tip": "Linezolid không cần chỉnh liều suy thận." },
+    { "id": "fc32", "topic": "adr_pkpd", "front": "Kháng sinh nào vừa gây co giật ở bệnh nhân suy thận nếu không chỉnh liều, vừa làm tụt nồng độ Acid Valproic?", "back": "Nhóm Carbapenem (nhất là Imipenem dễ gây co giật nhất; mọi carbapenem đều làm giảm mạnh nồng độ Valproate trong máu) và Cefepime (bệnh não/giật cơ ở suy thận).", "tip": "Tránh phối hợp Carbapenem với Acid Valproic." },
+    { "id": "fc33", "topic": "adr_pkpd", "front": "Phối hợp kháng sinh nào làm TĂNG GẤP BỘI nguy cơ tổn thương thận cấp (AKI) trong thực hành ICU?", "back": "Vancomycin + Piperacillin-tazobactam (hoặc Vancomycin + Aminoglycoside / Colistin).", "tip": "Cân nhắc đổi Pip-tazo sang Cefepime hoặc Meropenem nếu phải dùng kèm Vancomycin kéo dài." },
+    { "id": "fc34", "topic": "adr_pkpd", "front": "Tác dụng không mong muốn cần dặn bệnh nhân khi uống Doxycycline và Fluoroquinolone?", "back": "Doxycycline: uống nhiều nước, ngồi/đứng thẳng ≥30 phút tránh loét thực quản và tránh nắng gắt.\nFluoroquinolone: ngưng ngay và đi khám nếu đau/sưng gân gót chân (nguy cơ đứt gân Achilles).", "tip": "Cả 2 nhóm tránh dùng cùng chế phẩm chứa sắt, canxi, kẽm, antacid vì tạo phức chelat giảm hấp thu." },
+    { "id": "fc35", "topic": "adr_pkpd", "front": "Độc tính của Fosfomycin đường truyền tĩnh mạch (IV) cần lưu ý ở bệnh nhân suy tim hoặc người cao tuổi?", "back": "Hàm lượng Natri (Na+) trong lọ Fosfomycin IV rất cao, dễ gây quá tải tuần hoàn, phù phổi và hạ kali máu.", "tip": "BV Bệnh Nhiệt đới pha Fosfomycin IV trong Glucose 5% truyền kéo dài 3–4 giờ." },
+    { "id": "fc36", "topic": "adr_pkpd", "front": "Ở bệnh nhân thiếu men G6PD, nhóm kháng sinh nào có thể gây tan máu cấp?", "back": "Nhóm Sulfonamide (TMP-SMX), Nitrofurantoin và Chloramphenicol.", "tip": "Theo dõi thêm tình trạng tăng kali máu giả/thật khi dùng TMP-SMX liều cao." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "topic": "mechanism",
+      "question": "Nhóm kháng sinh nào tác động lên tiểu đơn vị Ribosome 30S nhưng có đặc tính DIỆT KHUẨN thay vì kìm khuẩn?",
+      "options": ["Tetracycline", "Aminoglycoside", "Macrolide", "Oxazolidinone"],
+      "answerIndex": 1,
+      "explanation": "Aminoglycoside gắn vào tiểu đơn vị 30S gây đọc sai mã mRNA tạo protein dị thường làm phá vỡ màng, nhờ đó có tác dụng diệt khuẩn nhanh phụ thuộc nồng độ."
+    },
+    {
+      "id": "q2",
+      "topic": "mechanism",
+      "question": "Daptomycin diệt khuẩn nhanh nhờ tạo kênh khử cực màng phụ thuộc Ca2+, nhưng TUYỆT ĐỐI KHÔNG dùng cho bệnh nào sau đây?",
+      "options": ["Nhiễm khuẩn huyết do MRSA", "Viêm nội tâm mạc bên phải", "Viêm phổi bệnh viện do MRSA", "Nhiễm khuẩn da mô mềm phức tạp"],
+      "answerIndex": 2,
+      "explanation": "Chất hoạt diện phế nang (pulmonary surfactant) gắn và bất hoạt Daptomycin, làm thuốc mất hoàn toàn hiệu quả trong viêm phổi."
+    },
+    {
+      "id": "q3",
+      "topic": "mechanism",
+      "question": "Trong chu trình tổng hợp thành tế bào vi khuẩn, Fosfomycin ức chế trực tiếp enzyme nào?",
+      "options": ["Penicillin-Binding Protein (PBP)", "MurA (Enolpyruvyl transferase)", "RNA Polymerase", "Dihydrofolate reductase (DHFR)"],
+      "answerIndex": 1,
+      "explanation": "Fosfomycin chặn enzyme MurA ngay từ bước đầu tiên tổng hợp tiền chất thành tế bào bên trong bào tương."
+    },
+    {
+      "id": "q4",
+      "topic": "mechanism",
+      "question": "Vì sao Vancomycin không có tác dụng trên trực khuẩn Gram âm?",
+      "options": ["Vi khuẩn Gram âm không có peptidoglycan", "Phân tử lớn không xuyên qua được kênh porin màng ngoài Gram âm", "Bị enzym ESBL thủy phân", "Cần môi trường yếm khí để hoạt hóa"],
+      "answerIndex": 1,
+      "explanation": "Phân tử glycopeptide quá lớn nên không thể đi qua màng ngoài (outer membrane) của vi khuẩn Gram âm để đến lớp peptidoglycan."
+    },
+    {
+      "id": "q5",
+      "topic": "mechanism",
+      "question": "Nhóm kháng sinh nào sau đây cùng gắn vào tiểu đơn vị Ribosome 50S?",
+      "options": ["Amikacin, Doxycycline, Linezolid", "Azithromycin, Clindamycin, Linezolid", "Vancomycin, Teicoplanin, Daptomycin", "Ciprofloxacin, Levofloxacin, Metronidazole"],
+      "answerIndex": 1,
+      "explanation": "Theo mẹo 'CCEL at 50': Clindamycin, Chloramphenicol, Erythromycin/Macrolide và Linezolid đều tác động trên tiểu đơn vị 50S."
+    },
+    {
+      "id": "q6",
+      "topic": "mechanism",
+      "question": "Nguyên nhân nào làm nhóm Aminoglycoside vô hiệu trên vi khuẩn kỵ khí bắt buộc?",
+      "options": ["Bị acid của vi khuẩn kỵ khí phá hủy", "Quá trình vận chuyển thuốc qua màng cần chuỗi vận chuyển điện tử phụ thuộc Oxy", "Vi khuẩn kỵ khí không có ribosome 30S", "Aminoglycoside chỉ tan trong nước tiểu"],
+      "answerIndex": 1,
+      "explanation": "Aminoglycoside cần vận chuyển chủ động phụ thuộc Oxy để vào bên trong tế bào vi khuẩn."
+    },
+    {
+      "id": "q7",
+      "topic": "mechanism",
+      "question": "Metronidazole tiêu diệt vi khuẩn kỵ khí thông qua cơ chế nào?",
+      "options": ["Ức chế tổng hợp acid folic", "Khử nhóm nitro trong môi trường kỵ khí tạo gốc tự do làm đứt gãy chuỗi DNA", "Ức chế PBP3", "Đẩy Mg2+ ra khỏi LPS màng ngoài"],
+      "answerIndex": 1,
+      "explanation": "Chỉ trong điều kiện yếm khí có thế khử rất thấp, nhóm nitro của metronidazole mới bị khử tạo các chất trung gian độc tế bào làm đứt gãy DNA."
+    },
+    {
+      "id": "q8",
+      "topic": "mechanism",
+      "question": "Tại sao khi phối hợp Beta-lactam với Aminoglycoside lại tạo hiệp đồng diệt khuẩn mạnh hơn?",
+      "options": ["Aminoglycoside ức chế men beta-lactamase", "Beta-lactam làm thủng/suy yếu thành tế bào giúp Aminoglycoside dễ thấm vào ribosome 30S", "Cả hai cùng gắn vào DNA gyrase", "Tăng thời gian bán thải qua thận"],
+      "answerIndex": 1,
+      "explanation": "Beta-lactam phá hủy lớp vách peptidoglycan bên ngoài, mở đường cho Aminoglycoside xâm nhập nhanh vào trong tế bào vi khuẩn."
+    },
+
+    {
+      "id": "q9",
+      "topic": "classes",
+      "question": "Trong họ Carbapenem, thuốc nào thuộc Nhóm 1 KHÔNG có hoạt tính trên Pseudomonas aeruginosa và Acinetobacter?",
+      "options": ["Meropenem", "Imipenem-cilastatin", "Doripenem", "Ertapenem"],
+      "answerIndex": 3,
+      "explanation": "Ertapenem phủ tốt ESBL-E và kỵ khí với liều 1 lần/ngày nhưng không phủ được Pseudomonas aeruginosa hay Acinetobacter."
+    },
+    {
+      "id": "q10",
+      "topic": "classes",
+      "question": "Thuốc Cephalosporin nào sau đây là lựa chọn ưu tiên của IDSA 2026 cho nhiễm khuẩn xâm lấn do Enterobacterales sinh AmpC cảm ứng (như E. cloacae, K. aerogenes)?",
+      "options": ["Ceftriaxone", "Cefuroxime", "Cefepime", "Ceftazidime"],
+      "answerIndex": 2,
+      "explanation": "Cefepime (Thế hệ 4) là chất cảm ứng AmpC yếu và bền vững trước sự thủy phân của AmpC, được IDSA 2026 ưu tiên khi MIC ≤8 µg/mL."
+    },
+    {
+      "id": "q11",
+      "topic": "classes",
+      "question": "4 nhóm vi khuẩn trong mẹo 'LAME' mà Cephalosporin thế hệ 1–4 thường bỏ sót gồm những tác nhân nào?",
+      "options": ["Legionella, Acinetobacter, Moraxella, E. coli", "Listeria, Atypicals, MRSA, Enterococcus", "Leptospira, Actinomyces, MSSA, Enterobacter", "Listeria, Anaerobes, MRSA, ESBL"],
+      "answerIndex": 1,
+      "explanation": "LAME = Listeria, Atypicals (không điển hình), MRSA (trừ Ceftaroline thế hệ 5), và Enterococcus spp."
+    },
+    {
+      "id": "q12",
+      "topic": "classes",
+      "question": "Trong các Fluoroquinolone sau, thuốc nào KHÔNG được dùng điều trị nhiễm khuẩn đường tiết niệu do nồng độ bài tiết qua nước tiểu quá thấp?",
+      "options": ["Ciprofloxacin", "Levofloxacin", "Moxifloxacin", "Ofloxacin"],
+      "answerIndex": 2,
+      "explanation": "Moxifloxacin chuyển hóa chủ yếu qua gan và thải trừ qua mật/phân, rất ít qua nước tiểu dạng còn hoạt tính."
+    },
+    {
+      "id": "q13",
+      "topic": "classes",
+      "question": "Kháng sinh nào được mệnh danh là 'Con ngựa thành Troy' (Siderophore Cephalosporin) giúp vượt qua cả men NDM, KPC, OXA-48?",
+      "options": ["Ceftolozane-tazobactam", "Cefiderocol", "Ceftaroline", "Cefepime-enmetazobactam"],
+      "answerIndex": 1,
+      "explanation": "Cefiderocol gắn nhánh catechol kết hợp ion sắt (Fe3+) để đi qua hệ thống vận chuyển sắt của vi khuẩn vào khoang chu chất."
+    },
+    {
+      "id": "q14",
+      "topic": "classes",
+      "question": "Khi nghi ngờ CRE sinh men metallo-beta-lactamase NDM (rất phổ biến tại Việt Nam), phác đồ nào có hiệu quả?",
+      "options": ["Meropenem-vaborbactam đơn trị", "Ceftazidime-avibactam đơn trị", "Aztreonam-avibactam (hoặc Ceftazidime-avibactam + Aztreonam Y-site)", "Imipenem-cilastatin-relebactam"],
+      "answerIndex": 2,
+      "explanation": "Avibactam, vaborbactam và relebactam đều không ức chế được NDM; phải phối hợp Aztreonam (bền với NDM) cùng Avibactam (chặn ESBL/AmpC đi kèm)."
+    },
+    {
+      "id": "q15",
+      "topic": "classes",
+      "question": "Theo danh mục quản lý kháng sinh Bộ Y tế (QĐ 5631/2115), nhóm kháng sinh nào thuộc Nhóm 2 (Theo dõi, giám sát sử dụng)?",
+      "options": ["Carbapenem và Vancomycin", "Aminoglycoside và Fluoroquinolone", "Penicillin tự nhiên và Cefazolin", "Macrolide và Tetracycline"],
+      "answerIndex": 1,
+      "explanation": "Phụ lục 8 QĐ 2115 / QĐ 5631 quy định Nhóm 2 gồm nhóm Aminoglycoside và nhóm Fluoroquinolone; còn Carbapenem, Vancomycin, Colistin, Linezolid... thuộc Nhóm 1 ưu tiên quản lý."
+    },
+    {
+      "id": "q16",
+      "topic": "classes",
+      "question": "Điểm mạnh vượt trội của Linezolid so với Vancomycin trong điều trị viêm phổi bệnh viện do MRSA là gì?",
+      "options": ["Giá thành rẻ hơn nhiều lần", "Thấm vào dịch lót biểu mô phổi tốt hơn và không gây độc thận", "Phủ được cả Pseudomonas aeruginosa", "Dùng được liều 1 lần/tuần"],
+      "answerIndex": 1,
+      "explanation": "Linezolid thấm mô phổi rất tốt, sinh khả dụng uống 100%, không cần chỉnh liều thận và tránh được độc tính thận của Vancomycin."
+    },
+
+    {
+      "id": "q17",
+      "topic": "spectrum",
+      "question": "Vi khuẩn Gram âm nào ĐỀ KHÁNG TỰ NHIÊN với Colistin và Polymyxin B (mẹo 'PPMS')?",
+      "options": ["Escherichia coli và Klebsiella", "Pseudomonas aeruginosa và Acinetobacter", "Proteus, Providencia, Morganella, Serratia", "Enterobacter cloacae và Citrobacter"],
+      "answerIndex": 2,
+      "explanation": "Proteus, Providencia, Morganella và Serratia (cùng Burkholderia) đề kháng tự nhiên với polymyxin."
+    },
+    {
+      "id": "q18",
+      "topic": "spectrum",
+      "question": "Theo IDSA 2026, thuốc nào được xếp là ĐƠN TRỊ LIỆU ƯU TIÊN cho nhiễm khuẩn xâm lấn do Stenotrophomonas maltophilia?",
+      "options": ["Ceftazidime", "Meropenem", "Cefiderocol", "Ertapenem"],
+      "answerIndex": 2,
+      "explanation": "IDSA 2026 xếp Cefiderocol đơn trị là ưu tiên; thay thế gồm Aztreonam-avibactam hoặc phối hợp TMP-SMX/Minocycline/Levofloxacin. Tuyệt đối tránh Ceftazidime và Carbapenem."
+    },
+    {
+      "id": "q19",
+      "topic": "spectrum",
+      "question": "Khi cấy máu ra tụ cầu vàng nhạy methicillin (MSSA), kháng sinh nào mang lại tỷ lệ sống còn tốt nhất?",
+      "options": ["Vancomycin", "Cefazolin hoặc Oxacillin/Cloxacillin", "Teicoplanin", "Ciprofloxacin"],
+      "answerIndex": 1,
+      "explanation": "Với MSSA, beta-lactam kháng tụ cầu (Cefazolin/Oxacillin) diệt khuẩn vượt trội hơn hẳn Vancomycin."
+    },
+    {
+      "id": "q20",
+      "topic": "spectrum",
+      "question": "Tại sao IDSA 2026 không gợi ý dùng Tigecycline hoặc Eravacycline đơn trị cho nhiễm khuẩn huyết hoặc nhiễm khuẩn tiết niệu do CRE?",
+      "options": ["Do bị acid dạ dày phá hủy", "Do phân bố nhanh vào mô nên nồng độ trong huyết thanh và nước tiểu thấp", "Do không có tác dụng trên E. coli", "Do gây độc tai không hồi phục"],
+      "answerIndex": 1,
+      "explanation": "Thể tích phân bố rất lớn làm nồng độ huyết tương và nước tiểu của dẫn xuất tetracycline thấp, dễ thất bại điều trị trong BSI và UTI."
+    },
+    {
+      "id": "q21",
+      "topic": "spectrum",
+      "question": "Kháng sinh nào được IDSA 2026 ưu tiên cho viêm phổi bệnh viện do DTR Pseudomonas aeruginosa (trong số các BL-BLI mới)?",
+      "options": ["Ceftolozane-tazobactam (3 g mỗi 8h)", "Ertapenem", "Cefepime-enmetazobactam", "Sulopenem"],
+      "answerIndex": 0,
+      "explanation": "IDSA 2026 chỉ rõ Ceftolozane-tazobactam 3 g IV mỗi 8h truyền 3 giờ là lựa chọn ưu tiên cho viêm phổi do DTR P. aeruginosa."
+    },
+    {
+      "id": "q22",
+      "topic": "spectrum",
+      "question": "Phác đồ ưu tiên số 1 của IDSA 2026 cho nhiễm khuẩn xâm lấn do CRAB (Acinetobacter baumannii kháng carbapenem) là gì?",
+      "options": ["Colistin + Meropenem liều cao", "Sulbactam-durlobactam phối hợp với Imipenem hoặc Meropenem", "Ceftazidime-avibactam đơn trị", "Ceftriaxone + Azithromycin"],
+      "answerIndex": 1,
+      "explanation": "IDSA 2026 xếp Sulbactam-durlobactam + Carbapenem là ưu tiên số 1; chỉ dùng Ampicillin-sulbactam liều cao + thuốc thứ 2 làm liệu pháp bắc cầu khi chưa có sulbactam-durlobactam."
+    },
+    {
+      "id": "q23",
+      "topic": "spectrum",
+      "question": "Trong viêm màng não mủ ở người lớn, WHO cập nhật tháng 4/2025 đặt ngưỡng tuổi cần thêm Ampicillin phủ Listeria monocytogenes là bao nhiêu?",
+      "options": ["Trên 40 tuổi", "Trên 50 tuổi", "Trên 60 tuổi (hoặc suy giảm miễn dịch)", "Chỉ trẻ sơ sinh"],
+      "answerIndex": 2,
+      "explanation": "WHO Meningitis 2025 nâng ngưỡng tuổi yếu tố nguy cơ Listeria từ >50 tuổi (như trong QĐ 708/2015) lên >60 tuổi."
+    },
+    {
+      "id": "q24",
+      "topic": "spectrum",
+      "question": "Trong điều trị viêm bàng quang không biến chứng (uUTI) do ESBL-E, IDSA 2026 khuyến cáo TRÁNH thuốc nào sau đây?",
+      "options": ["Nitrofurantoin", "Pivmecillinam", "Amoxicillin-clavulanate", "Gepotidacin"],
+      "answerIndex": 2,
+      "explanation": "Thử nghiệm lâm sàng cho thấy Amoxicillin-clavulanate có tỷ lệ khỏi bệnh thấp hơn rõ rệt (58%) và tăng tái cư trú khuẩn âm đạo dù clavulanate ức chế ESBL in vitro."
+    },
+
+    {
+      "id": "q25",
+      "topic": "adr_pkpd",
+      "question": "Thông số PK/PD quyết định hiệu quả diệt khuẩn của nhóm Beta-lactam (Meropenem, Cefepime, Pip-tazo...) là gì?",
+      "options": ["Cpeak / MIC", "fT > MIC (Thời gian nồng độ tự do trên MIC)", "AUC / MIC", "Cmin / Cmax"],
+      "answerIndex": 1,
+      "explanation": "Beta-lactam diệt khuẩn phụ thuộc thời gian (fT > MIC), do đó truyền kéo dài 3–4 giờ giúp tối ưu hóa thời gian nồng độ thuốc duy trì trên MIC."
+    },
+    {
+      "id": "q26",
+      "topic": "adr_pkpd",
+      "question": "Theo quy trình TDM Vancomycin (BV Bệnh Nhiệt đới & đồng thuận quốc tế), mục tiêu tối ưu cho nhiễm khuẩn MRSA (MIC ≤1 mg/L) là gì?",
+      "options": ["Ctrough 5–10 mg/L", "AUC0–24 / MIC = 400–600 mg·h/L", "Cpeak > 80 mg/L", "AUC0–24 / MIC < 200"],
+      "answerIndex": 1,
+      "explanation": "Giám sát AUC0–24/MIC mục tiêu 400–600 mg·h/L đạt hiệu quả điều trị tối ưu và giảm nguy cơ tổn thương thận so với chỉnh theo đáy 15–20 mg/L."
+    },
+    {
+      "id": "q27",
+      "topic": "adr_pkpd",
+      "question": "Bệnh nhân đang dùng Acid Valproic chống động kinh, cần tránh phối hợp với nhóm kháng sinh nào vì làm tụt nồng độ Valproate gây co giật?",
+      "options": ["Macrolide", "Carbapenem (Meropenem, Imipenem, Ertapenem)", "Glycopeptide", "Nitroimidazole"],
+      "answerIndex": 1,
+      "explanation": "Các Carbapenem ức chế enzym acylpeptide hydrolase, làm giảm nhanh nồng độ Acid Valproic huyết thanh xuống dưới ngưỡng điều trị."
+    },
+    {
+      "id": "q28",
+      "topic": "adr_pkpd",
+      "question": "Tác dụng không mong muốn cần theo dõi công thức máu hàng tuần khi điều trị Linezolid kéo dài >10–14 ngày là gì?",
+      "options": ["Tăng bạch cầu ái toan nặng", "Giảm tiểu cầu / ức chế tủy xương", "Tăng hồng cầu đa huyết", "Độc thận cấp"],
+      "answerIndex": 1,
+      "explanation": "Linezolid có thể gây ức chế tủy xương phụ thuộc thời gian dùng, biểu hiện phổ biến nhất là giảm tiểu cầu."
+    },
+    {
+      "id": "q29",
+      "topic": "adr_pkpd",
+      "question": "Với bệnh nhân có hiện tượng tăng thanh thải thận (ARC: CrCl ≥130 mL/ph), IDSA 2026 gợi ý liều Meropenem cho nhiễm khuẩn nặng ngoài đường tiểu là bao nhiêu?",
+      "options": ["500 mg IV mỗi 12 giờ", "1 g IV mỗi 12 giờ truyền 30 phút", "2 g IV mỗi 8 giờ truyền kéo dài 3 giờ", "500 mg IV mỗi 24 giờ"],
+      "answerIndex": 2,
+      "explanation": "IDSA 2026 Table 1 khuyến cáo Meropenem 2 g IV mỗi 8 giờ truyền 3 giờ cho bệnh nhân CrCL ≥130 mL/ph, béo phì, ECMO hoặc nhiễm khuẩn thần kinh trung ương."
+    },
+    {
+      "id": "q30",
+      "topic": "adr_pkpd",
+      "question": "Khi dùng đồng thời Vancomycin và Piperacillin-tazobactam ở bệnh nhân nặng, nguy cơ nào tăng lên đáng kể?",
+      "options": ["Loét thực quản", "Tổn thương thận cấp (AKI)", "Hội chứng xám", "Đổi màu răng vĩnh viễn"],
+      "answerIndex": 1,
+      "explanation": "Nhiều nghiên cứu lâm sàng ghi nhận phối hợp Vancomycin + Pip-tazo làm tăng tỷ lệ tổn thương thận cấp hơn so với phối hợp Vancomycin + Cefepime hoặc Meropenem."
+    },
+    {
+      "id": "q31",
+      "topic": "adr_pkpd",
+      "question": "Tác dụng phụ đặc trưng nhất khi truyền Vancomycin tĩnh mạch quá nhanh (<60 phút) là gì?",
+      "options": ["Co giật toàn thân", "Phản ứng giải phóng histamin gây đỏ bừng cổ/mặt/ngực trên (Red man syndrome)", "Viêm gan ứ mật", "Hạ đường huyết nặng"],
+      "answerIndex": 1,
+      "explanation": "Đây là phản ứng giả dị ứng phụ thuộc tốc độ truyền; xử trí bằng cách truyền chậm ≥60–120 phút (và có thể dùng kháng histamin)."
+    },
+    {
+      "id": "q32",
+      "topic": "adr_pkpd",
+      "question": "Trong phác đồ truyền kéo dài Carbapenem hoặc Ceftazidime-avibactam, liều ĐẦU TIÊN nên được truyền trong bao lâu?",
+      "options": ["Truyền nhanh 30–60 phút để đạt nồng độ đỉnh sớm, các liều sau mới truyền 3–4 giờ", "Truyền chậm 12 giờ ngay từ liều đầu", "Tiêm bắp sâu", "Truyền 24 giờ liên tục không cần liều nạp"],
+      "answerIndex": 0,
+      "explanation": "Hướng dẫn BV Bệnh Nhiệt đới & PK/PD nhấn mạnh: liều đầu tiên luôn truyền nhanh 30–60 phút để nhanh chóng đạt nồng độ điều trị, sau đó duy trì truyền kéo dài ≥3–4 giờ."
+    }
+  ]
+}
