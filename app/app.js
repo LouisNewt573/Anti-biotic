@@ -816,7 +816,30 @@
         )
       : "";
 
-    const hasExtras = Boolean(pearlsExtraHtml || pharmExtraHtml || clsiExtraHtml);
+    const pedIvExtraHtml = drug.pediatricIV
+      ? renderExtraDetails(
+          "pediatric-iv",
+          "🍼 Pha truyền & Tốc độ TM Nhi khoa (Teddy Bear Book 10th Ed.)",
+          `<div class="source-card" style="margin-top:10px; margin-bottom:0;">
+            <div class="source-card-head">
+              <span class="source-title">${escapeHtml(drug.pediatricIV.source || "ASHP Teddy Bear Book 10th Ed.")}</span>
+              <div class="badges-row">
+                <button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(drug.pediatricIV.docId || "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th")}" data-anchor="${escapeHtml(drug.pediatricIV.anchor || drug.name.split(" ")[0])}">Xem chuyên luận gốc</button>
+              </div>
+            </div>
+            <div class="source-body">
+              ${renderBulletListHtml([
+                drug.pediatricIV.maxConc ? `Nồng độ tối đa: ${drug.pediatricIV.maxConc}` : "",
+                drug.pediatricIV.infusionRate ? `Tốc độ truyền: ${drug.pediatricIV.infusionRate}` : "",
+                drug.pediatricIV.diluents ? `Dung môi tương thích: ${drug.pediatricIV.diluents}` : "",
+                drug.pediatricIV.caution ? `Lưu ý Nhi / Sơ sinh: ${drug.pediatricIV.caution}` : "",
+              ].filter(Boolean))}
+            </div>
+          </div>`
+        )
+      : "";
+
+    const hasExtras = Boolean(pedIvExtraHtml || pearlsExtraHtml || pharmExtraHtml || clsiExtraHtml);
 
     detailEl.innerHTML = `
       <div class="mobile-back-bar">
@@ -855,6 +878,7 @@
         hasExtras
           ? `
             <div class="esc-extra-zone-label"><span>Thông tin bổ sung (chọn lọc · Bấm để mở)</span></div>
+            ${pedIvExtraHtml}
             ${pearlsExtraHtml}
             ${pharmExtraHtml}
             ${clsiExtraHtml}

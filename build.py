@@ -99,6 +99,13 @@ DOC_META = {
         "priority": 12,
         "description": "Trích xuất đầy đủ các chương nhiễm khuẩn trọng tâm (Sơ sinh, Viêm phổi, VMN, NKH, Ho gà, Tiêu chảy, NKTN, Tai Mũi Họng, Viêm xương, Da liễu) và nguyên tắc tính liều Nhi khoa.",
     },
+    "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th": {
+        "title": "ASHP Teddy Bear Book (10th Ed.): Pediatric Injectable Antibiotics",
+        "category": "Quốc tế · Nhi khoa (ASHP Teddy Bear)",
+        "year": 2014,
+        "priority": 13,
+        "description": "39 chuyên luận kháng sinh tiêm truyền nhi khoa & sơ sinh (liều theo tuổi/cân nặng, nồng độ pha tối đa, tốc độ truyền, dung môi tương thích, lưu ý tá dược benzyl alcohol/propylene glycol).",
+    },
     "IDSA_PIDS_2023_Pediatric_Bacterial_Arthritis": {
         "title": "PIDS / IDSA 2023 Guideline: Acute Bacterial Arthritis in Pediatrics",
         "category": "Quốc tế · Nhi khoa (IDSA/PIDS)",

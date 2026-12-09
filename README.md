@@ -12,7 +12,7 @@ Kho lưu trữ các tài liệu hướng dẫn sử dụng kháng sinh mới nh�
   - **Bệnh lý & Phác đồ (7 bệnh Người lớn + `👶 13 bệnh Nhi khoa`):** Công tắc chuyển **Người lớn / Nhi khoa** ngay trong tab Bệnh lý; phân mức rõ **Viêm phổi cộng đồng nhẹ–vừa vs Viêm phổi nặng** và có mục riêng **Viêm phổi bệnh viện & Thở máy trẻ em (HAP/VAP — Bậc 3 & 4)**; tích hợp thanh nhập **Cân nặng (kg) + Nhóm tuổi** tự động tính liều `mg/lần` và `mg/ngày` (chặn trần người lớn), quy đổi **`mL/lần` theo từng nồng độ siro/hỗn dịch uống**, cùng **Cảnh báo an toàn theo lứa tuổi** (`Ceftriaxone ≤28 ngày`, `TMP-SMX <2 tháng`, `IHPS <1 tháng`, liều sơ sinh Cefotaxime/Ampicillin theo mốc ngày tuổi).
   - **Máy tính CrCl / eGFR / IBW:** Hỗ trợ `µmol/L` và `mg/dL` (Cockcroft-Gault & CKD-EPI 2021), áp dụng trực tiếp để tự động highlight mức liều chỉnh thận phù hợp trên toàn hệ thống.
   - **Học Kháng sinh (`🎓 Học KS`):** Chế độ học tập trực quan gồm: **Sơ đồ tế bào vi khuẩn SVG tương tác** (5 đích tác động + PK/PD + Diệt khuẩn/Kìm khuẩn), **14 phân nhóm kháng sinh & mẹo nhớ** + bảng so sánh 5 thế hệ Cephalosporin, **Ma trận phổ tác dụng** (18 nhóm × 9 nhóm vi khuẩn, bấm lọc theo tác nhân), cùng **36 Flashcards** (lưu tiến độ) và **Trắc nghiệm 32 câu** kèm giải thích chi tiết.
-  - **Tìm kiếm toàn văn & Trình đọc tài liệu gốc:** Tìm không dấu + tự động mở rộng đồng nghĩa Việt ↔ Anh trên toàn bộ **19 tài liệu (1.230 phân đoạn)**, có chế độ **Ban ngày / Trực đêm** (`Dark Mode`), phím tắt `Ctrl+K` hoặc `/`, và **Bookmarks**.
+  - **Tìm kiếm toàn văn & Trình đọc tài liệu gốc:** Tìm không dấu + tự động mở rộng đồng nghĩa Việt ↔ Anh trên toàn bộ **20 tài liệu**, kèm chuyên luận **Pha truyền & Tốc độ TM Nhi khoa (ASHP Teddy Bear Book 10th Ed.)** cho 35 kháng sinh tiêm truyền, có chế độ **Ban ngày / Trực đêm** (`Dark Mode`), phím tắt `Ctrl+K` hoặc `/`, và **Bookmarks**.
 - **Cập nhật thêm tài liệu mới:** Đặt file `.md` mới vào thư mục `docs/` (hoặc cập nhật JSON trong `data/`) rồi chạy lại lệnh:
   ```bash
   python3 build.py
@@ -44,6 +44,7 @@ Kho lưu trữ các tài liệu hướng dẫn sử dụng kháng sinh mới nh�
 | **AAP & IDSA Review:** Viêm mũi xoang cấp do vi khuẩn ở trẻ em (ABRS) | [`docs/AAP_IDSA_Pediatric_Sinusitis.md`](docs/AAP_IDSA_Pediatric_Sinusitis.md) | 34 KB |
 | **AAP Pediatric UTI Review:** Nhiễm khuẩn tiết niệu ở trẻ nhỏ & trẻ em | [`docs/AAP_Pediatric_UTI_Review.md`](docs/AAP_Pediatric_UTI_Review.md) | 74 KB |
 | **Đồng thuận Ho gà trẻ em (2024):** Chẩn đoán & xử trí kháng sinh | [`docs/Pediatric_Pertussis_Consensus_2024.md`](docs/Pediatric_Pertussis_Consensus_2024.md) | 46 KB |
+| **ASHP Teddy Bear Book (10th Ed.):** Pha truyền, nồng độ tối đa & tốc độ TM kháng sinh Nhi khoa (39 chuyên luận + Phụ lục C) | [`docs/Pediatric_Injectable_Antibiotics_Teddy_Bear_10th.md`](docs/Pediatric_Injectable_Antibiotics_Teddy_Bear_10th.md) | 230 KB |
 
 ---
 

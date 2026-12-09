@@ -61,6 +61,15 @@
       "pkpd": "Cpeak/MIC ≥10–12 · PAE kéo dài",
       "mechanism": "Gắn không hồi phục vào tiểu đơn vị 30S gây đọc sai mã mRNA; cần vận chuyển phụ thuộc Oxy nên không phủ kỵ khí.",
       "keyAdr": "Độc thận (ống thận gần), độc tai không hồi phục (tiền đình/ốc tai), ức chế thần kinh-cơ."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Amikacin Sulfate",
+      "maxConc": "5 mg/mL (khuyến cáo truyền TM; 10 mg/mL nếu hạn chế dịch)",
+      "infusionRate": "Truyền ngắt quãng 30–60 phút (nhũ nhi/sơ sinh: truyền 1–2 giờ); không khuyến cáo IV push",
+      "diluents": "D5W, NS, LR, D5NS",
+      "caution": "Không trộn chung bơm tiêm/dây truyền với Beta-lactam (bất hoạt in vitro); theo dõi TDM đáy/đỉnh."
     }
   },
   {
@@ -163,6 +172,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Ampicillin ức chế PBP; sulbactam vừa ức chế beta-lactamase vừa có ái lực gắn trực tiếp PBP1/PBP3 của Acinetobacter baumannii.",
       "keyAdr": "Dị ứng beta-lactam, tiêu chảy, tăng nhẹ men gan."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Ampicillin Sodium–Sulbactam Sodium",
+      "maxConc": "≤30 mg/mL (tính theo Ampicillin) · tổng 45 mg/mL (30 mg Amp + 15 mg Sulbactam)",
+      "infusionRate": "Tiêm TM chậm 10–15 phút hoặc truyền ngắt quãng 15–30 phút",
+      "diluents": "NS, SW, LR (ổn định tốt nhất trong NS)",
+      "caution": "Tránh pha chung dây truyền với Aminoglycoside; chú ý tải lượng Natri ở sơ sinh/suy tim."
     }
   },
   {
@@ -208,6 +226,15 @@
       "pkpd": "AUC0–24/MIC",
       "mechanism": "Azalide/Macrolide gắn vào 23S rRNA của tiểu đơn vị 50S chặn kéo dài chuỗi peptide; tập trung cao trong đại thực bào và mô phổi.",
       "keyAdr": "Kéo dài khoảng QT, rối loạn tiêu hóa nhẹ (ít ức chế CYP3A4 hơn clarithromycin/erythromycin)."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Azithromycin",
+      "maxConc": "1–2 mg/mL (KHÔNG vượt quá 2 mg/mL; không tiêm bắp, không IV push)",
+      "infusionRate": "Nồng độ 1 mg/mL: truyền ≥3 giờ; nồng độ 2 mg/mL: truyền ≥1 giờ",
+      "diluents": "NS, D5W, LR, D5 ½ NS",
+      "caution": "Nồng độ >2 mg/mL gây kích ứng/viêm tĩnh mạch tại chỗ rất mạnh."
     }
   },
   {
@@ -263,6 +290,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Monobactam gắn chọn lọc PBP3 của trực khuẩn Gram âm hiếu khí; bền tự nhiên với MBL (NDM/VIM/IMP) nhưng bị ESBL/AmpC phá hủy.",
       "keyAdr": "Tăng men gan khi truyền liều cao 6–8 g/ngày; hầu như không dị ứng chéo với penicillin."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Aztreonam",
+      "maxConc": "≤20 mg/mL (truyền TM thường quy); tới 66–100 mg/mL (nếu hạn chế dịch / IV push)",
+      "infusionRate": "IV push chậm 3–5 phút hoặc truyền ngắt quãng 20–60 phút",
+      "diluents": "D5W, NS, LR, D5NS",
+      "caution": "An toàn tương đối khi dị ứng penicillin; ít dị ứng chéo trừ ceftazidime."
     }
   },
   {
@@ -335,6 +371,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Cephalosporin thế hệ 1 gắn PBP bền trước penicillinase tụ cầu; lựa chọn tốt nhất cho MSSA và dự phòng phẫu thuật.",
       "keyAdr": "Dị ứng nhẹ, viêm tĩnh mạch tại chỗ tiêm."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Cefazolin Sodium",
+      "maxConc": "5–20 mg/mL (truyền TM); 100–138 mg/mL (hạn chế dịch / IV push)",
+      "infusionRate": "IV push chậm 3–5 phút hoặc truyền ngắt quãng 10–60 phút",
+      "diluents": "D5W, NS, LR, D5NS",
+      "caution": "Thận trọng khi pha nồng độ cao ở trẻ nhỏ; không dùng để trị viêm màng não."
     }
   },
   {
@@ -391,6 +436,15 @@
       "pkpd": "fT > MIC (Truyền 3h)",
       "mechanism": "Cephalosporin thế hệ 4 lưỡng tính xuyên porin nhanh, ít cảm ứng và ít bị thủy phân bởi men AmpC; phủ cả Pseudomonas và MSSA.",
       "keyAdr": "Độc tính thần kinh (lú lẫn, thất ngôn, rung giật cơ, co giật không co cứng) nếu không chỉnh liều theo CrCl."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Cefepime",
+      "maxConc": "10–40 mg/mL (truyền TM); tới 160–280 mg/mL (IM)",
+      "infusionRate": "Truyền ngắt quãng 30 phút (hoặc truyền kéo dài 3 giờ ở trẻ em ICU / MIC cao)",
+      "diluents": "D5W, NS, D5NS, LR",
+      "caution": "Giảm liều khi suy thận; truyền kéo dài 3 giờ giúp tối ưu fT>MIC với P. aeruginosa / AmpC-E."
     }
   },
   {
@@ -528,6 +582,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Cephalosporin thế hệ 3 gắn PBP, thấm dịch não tủy tốt; chuyển hóa qua gan-thận và an toàn cho sơ sinh vàng da.",
       "keyAdr": "Dị ứng, tiêu chảy, giảm bạch cầu hạt nếu dùng kéo dài."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Cefotaxime Sodium",
+      "maxConc": "10–40 mg/mL (truyền chuẩn); 73 mg/mL (NS) hoặc 86 mg/mL (D5W) khi hạn chế dịch",
+      "infusionRate": "IV push chậm 3–5 phút hoặc truyền ngắt quãng 20–30 phút",
+      "diluents": "D5W, NS, LR, SW",
+      "caution": "Lựa chọn thay thế Ceftriaxone an toàn cho trẻ sơ sinh ≤28 ngày (không gây vàng da nhân não hay kết tủa Canxi)."
     }
   },
   {
@@ -577,6 +640,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Cephalosporin thế hệ 3 có chuỗi nhánh đặc hiệu gắn mạnh vào PBP3 của Pseudomonas aeruginosa và B. pseudomallei; yếu trên Gram dương.",
       "keyAdr": "Bệnh não/giật cơ nếu không chỉnh liều suy thận; chọn lọc đề kháng AmpC/S. maltophilia."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Ceftazidime",
+      "maxConc": "1–40 mg/mL (truyền TM); 100–170 mg/mL trong SW (IV push)",
+      "infusionRate": "IV push 3–5 phút hoặc truyền ngắt quãng 15–30 phút (hoặc truyền liên tục 24h ở giảm BC hạt)",
+      "diluents": "D5W, NS, LR, SW",
+      "caution": "Áp suất khí CO2 sinh ra khi hoàn nguyên trong lọ — cần thông khí kim đúng kỹ thuật."
     }
   },
   {
@@ -706,6 +778,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Cephalosporin thế hệ 3 thời gian bán thải dài, thấm màng não rất tốt; không phủ Pseudomonas và cảm ứng AmpC.",
       "keyAdr": "Cặn bùn đường mật/sỏi mật giả; tương kỵ kết tủa với Canxi ở trẻ sơ sinh."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Ceftriaxone Sodium",
+      "maxConc": "10–40 mg/mL (truyền TM); 250–350 mg/mL (IM với Lidocaine 1% — KHÔNG tiêm TM dung dịch chứa Lidocaine)",
+      "infusionRate": "Truyền ngắt quãng 30 phút (sơ sinh >28d/nhũ nhi: 60 phút); không khuyến cáo IV push",
+      "diluents": "D5W, NS, D10W (TUYỆT ĐỐI KHÔNG pha với dung dịch chứa Canxi như Ringer Lactat / TPN có Ca2+)",
+      "caution": "CHỐNG CHỈ ĐỊNH ở trẻ sơ sinh ≤28 ngày tăng bilirubin hoặc đang truyền dịch chứa Canxi (nguy cơ kết tủa tử vong tại phổi/thận)."
     }
   },
   {
@@ -748,6 +829,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Cephalosporin thế hệ 2 ức chế PBP, bền hơn TH1 trước beta-lactamase của H. influenzae và M. catarrhalis.",
       "keyAdr": "Rối loạn tiêu hóa, dị ứng beta-lactam."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Cefuroxime Sodium",
+      "maxConc": "≤30 mg/mL (truyền TM); ≤100 mg/mL (IV push)",
+      "infusionRate": "IV push chậm 3–5 phút hoặc truyền ngắt quãng 15–30 phút",
+      "diluents": "D5W, NS, LR, D5NS",
+      "caution": "Không dùng Cefuroxime điều trị viêm màng não mủ do thất bại lâm sàng cao hơn Ceftriaxone/Cefotaxime."
     }
   },
   {
@@ -803,6 +893,15 @@
       "pkpd": "AUC0–24/MIC ≥125 & Cpeak/MIC",
       "mechanism": "Fluoroquinolone ức chế DNA gyrase (Gram âm) và Topoisomerase IV (Gram dương); mạnh nhất trên Gram âm & Pseudomonas trong nhóm uống.",
       "keyAdr": "Đứt gân Achilles, kéo dài QT, phình/tách động mạch chủ, rối loạn đường huyết, ức chế CYP1A2 (tăng theophylline)."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Ciprofloxacin Lactate",
+      "maxConc": "1–2 mg/mL (truyền TM; không tiêm bắp, không IV push)",
+      "infusionRate": "Truyền tĩnh mạch chậm trong 60 phút vào tĩnh mạch lớn để giảm kích ứng",
+      "diluents": "NS, D5W, LR (tương kỵ với dung dịch kiềm / heparin / furosemide)",
+      "caution": "Không dùng thường quy ở trẻ <18 tuổi trừ chỉ định thiết yếu (lỵ phân máu nặng, Pseudomonas kháng thuốc)."
     }
   },
   {
@@ -891,6 +990,15 @@
       "pkpd": "Cpeak/MIC & AUC/MIC",
       "mechanism": "Lipopeptide phụ thuộc Ca2+ tạo kênh thoát K+ khử cực màng tế bào Gram dương (MRSA, VRE); bị chất surfactant phế nang bất hoạt.",
       "keyAdr": "CHỐNG CHỈ ĐỊNH viêm phổi; tăng CPK / tiêu cơ vân, viêm phổi tăng bạch cầu ái toan."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Daptomycin",
+      "maxConc": "50 mg/mL (sau hoàn nguyên NS — dùng cho IV push 2 phút ở người lớn) hoặc pha loãng NS truyền",
+      "infusionRate": "Truyền ngắt quãng 30 phút (trẻ em 1–6 tuổi thường truyền 60 phút)",
+      "diluents": "NS hoặc LR (KHÔNG tương thích với D5W / dung dịch chứa dextrose)",
+      "caution": "CHỐNG CHỈ ĐỊNH trong viêm phổi (bị surfactant bất hoạt); theo dõi CPK hàng tuần."
     }
   },
   {
@@ -985,6 +1093,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Carbapenem nhóm 1 gắn protein huyết tương rất cao (thải chậm 24h), bền với ESBL và AmpC nhưng không vào được PBP của Pseudomonas/Acinetobacter.",
       "keyAdr": "Giảm nồng độ Acid Valproic; co giật (ít hơn imipenem); hiệu quả giảm nếu giảm albumin máu nặng."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Ertapenem",
+      "maxConc": "≤20 mg/mL (không IV push)",
+      "infusionRate": "Truyền ngắt quãng trong 30 phút",
+      "diluents": "NS (KHÔNG pha với dung dịch chứa dextrose)",
+      "caution": "Dạng IM pha với Lidocaine 1% (không bao giờ tiêm TM dung dịch đã pha Lidocaine)."
     }
   },
   {
@@ -1085,6 +1202,15 @@
       "pkpd": "Cpeak/MIC ≥10–12 · PAE kéo dài",
       "mechanism": "Gắn vào tiểu đơn vị 30S ức chế tổng hợp protein; hiệp đồng mạnh với beta-lactam khi trị Enterococcus hoặc nhiễm khuẩn sơ sinh.",
       "keyAdr": "Độc thận, độc tiền đình/ốc tai không hồi phục, nhược cơ."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Gentamicin Sulfate",
+      "maxConc": "≤10 mg/mL (thường pha 1–4 mg/mL ở trẻ em để đo thể tích chính xác)",
+      "infusionRate": "Truyền ngắt quãng 20–30 phút (không khuyến cáo IV push vì tăng đỉnh độc tai)",
+      "diluents": "D5W, NS",
+      "caution": "Sơ sinh/nhũ nhi có thể truyền 30–60 phút; tách dây truyền riêng với Beta-lactam."
     }
   },
   {
@@ -1181,6 +1307,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Imipenem gắn PBP1/PBP2 diệt khuẩn nhanh trên cả Gram âm, P. aeruginosa và E. faecalis; cilastatin ức chế enzyme DHP-1 bảo vệ imipenem tại ống thận.",
       "keyAdr": "Nguy cơ co giật cao nhất trong nhóm Carbapenem (không dùng cho viêm màng não); giảm Acid Valproic."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Imipenem–Cilastatin Sodium",
+      "maxConc": "2,5–5 mg/mL (tối đa 5 mg/mL; không IV push)",
+      "infusionRate": "≤500 mg: truyền 20–30 phút; >500 mg: truyền 40–60 phút (truyền chậm nếu buồn nôn)",
+      "diluents": "NS, D5W, D10W, D5LR",
+      "caution": "Nguy cơ co giật cao nhất nhóm Carbapenem (nhất là suy thận / tổn thương TKTW); tránh phối hợp Acid Valproic."
     }
   },
   {
@@ -1313,6 +1448,15 @@
       "pkpd": "AUC0–24/MIC & fT > MIC",
       "mechanism": "Oxazolidinone gắn 50S ngăn tạo phức hợp khởi đầu 70S; thấm mô phổi cực tốt và sinh khả dụng uống 100%.",
       "keyAdr": "Giảm tiểu cầu/ức chế tủy xương (>10–14 ngày), hội chứng Serotonin với SSRI, bệnh thần kinh thị giác, toan lactic."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Linezolid",
+      "maxConc": "2 mg/mL (dung dịch pha sẵn thương mại; dùng trực tiếp không cần pha loãng thêm)",
+      "infusionRate": "Truyền tĩnh mạch trong 30–120 phút (không IV push)",
+      "diluents": "Tương thích NS, D5W, LR (túi truyền sẵn 2 mg/mL)",
+      "caution": "Bảo quản túi truyền tránh ánh sáng; theo dõi tiểu cầu nếu dùng >10–14 ngày và tương tác SSRI."
     }
   },
   {
@@ -1371,6 +1515,15 @@
       "pkpd": "fT > MIC (Truyền 3h)",
       "mechanism": "Carbapenem nhóm 2 gắn mạnh PBP2/PBP3 của Enterobacterales và P. aeruginosa; bền với DHP-1 ở thận và ổn định trước ESBL/AmpC.",
       "keyAdr": "Tương tác giảm mạnh Acid Valproic; co giật (thấp hơn imipenem rất nhiều nên dùng được cho viêm màng não)."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Meropenem",
+      "maxConc": "≤50 mg/mL (truyền TM hoặc IV push)",
+      "infusionRate": "Truyền ngắt quãng 15–30 phút (hoặc truyền kéo dài 3 giờ ở ICU); IV push 3–5 phút (50 mg/mL)",
+      "diluents": "NS, D5W, D10W, LR",
+      "caution": "Kém ổn định hơn khi pha nồng độ cao ở nhiệt độ phòng (>2–4 giờ với D5W); tránh dùng chung Acid Valproic."
     }
   },
   {
@@ -1449,6 +1602,15 @@
       "pkpd": "Cpeak/MIC & AUC/MIC",
       "mechanism": "Tiền chất được khử nhóm nitro chỉ trong tế bào kỵ khí tạo gốc tự do làm đứt gãy chuỗi xoắn DNA.",
       "keyAdr": "Vị kim loại, phản ứng giống disulfiram khi uống rượu, bệnh thần kinh ngoại biên nếu dùng kéo dài."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Metronidazole / Metronidazole HCl",
+      "maxConc": "5 mg/mL (dung dịch pha sẵn RTU; không IV push)",
+      "infusionRate": "Truyền tĩnh mạch trong 30–60 phút (chuẩn 60 phút)",
+      "diluents": "Dung dịch thương mại 5 mg/mL dùng trực tiếp; tránh dùng kim nhôm tiếp xúc thuốc",
+      "caution": "Không làm lạnh (dễ kết tinh); tránh phối hợp dung dịch có pH acid/kiềm mạnh."
     }
   },
   {
@@ -1586,6 +1748,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Ureidopenicillin gắn PBP (gồm P. aeruginosa) phối hợp tazobactam ức chế beta-lactamase phổ rộng cổ điển.",
       "keyAdr": "Tăng mạnh nguy cơ tổn thương thận cấp (AKI) khi dùng chung Vancomycin; dị ứng, giảm tiểu cầu."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Piperacillin Sodium–Tazobactam Sodium",
+      "maxConc": "≤200 mg/mL (thành phần Piperacillin); thường pha 20–40 mg/mL truyền TM",
+      "infusionRate": "Truyền ngắt quãng tối thiểu 30 phút (hoặc truyền kéo dài 3–4 giờ ở PICU)",
+      "diluents": "NS, D5W, SW",
+      "caution": "Tương kỵ vật lý với Aminoglycoside và Vancomycin qua cùng Y-site (rửa dây truyền trước khi truyền)."
     }
   },
   {
@@ -1869,6 +2040,15 @@
       "pkpd": "AUC0–24/MIC",
       "mechanism": "Glycylcycline gắn 30S với ái lực gấp 5 lần tetracycline, né được bơm tống thuốc và protein bảo vệ ribosome; nồng độ máu/nước tiểu rất thấp.",
       "keyAdr": "Buồn nôn/nôn nhiều, tăng nguy cơ tử vong trong nhiễm khuẩn huyết (không dùng đơn trị cho BSI/UTI), giảm fibrinogen."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Tigecycline",
+      "maxConc": "<1 mg/mL (tối đa 1 mg/mL; không IV push)",
+      "infusionRate": "Truyền tĩnh mạch chậm trong 30–60 phút",
+      "diluents": "NS, D5W",
+      "caution": "Hạn chế ở trẻ <18 tuổi (đổi màu răng, tăng tử vong trong nhiễm khuẩn nặng); dung dịch sau pha phải có màu vàng cam."
     }
   },
   {
@@ -1917,6 +2097,15 @@
       "pkpd": "Cpeak/MIC ≥10–12 · PAE kéo dài",
       "mechanism": "Gắn tiểu đơn vị 30S gây tổng hợp protein lỗi làm rò rỉ màng; hoạt tính trên P. aeruginosa thường trội hơn gentamicin.",
       "keyAdr": "Độc thận, độc tai, ức chế dẫn truyền thần kinh-cơ."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Tobramycin Sulfate",
+      "maxConc": "≤4–10 mg/mL (thường pha 4 mg/mL ở trẻ em)",
+      "infusionRate": "Truyền ngắt quãng 20–60 phút (nhũ nhi/sơ sinh: 30–60 phút; không IV push)",
+      "diluents": "D5W, NS",
+      "caution": "Không pha chung dây truyền với Beta-lactam; theo dõi TDM đáy/đỉnh."
     }
   },
   {
@@ -1961,6 +2150,15 @@
       "pkpd": "T > MIC / AUC",
       "mechanism": "Sulfamethoxazole ức chế DHPS (bước 1) và Trimethoprim ức chế DHFR (bước 2) trong chuỗi tổng hợp acid tetrahydrofolic tạo DNA vi khuẩn.",
       "keyAdr": "Phản ứng da nặng (SJS/TEN), tăng K+ máu, tăng giả creatinin, giảm tế bào máu, tan máu nếu thiếu G6PD."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Co-Trimoxazole (Trimethoprim–Sulfamethoxazole)",
+      "maxConc": "1,6 mg TMP/mL (1:15) đến 1,07 mg TMP/mL (1:10); không IV push, không IM",
+      "infusionRate": "Truyền tĩnh mạch trong 60–90 phút (không truyền nhanh; tránh thoát mạch)",
+      "diluents": "D5W (ưu tiên; theo dõi kết tủa ở nồng độ cao — truyền trong 2–6 giờ sau pha)",
+      "caution": "CHỐNG CHỈ ĐỊNH trẻ <2 tháng (vàng da nhân não); chứa Propylene glycol và có thể chứa Benzyl alcohol."
     }
   },
   {
@@ -2011,6 +2209,15 @@
       "pkpd": "AUC0–24/MIC = 400–600 mg·h/L",
       "mechanism": "Glycopeptide gắn vào đầu D-Ala-D-Ala ngăn tổng hợp peptidoglycan; phân tử lớn không qua được màng ngoài Gram âm.",
       "keyAdr": "Độc thận (tăng mạnh khi ghép Pip-tazo/Aminoglycoside), phản ứng đỏ bừng khi truyền nhanh (<60p), độc tai."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Vancomycin HCl",
+      "maxConc": "≤5 mg/mL (khuyến cáo chuẩn); tối đa 10 mg/mL khi hạn chế dịch (tăng nguy cơ viêm tĩnh mạch)",
+      "infusionRate": "Truyền tối thiểu ≥60 phút (hoặc ≤10 mg/phút; kéo dài 90–120 phút nếu liều >1 g để tránh hội chứng đỏ bừng Red Man)",
+      "diluents": "NS, D5W, LR, D5NS",
+      "caution": "Không IV push/IM; tránh thoát mạch (hoại tử mô); tương kỵ Y-site với nhiều beta-lactam (rửa dây truyền kỹ)."
     }
   },
   {
@@ -2092,6 +2299,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Cephamycin (TH2) gắn PBP, phủ kỵ khí và bền in vitro trước ESBL nhưng cảm ứng rất mạnh gen AmpC.",
       "keyAdr": "Dị ứng, tiêu chảy do C. difficile."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Cefoxitin Sodium",
+      "maxConc": "10–40 mg/mL (truyền TM); 112 mg/mL trong SW (tối đa ngoại vi khi hạn chế dịch)",
+      "infusionRate": "IV push 3–5 phút hoặc truyền ngắt quãng 15–40 phút",
+      "diluents": "D5W, NS, D5NS, LR",
+      "caution": "Có thể gây phản ứng Coombs dương tính giả hoặc tăng giả creatinin huyết thanh (phương pháp Jaffé)."
     }
   },
   {
@@ -2124,6 +2340,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Carbapenem nhóm 2 có cấu trúc tương đồng meropenem, bền trước ESBL/AmpC và có hoạt tính kháng Pseudomonas.",
       "keyAdr": "Giảm Acid Valproic, buồn nôn, nhức đầu; thận trọng trong viêm phổi thở máy."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Doripenem",
+      "maxConc": "4,5 mg/mL",
+      "infusionRate": "Truyền ngắt quãng trong 1 giờ (có thể kéo dài 4 giờ ở người lớn)",
+      "diluents": "NS, D5W",
+      "caution": "Không dùng cho viêm phổi thở máy (tăng nguy cơ tử vong trong thử nghiệm VAP)."
     }
   },
   {
@@ -2200,6 +2425,15 @@
       "pkpd": "AUC0–24/MIC",
       "mechanism": "Gắn thuận nghịch tiểu đơn vị 30S ngăn gắn aminoacyl-tRNA; thấm nội bào rất tốt nên hiệu quả cao với Chlamydia, Rickettsia, không điển hình.",
       "keyAdr": "Loét thực quản (uống nhiều nước, ngồi thẳng ≥30p), nhạy cảm ánh sáng, biến màu răng ở trẻ <8 tuổi."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Doxycycline Hyclate",
+      "maxConc": "0,1–1 mg/mL (tối đa 1 mg/mL; không dùng <0,1 mg/mL; không IV push/IM)",
+      "infusionRate": "Truyền chậm trong 1–4 giờ (liều 100 mg truyền tối thiểu 1 giờ để giảm viêm tĩnh mạch)",
+      "diluents": "NS, D5W, LR",
+      "caution": "Tránh nắng / nhạy cảm ánh sáng; hạn chế ở trẻ <8 tuổi trừ sốt mò/Rickettsia hoặc chỉ định tối cần thiết."
     }
   },
   {
@@ -2302,6 +2536,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Aminopenicillin gắn chọn lọc PBP ức chế tổng hợp peptidoglycan; có ái lực tốt với PBP của Listeria và Enterococcus faecalis (vượt trội cephalosporin).",
       "keyAdr": "Phát ban sẩn, dị ứng/sốc phản vệ penicillin, tiêu chảy; tiêm tĩnh mạch nhanh liều rất cao có thể gây co giật."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Ampicillin Sodium",
+      "maxConc": "≤30 mg/mL (truyền TM); ≤250 mg/mL (tiêm bắp dùng trong 1 giờ)",
+      "infusionRate": "≤500 mg: tiêm TM chậm 3–5 phút; >500 mg–2 g: truyền 10–15 phút (truyền quá nhanh gây co giật)",
+      "diluents": "NS (ổn định tốt nhất), D5W (kém ổn định hơn — dùng trong 2–4 giờ)",
+      "caution": "Sơ sinh ≤1.200 g (<7d): 50–100 mg/kg/ngày q12h; 1.200–2.000 g: q12h (<7d) → q8h (≥7d)."
     }
   },
   {
@@ -2353,6 +2596,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Penicillin tự nhiên gắn ái lực cao vào PBP của liên cầu và xoắn khuẩn, nhưng dễ bị penicillinase của tụ cầu vàng thủy phân.",
       "keyAdr": "Phản ứng quá mẫn / sốc phản vệ, phản ứng Jarisch-Herxheimer khi điều trị giang mai, co giật nếu truyền IV quá liều ở bệnh nhân suy thận."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Penicillin G Potassium/Sodium",
+      "maxConc": "50.000–100.000 units/mL (tối đa 500.000 units/mL khi hạn chế dịch); không IV push",
+      "infusionRate": "Truyền ngắt quãng 15–30 phút (truyền nhanh chế phẩm muối Kali có thể gây ngừng tim!)",
+      "diluents": "D5W, NS, LR, SW",
+      "caution": "Kiểm tra kỹ loại muối K+ (1,7 mEq K+/1 triệu IU) hoặc Na+ (2 mEq Na+/1 triệu IU) ở sơ sinh & suy thận."
     }
   },
   {
@@ -2404,6 +2656,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Chuỗi nhánh cồng kềnh isoxazolyl bảo vệ vòng beta-lactam khỏi penicillinase của tụ cầu vàng, cho phép gắn PBP diệt MSSA hiệu quả.",
       "keyAdr": "Viêm tĩnh mạch nơi tiêm, tăng men gan/viêm gan ứ mật, giảm bạch cầu trung tính, viêm thận kẽ cấp."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Oxacillin Sodium",
+      "maxConc": "0,5–40 mg/mL (truyền TM); 100 mg/mL (hạn chế dịch / IV push)",
+      "infusionRate": "IV push chậm 10 phút hoặc truyền ngắt quãng 15–30 phút",
+      "diluents": "NS, D5W, LR, SW",
+      "caution": "Gây kích ứng/viêm tĩnh mạch khá cao ở ngoại vi; tách riêng đường truyền với Aminoglycoside."
     }
   },
   {
@@ -2557,6 +2818,15 @@
       "pkpd": "AUC0–24 / MIC",
       "mechanism": "Gắn vào vị trí 23S rRNA của tiểu đơn vị Ribosome 50S ngăn kéo dài chuỗi peptide; thấm rất tốt vào mô xương, áp xe và kẽ tế bào.",
       "keyAdr": "Tiêu chảy và viêm đại tràng giả mạc do Clostridioides difficile (nguy cơ cao nhất trong các kháng sinh thường dùng), vị đắng khó uống ở dạng hỗn dịch."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Clindamycin Phosphate",
+      "maxConc": "≤18 mg/mL (không vượt quá 18 mg/mL; không IV push — nguy cơ ngừng tim)",
+      "infusionRate": "Truyền 10–60 phút (tốc độ tối đa ≤30 mg/phút; không quá 1.200 mg trong 1 giờ)",
+      "diluents": "D5W, NS, LR",
+      "caution": "Một số chế phẩm lọ đa liều chứa Benzyl alcohol — kiểm tra nhãn không chất bảo quản khi dùng cho trẻ sơ sinh."
     }
   },
   {
@@ -2658,6 +2928,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Carboxypenicillin gắn PBP ức chế tổng hợp peptidoglycan; acid clavulanic bảo vệ thuốc trước beta-lactamase nhóm A, mở rộng phổ sang vi khuẩn tiết penicillinase và kỵ khí.",
       "keyAdr": "Quá tải Natri, hạ K+ máu, rối loạn kết tập tiểu cầu, dị ứng beta-lactam."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Ticarcillin Disodium–Clavulanate Potassium",
+      "maxConc": "<100 mg/mL (thành phần Ticarcillin); 43–48 mg/mL trong NS/D5W",
+      "infusionRate": "Truyền tĩnh mạch ngắt quãng trong 30 phút (không IV push)",
+      "diluents": "NS, D5W, LR, SW",
+      "caution": "Tải lượng Natri rất cao (~4,7–5,2 mEq/g) và tương kỵ vật lý với Aminoglycoside."
     }
   },
   {
@@ -2789,6 +3068,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Gắn thuận nghịch vào tiểu đơn vị 50S ribosome vi khuẩn, chặn đường hầm thoát và ngăn chuyển vị chuỗi polypeptide.",
       "keyAdr": "Đau bụng/buồn nôn (motilin), kéo dài QT, ức chế CYP3A4 mạnh, IHPS ở trẻ <1 tháng."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Erythromycin Gluceptate/Lactobionate",
+      "maxConc": "1–5 mg/mL (tối đa 5 mg/mL; không IV push do kích ứng tĩnh mạch nặng)",
+      "infusionRate": "Truyền chậm 20–60 phút (kéo dài ≥60 phút nếu hay đau dọc tĩnh mạch)",
+      "diluents": "NS, LR, D5W (hoàn nguyên bằng nước cất SW không chất bảo quản, KHÔNG dùng NS để hoàn nguyên ban đầu)",
+      "caution": "Tránh ở trẻ <1 tháng tuổi (nguy cơ hẹp phì đại môn vị IHPS); theo dõi kéo dài khoảng QT."
     }
   },
   {
@@ -2962,6 +3250,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Gắn ái lực cao vào PBP2a biến đổi của MRSA (điều các beta-lactam khác không làm được), ngăn tổng hợp vách peptidoglycan.",
       "keyAdr": "Giảm bạch cầu trung tính (dùng >2 tuần), Coombs dương tính, tiêu chảy, phát ban."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Ceftaroline",
+      "maxConc": "6–12 mg/mL (không khuyến cáo IV push)",
+      "infusionRate": "Truyền tĩnh mạch ngắt quãng trong 1 giờ (60 phút)",
+      "diluents": "NS, D5W, D2.5W, LR",
+      "caution": "Theo dõi công thức máu & Coombs trực tiếp khi điều trị kéo dài."
     }
   },
   {
@@ -3006,6 +3303,15 @@
       "pkpd": "AUC / MIC",
       "mechanism": "Ức chế tiểu đơn vị beta của RNA polymerase phụ thuộc DNA vi khuẩn, chặn phiên mã RNA; thấm sâu vào biofilm.",
       "keyAdr": "Độc gan, dịch tiết màu đỏ cam, cảm ứng CYP450 cực mạnh, giảm tiểu cầu."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Rifampin",
+      "maxConc": "≤6 mg/mL (không IV push)",
+      "infusionRate": "Truyền chậm 30 phút hoặc 3 giờ (tránh thoát mạch gây kích ứng mô)",
+      "diluents": "D5W (ưu tiên, truyền trong 4 giờ sau pha) hoặc NS",
+      "caution": "Nhuộm đỏ cam dịch tiết; cảm ứng CYP450 cực mạnh; không bao giờ dùng đơn trị."
     }
   },
   {
@@ -3050,6 +3356,15 @@
       "pkpd": "fT > MIC",
       "mechanism": "Gắn vào tiểu đơn vị 50S ức chế enzyme peptidyl transferase, ngăn hình thành liên kết peptide.",
       "keyAdr": "Ức chế tủy xương / thiếu máu bất sản, Hội chứng xám sơ sinh."
+    },
+    "pediatricIV": {
+      "source": "ASHP Teddy Bear Book 10th Ed.",
+      "docId": "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th",
+      "anchor": "Chloramphenicol Sodium Succinate",
+      "maxConc": "20 mg/mL (truyền TM); ≤100 mg/mL (IV push ≥1 phút)",
+      "infusionRate": "Truyền ngắt quãng 15–30 phút (hoặc IV push ≥1 phút)",
+      "diluents": "D5W, NS, LR",
+      "caution": "TRÁNH ở trẻ sơ sinh / đẻ non (Hội chứng xám sơ sinh); theo dõi công thức máu sát (suy tủy)."
     }
   }
 ]
