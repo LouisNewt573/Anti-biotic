@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#002B5C" id="meta-theme-color" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect width='128' height='128' rx='28'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='128' height='128' fill='%23002B5C'/%3E%3Crect y='108' width='128' height='20' fill='%23C8102E'/%3E%3C/g%3E%3Ctext x='64' y='74' text-anchor='middle' font-family='-apple-system,Arial,sans-serif' font-weight='800' font-size='44' fill='%23ffffff'%3EABX%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect width='180' height='180' rx='40'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='180' height='180' fill='%23002B5C'/%3E%3Crect y='152' width='180' height='28' fill='%23C8102E'/%3E%3C/g%3E%3Ctext x='90' y='104' text-anchor='middle' font-family='-apple-system,Arial,sans-serif' font-weight='800' font-size='62' fill='%23ffffff'%3EABX%3C/text%3E%3C/svg%3E" />
-  <title>Tra cứu Kháng sinh Lâm sàng — Offline (IDSA 2026 · WHO · Việt Nam)</title>
+  <title>Tra cứu Kháng sinh Lâm sàng (IDSA 2026 · WHO · Việt Nam)</title>
   <style>
 /*__INLINE_CSS__*/
   </style>
@@ -22,7 +22,6 @@
         <div class="brand-mark" aria-hidden="true">ABX</div>
         <div>
           <h1 class="brand-title">Tra cứu Kháng sinh</h1>
-          <div class="brand-sub" id="header-meta-sub">ESC 2026 Visual · IDSA 2026 · WHO 2024–2025 · AAP/PIDS · BYT VN · BV Nhi TW</div>
         </div>
       </div>
 
@@ -32,19 +31,22 @@
           <span id="active-renal-clear" title="Bỏ áp dụng CrCl" aria-label="Bỏ áp dụng">✕</span>
         </button>
         <button id="learn-btn" class="btn btn-sm-mobile" type="button" title="Chế độ học tập phân nhóm &amp; cơ chế kháng sinh">
-          🎓 Học KS
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>Học KS</span>
         </button>
         <button id="bookmarks-btn" class="btn btn-sm-mobile" type="button" title="Mục đã lưu">
-          ★<span class="hide-xs"> Đã lưu</span> (<span id="bookmarks-count">0</span>)
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span><span class="hide-xs">Đã lưu </span>(<span id="bookmarks-count">0</span>)</span>
         </button>
         <button id="theme-toggle" class="btn btn-sm-mobile" type="button" title="Chuyển chế độ Sáng / Ca trực đêm">
-          🌙<span class="hide-xs"> Trực đêm</span>
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="hide-xs">Trực đêm</span>
         </button>
       </div>
 
       <div class="search-wrap" role="search">
         <div class="search-input-box">
-          <span class="search-icon" aria-hidden="true">🔍</span>
+          <svg class="ui-icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="global-search" type="search" placeholder="Tìm thuốc, phân bậc, vi khuẩn, bệnh lý..." autocomplete="off" aria-label="Tìm kiếm toàn hệ thống" />
           <button id="global-search-clear" class="clear-btn" type="button" title="Xóa tìm kiếm" aria-label="Xóa">✕</button>
           <span class="kbd-hint" aria-hidden="true">Ctrl+K</span>
@@ -91,12 +93,12 @@
         <div class="filter-main-row">
           <input id="drug-filter-input" class="filter-input" type="search" placeholder="Lọc tên thuốc (vd: meropenem, ceftazidim)..." />
           <button id="toggle-drug-filters" class="btn btn-sm mobile-filter-toggle" type="button" aria-expanded="false">
-            ⚙ Bộ lọc
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="21" y2="21"/><line x1="4" x2="20" y1="14" y2="14"/><line x1="4" x2="20" y1="7" y2="7"/></svg> Bộ lọc
           </button>
         </div>
         <div id="drug-advanced-filters" class="filter-advanced">
           <select id="drug-tier-select" class="filter-select" aria-label="Phân bậc kháng sinh">
-            <option value="">Phân bậc: Tất cả (1–4)</option>
+            <option value="">Phân bậc: Tất cả</option>
             <option value="1">Bậc 1 · Khởi đầu / Cộng đồng</option>
             <option value="2">Bậc 2 · Phủ ESBL (Không Pseudomonas)</option>
             <option value="3">Bậc 3 · Phổ rộng ICU (Pseudomonas / MRSA)</option>
@@ -114,7 +116,7 @@
             <option value="Mới">Thuốc mới (FDA 2024–2025)</option>
           </select>
           <select id="drug-byt-select" class="filter-select" aria-label="Quản lý Bộ Y tế">
-            <option value="">BYT QĐ 5631/2115: Tất cả</option>
+            <option value="">BYT QĐ 5631: Tất cả</option>
             <option value="Nhóm 1">Nhóm 1 (Ưu tiên quản lý)</option>
             <option value="Nhóm 2">Nhóm 2 (Theo dõi, giám sát)</option>
           </select>
@@ -136,10 +138,9 @@
       <div class="tiers-header-card">
         <div class="tiers-header-top">
           <div>
-            <div class="esc-kicker">LƯU ĐỒ QUYẾT ĐỊNH LÂM SÀNG · CLINICAL ESCALATION PATHWAY</div>
-            <h2 style="margin:0 0 4px; font-size:19px;">Sơ đồ Phân bậc Kháng sinh (4 Bậc)</h2>
-            <p style="margin:0; font-size:13.5px; color:var(--text-secondary);">
-              Đối chiếu nhanh hướng leo thang khi bệnh nhân không đáp ứng sau 48–72 giờ và hướng xuống thang khi có kháng sinh đồ (VNACCM 2020 · IDSA 2026 · BYT QĐ 5631/2115).
+            <h2 class="section-main-title">Sơ đồ Phân bậc Kháng sinh (4 Bậc)</h2>
+            <p class="section-lead">
+              Đối chiếu nhanh hướng leo thang khi không đáp ứng sau 48–72 giờ và hướng xuống thang khi có kháng sinh đồ (VNACCM 2020, IDSA 2026, BYT QĐ 5631/2115).
             </p>
           </div>
         </div>
@@ -148,7 +149,7 @@
 
       <div class="checklist-card">
         <button type="button" id="tier-checklist-toggle" class="checklist-toggle" aria-expanded="false">
-          <span>📋 <strong>Checklist 5 bước cần kiểm tra TRƯỚC KHI leo bậc kháng sinh</strong></span>
+          <span><strong>Checklist 5 bước cần kiểm tra trước khi leo bậc kháng sinh</strong></span>
           <span id="tier-checklist-arrow">Xem chi tiết ▾</span>
         </button>
         <div id="tier-checklist-body" class="checklist-body"></div>
@@ -176,10 +177,12 @@
       <div class="filter-bar syn-mode-bar">
         <div class="segmented syn-pop-switch" role="group" aria-label="Đối tượng bệnh nhân">
           <button type="button" id="syn-mode-adult" class="active" data-syn-pop="adult">
-            🧑 Người lớn (<span id="count-syn-adult">0</span>)
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Người lớn (<span id="count-syn-adult">0</span>)</span>
           </button>
           <button type="button" id="syn-mode-ped" data-syn-pop="pediatric">
-            👶 Nhi khoa (<span id="count-syn-ped">0</span>)
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><circle cx="12" cy="12" r="9"/></svg>
+            <span>Nhi khoa (<span id="count-syn-ped">0</span>)</span>
           </button>
         </div>
         <input id="syndrome-filter-input" class="filter-input" type="search" placeholder="Lọc bệnh lý (vd: viêm phổi, tiết niệu, màng não)..." />
@@ -198,7 +201,7 @@
     <section id="view-calculator" class="view-panel" aria-labelledby="tab-calculator">
       <div class="calc-grid">
         <div class="card">
-          <h2 style="margin-top:0; font-size:18px;">Thông số bệnh nhân</h2>
+          <h2 class="section-main-title" style="margin-bottom:12px;">Thông số bệnh nhân</h2>
           <div class="form-row">
             <label class="form-label" for="calc-age">Tuổi (năm)</label>
             <input id="calc-age" class="form-control" type="number" min="18" max="120" value="65" />
@@ -238,7 +241,7 @@
         </div>
 
         <div class="card">
-          <h2 style="margin-top:0; font-size:18px;">Kết quả tính toán &amp; Phân tầng chỉnh liều</h2>
+          <h2 class="section-main-title" style="margin-bottom:10px;">Kết quả tính toán &amp; Phân tầng chỉnh liều</h2>
           <div id="calc-results"></div>
           <div id="calc-quick-dosing" class="section-block"></div>
         </div>
@@ -261,7 +264,7 @@
 
       <div id="ft-search-mode" class="search-layout">
         <aside class="doc-sidebar">
-          <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">Nguồn tài liệu</div>
+          <div class="sidebar-group-label">Nguồn tài liệu</div>
           <div id="doc-filter-list"></div>
         </aside>
         <div>
@@ -292,9 +295,8 @@
       <div class="learn-top-card">
         <div class="learn-top-row">
           <div>
-            <div class="esc-kicker">HỌC TẬP LÂM SÀNG · ANTIMICROBIAL PHARMACOLOGY</div>
-            <h2 style="margin:0 0 3px; font-size:19px;">🎓 Học &amp; Ghi nhớ Kháng sinh</h2>
-            <p style="margin:0; font-size:13px; color:var(--text-secondary);">
+            <h2 class="section-main-title">Học &amp; Ghi nhớ Kháng sinh</h2>
+            <p class="section-lead">
               Hiểu bản chất qua sơ đồ 5 đích tác động, phân nhóm 14 họ kháng sinh, ma trận phổ tác dụng và ôn tập chủ động.
             </p>
           </div>
@@ -348,7 +350,7 @@
   <div id="bookmarks-drawer" class="drawer-backdrop" aria-hidden="true">
     <div class="drawer-panel" role="dialog" aria-label="Danh sách đã lưu">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2 style="margin:0; font-size:18px;">★ Mục đã lưu</h2>
+        <h2 style="margin:0; font-size:18px;">Mục đã lưu</h2>
         <button id="close-bookmarks" class="btn btn-sm" type="button">Đóng ✕</button>
       </div>
       <div id="bookmarks-list"></div>

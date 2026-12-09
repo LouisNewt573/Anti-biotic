@@ -10,10 +10,10 @@
   <meta name="theme-color" content="#002B5C" id="meta-theme-color" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect width='128' height='128' rx='28'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='128' height='128' fill='%23002B5C'/%3E%3Crect y='108' width='128' height='20' fill='%23C8102E'/%3E%3C/g%3E%3Ctext x='64' y='74' text-anchor='middle' font-family='-apple-system,Arial,sans-serif' font-weight='800' font-size='44' fill='%23ffffff'%3EABX%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect width='180' height='180' rx='40'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='180' height='180' fill='%23002B5C'/%3E%3Crect y='152' width='180' height='28' fill='%23C8102E'/%3E%3C/g%3E%3Ctext x='90' y='104' text-anchor='middle' font-family='-apple-system,Arial,sans-serif' font-weight='800' font-size='62' fill='%23ffffff'%3EABX%3C/text%3E%3C/svg%3E" />
-  <title>Tra cứu Kháng sinh Lâm sàng — Offline (IDSA 2026 · WHO · Việt Nam)</title>
+  <title>Tra cứu Kháng sinh Lâm sàng (IDSA 2026 · WHO · Việt Nam)</title>
   <style>
 :root {
-  --bg: #f3f6fa;
+  --bg: #f6f8fb;
   --surface: #ffffff;
   --surface-alt: #f7f9fc;
   --surface-hover: #edf3fa;
@@ -21,7 +21,7 @@
   --border-strong: #b4c4d8;
   --text: #0c1b2e;
   --text-secondary: #3b4f6b;
-  --text-muted: #5f738e;
+  --text-muted: #4b607a;
 
   --esc-navy: #002b5c;
   --esc-navy-deep: #001f44;
@@ -83,7 +83,16 @@
   --radius: 8px;
   --radius-sm: 5px;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* 4-step Clinical Swiss Editorial scale + motion tokens */
+  --fs-title: 24px;
+  --fs-heading: 16px;
+  --fs-body: 15px;
+  --fs-sm: 13px;
+  --dur-fast: 140ms;
+  --dur-base: 180ms;
+  --dur-slow: 240ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
@@ -95,7 +104,7 @@
   --border-strong: #33507e;
   --text: #f0f5fb;
   --text-secondary: #c5d4e8;
-  --text-muted: #8fa6c4;
+  --text-muted: #9eb3cf;
 
   --esc-navy: #0a182d;
   --esc-navy-deep: #06101f;
@@ -160,6 +169,14 @@
   box-sizing: border-box;
 }
 
+.ui-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
 html.theme-switching *,
 html.theme-switching *::before,
 html.theme-switching *::after {
@@ -174,7 +191,7 @@ html, body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--fs-body);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
@@ -209,8 +226,13 @@ a:hover {
   color: #ffffff;
   border-top: 3px solid var(--esc-crimson);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 3px 14px rgba(0, 27, 61, 0.22);
+  box-shadow: 0 2px 10px rgba(0, 27, 61, 0.18);
+  transition: box-shadow var(--dur-base) var(--ease-out);
   padding-top: env(safe-area-inset-top);
+}
+
+.app-header.scrolled {
+  box-shadow: 0 6px 20px rgba(0, 27, 61, 0.30);
 }
 
 .header-top {
@@ -238,27 +260,21 @@ a:hover {
   color: #002b5c;
   border-bottom: 3px solid var(--esc-crimson);
   font-weight: 900;
-  font-size: 12.5px;
+  font-size: 13px;
   display: grid;
   place-items: center;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   flex-shrink: 0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .brand-title {
   margin: 0;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 800;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   color: #ffffff;
-}
-
-.brand-sub {
-  font-size: 11.5px;
-  color: rgba(219, 234, 254, 0.82);
-  letter-spacing: 0.01em;
 }
 
 /* Global Search */
@@ -277,7 +293,7 @@ a:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 0 10px;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .app-header .search-input-box {
@@ -345,8 +361,8 @@ a:hover {
 }
 
 .kbd-hint {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: #3b4f6b;
   background: #edf2fa;
   border: 1px solid #cbd5e1;
@@ -395,10 +411,9 @@ a:hover {
 }
 
 .dropdown-group-title {
-  font-size: 11px;
+  font-size: var(--fs-sm);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: -0.01em;
   color: var(--text-muted);
   padding: 8px 12px 4px;
   background: var(--surface-alt);
@@ -413,7 +428,7 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
   text-align: left;
   border: none;
@@ -421,21 +436,37 @@ a:hover {
   color: var(--text);
   padding: 9px 12px;
   border-bottom: 1px solid var(--border);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .dropdown-item:hover {
   background: var(--surface-hover);
 }
 
+.dropdown-main {
+  min-width: 0;
+}
+
+.dropdown-meta {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .dropdown-item-footer {
   width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   text-align: center;
   border: none;
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 .dropdown-item-footer:hover {
@@ -462,9 +493,9 @@ a:hover {
   color: var(--text);
   padding: 7px 12px;
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 500;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   white-space: nowrap;
 }
 
@@ -550,7 +581,7 @@ a:hover {
   color: rgba(226, 236, 250, 0.82);
   border-bottom: 3px solid transparent;
   white-space: nowrap;
-  transition: color 0.12s, background 0.12s;
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
 .tab-btn:hover {
@@ -564,17 +595,16 @@ a:hover {
 }
 
 .tab-count {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.15);
-  color: #e2ecfa;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+  color: #dbeafe;
   margin-left: 4px;
 }
 
 .tab-btn.active .tab-count {
-  background: var(--esc-crimson);
+  opacity: 1;
   color: #ffffff;
 }
 
@@ -608,7 +638,7 @@ a:hover {
   border-left: 3px solid var(--esc-crimson);
   border-radius: var(--radius-sm);
   padding: 8px 12px;
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
 }
 
@@ -637,7 +667,7 @@ a:hover {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 10px 12px;
+  padding: 9px 12px;
 }
 
 .filter-main-row {
@@ -654,6 +684,7 @@ a:hover {
   align-items: center;
   gap: 8px;
   flex: 2 1 auto;
+  min-width: 0;
 }
 
 .filter-input {
@@ -664,8 +695,9 @@ a:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface-alt);
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   outline: none;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
 .filter-input:focus {
@@ -678,8 +710,9 @@ a:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface-alt);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   max-width: 100%;
+  min-width: 0;
 }
 
 .pill-toggle {
@@ -690,10 +723,11 @@ a:hover {
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface-alt);
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
 .pill-toggle.active {
@@ -701,6 +735,42 @@ a:hover {
   border-color: var(--accent-border);
   color: var(--accent);
   font-weight: 600;
+}
+
+@media (min-width: 961px) {
+  .filter-bar-drugs {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .filter-bar-drugs .filter-main-row {
+    flex: 1 1 180px;
+    min-width: 150px;
+  }
+
+  .filter-bar-drugs .filter-input {
+    max-width: none;
+    width: 100%;
+    padding: 6px 9px;
+  }
+
+  .filter-bar-drugs .filter-advanced {
+    flex: 3.4 1 0;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .filter-bar-drugs .filter-select {
+    flex: 1 1 0;
+    padding: 6px 8px;
+    text-overflow: ellipsis;
+  }
+
+  .filter-bar-drugs .pill-toggle {
+    flex-shrink: 0;
+    padding: 6px 10px;
+  }
 }
 
 /* Split Pane & Grid Containment */
@@ -731,11 +801,10 @@ a:hover {
 
 .list-pane-header {
   padding: 10px 14px;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
+  color: var(--text);
   background: var(--surface-alt);
   border-bottom: 1px solid var(--border);
 }
@@ -754,8 +823,8 @@ a:hover {
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  transition: background 0.12s;
+  gap: 4px;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .list-card:hover {
@@ -769,13 +838,23 @@ a:hover {
 
 .list-card-title {
   font-weight: 600;
-  font-size: 14.5px;
+  font-size: var(--fs-body);
+  line-height: 1.35;
   color: var(--text);
 }
 
 .list-card-sub {
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
+}
+
+.drug-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  margin-top: 1px;
 }
 
 .detail-pane {
@@ -927,20 +1006,11 @@ a:hover {
 }
 
 /* Detail Sections & ESC 2026 Clinical Components */
-.esc-kicker {
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--esc-crimson);
-  margin-bottom: 4px;
-}
-
 .detail-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border);
@@ -949,39 +1019,106 @@ a:hover {
 
 .detail-title {
   margin: 0 0 4px;
-  font-size: 22px;
+  font-size: var(--fs-title);
   font-weight: 800;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
 .detail-subtitle {
   color: var(--text-secondary);
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   margin: 0;
 }
 
+.clinical-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta-sep {
+  color: var(--border-strong);
+  user-select: none;
+}
+
+.meta-aware-access { color: var(--access-fg); font-weight: 600; }
+.meta-aware-watch { color: var(--watch-fg); font-weight: 600; }
+.meta-aware-reserve,
+.meta-aware-notrec { color: var(--reserve-fg); font-weight: 600; }
+.meta-aware-new { color: var(--new-fg); font-weight: 600; }
+
+.meta-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--text-muted);
+}
+
+.tier-dot-1 { background: var(--esc-rec1-bar); }
+.tier-dot-2 { background: var(--esc-rec2-bar); }
+.tier-dot-3 { background: var(--esc-rec3-bar); }
+.tier-dot-4 { background: var(--esc-rec4-bar); }
+
 .detail-actions {
   display: flex;
+  align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
 
+.action-toolbar {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.action-toolbar .btn {
+  border: none;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.action-toolbar .btn:last-child {
+  border-right: none;
+}
+
+.action-toolbar .btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+}
+
 .section-block {
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 .section-heading {
   position: relative;
-  font-size: 12.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-heading);
+  font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--esc-navy);
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   padding: 0 0 6px 11px;
-  border-bottom: 1.5px solid var(--border);
-  line-height: 1.45;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.35;
 }
 
 .section-heading::before {
@@ -990,7 +1127,7 @@ a:hover {
   left: 0;
   top: 2px;
   width: 3.5px;
-  height: 14px;
+  height: 16px;
   background: var(--esc-crimson);
   border-radius: 1px;
 }
@@ -1005,8 +1142,8 @@ a:hover {
   border-left: 4px solid var(--esc-navy);
   border-radius: var(--radius-sm);
   padding: 12px 14px;
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
 }
 
 [data-theme="dark"] .esc-key-box {
@@ -1014,10 +1151,9 @@ a:hover {
 }
 
 .esc-key-label {
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--accent);
   margin-bottom: 5px;
   display: flex;
@@ -1032,7 +1168,7 @@ a:hover {
   color: var(--esc-rec4-fg);
   border-radius: var(--radius-sm);
   padding: 11px 13px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
@@ -1042,10 +1178,9 @@ a:hover {
 }
 
 .esc-danger-label {
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   margin-bottom: 4px;
   display: flex;
   align-items: center;
@@ -1061,7 +1196,7 @@ a:hover {
   background: var(--surface-alt);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  font-size: 11.5px;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
   margin-bottom: 10px;
 }
@@ -1086,14 +1221,26 @@ a:hover {
 .esc-swatch.rec4 { background: var(--esc-rec4-bar); }
 
 .source-card {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
   border-left: 3px solid var(--accent);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
+  border-radius: 0;
+  padding: 10px 0 12px 14px;
   margin-bottom: 10px;
   min-width: 0;
   max-width: 100%;
+}
+
+.source-card:last-child {
+  margin-bottom: 0;
+}
+
+.drawer-panel .source-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
 }
 
 .source-card-head {
@@ -1103,17 +1250,35 @@ a:hover {
   gap: 8px;
   flex-wrap: wrap;
   margin-bottom: 8px;
-  padding-bottom: 7px;
+  padding-bottom: 6px;
   border-bottom: 1px solid var(--border);
 }
 
 .source-title {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 14.5px;
+}
+
+.source-meta-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.source-year {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.source-year.old {
+  color: var(--warn-fg);
 }
 
 .source-body {
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -1128,22 +1293,35 @@ a:hover {
 }
 
 .outdated-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
   background: var(--warn-bg);
   border: 1px solid var(--warn-bd);
   color: var(--warn-fg);
   border-radius: var(--radius-sm);
   padding: 9px 12px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   margin-bottom: 10px;
   font-weight: 500;
 }
 
+.outdated-banner .ui-icon {
+  margin-top: 2px;
+}
+
 .pearls-box {
   background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  font-size: 13.5px;
+  border: none;
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+  padding: 10px 14px;
+  font-size: var(--fs-sm);
+}
+
+.esc-extra-body .pearls-box {
+  background: transparent;
+  padding: 6px 0 2px 12px;
 }
 
 .pearls-box ul {
@@ -1262,15 +1440,38 @@ table.clinical-table thead th.renal-cell-active {
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: var(--surface);
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   font-weight: 600;
-  transition: border-color 0.12s, background 0.12s;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
 .drug-chip-btn:hover {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent);
+}
+
+.section-main-title {
+  margin: 0 0 6px;
+  font-size: var(--fs-title);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.section-lead {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  max-width: 78ch;
+  line-height: 1.5;
+}
+
+.sidebar-group-label {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
 }
 
 /* 4-Tier Escalation Ladder (ESC 2026 Clinical Pathway) */
@@ -1300,8 +1501,9 @@ table.clinical-table thead th.renal-cell-active {
   color: var(--text-secondary);
   border-radius: 999px;
   padding: 6px 13px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
 .organ-pill.active {
@@ -1329,7 +1531,8 @@ table.clinical-table thead th.renal-cell-active {
   align-items: center;
   gap: 10px;
   text-align: left;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .checklist-toggle:hover {
@@ -1349,16 +1552,17 @@ table.clinical-table thead th.renal-cell-active {
 .checklist-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 10px;
+  gap: 12px 18px;
   margin-top: 12px;
 }
 
 .checklist-item {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: 13px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 6px 0 10px;
+  font-size: var(--fs-sm);
 }
 
 .checklist-step {
@@ -1378,7 +1582,6 @@ table.clinical-table thead th.renal-cell-active {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
 }
 
 .tier-card.tier-1 { border-left: 5px solid var(--esc-rec1-bar); }
@@ -1404,12 +1607,12 @@ table.clinical-table thead th.renal-cell-active {
 }
 
 .tier-step-num {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 6px;
   display: grid;
   place-items: center;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: #ffffff;
@@ -1429,8 +1632,9 @@ table.clinical-table thead th.renal-cell-active {
 
 .tier-title {
   margin: 0;
-  font-size: 16.5px;
+  font-size: var(--fs-heading);
   font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .tier-1 .tier-title { color: var(--esc-rec1-fg); }
@@ -1439,9 +1643,15 @@ table.clinical-table thead th.renal-cell-active {
 .tier-4 .tier-title { color: var(--esc-rec4-fg); }
 
 .tier-sub {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
   margin-top: 2px;
+}
+
+.tier-stewardship-line {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  font-weight: 600;
 }
 
 .tier-card-body {
@@ -1451,26 +1661,34 @@ table.clinical-table thead th.renal-cell-active {
   gap: 10px;
 }
 
+.tier-indication-block {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
 .tier-meta-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 10px;
-  font-size: 13.5px;
+  gap: 10px 18px;
+  font-size: var(--fs-sm);
 }
 
 .tier-subbox {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 10px 0 2px;
 }
 
 .tier-subbox-label {
-  font-size: 11.5px;
+  font-size: var(--fs-sm);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
+  letter-spacing: -0.01em;
+  color: var(--text);
   margin-bottom: 6px;
 }
 
@@ -1480,12 +1698,13 @@ table.clinical-table thead th.renal-cell-active {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  padding: 8px 14px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-left: 3px solid var(--esc-navy);
-  border-radius: var(--radius-sm);
-  font-size: 12.5px;
+  padding: 4px 12px;
+  margin: 0 0 2px 12px;
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--esc-navy);
+  border-radius: 0;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
 }
 
@@ -1592,8 +1811,8 @@ table.clinical-table thead th.renal-cell-active {
   font-size: 22px;
   font-weight: 800;
   margin: 2px 0;
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 
 .metric-sub {
@@ -1654,7 +1873,7 @@ table.clinical-table thead th.renal-cell-active {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 14px 16px;
-  transition: border-color 0.15s;
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
 .search-result-card:hover {
@@ -1702,10 +1921,10 @@ mark {
 .syn-tag {
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-sm);
 }
 
 /* Reader View */
@@ -1778,13 +1997,13 @@ mark {
 
 .page-pill {
   display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--text-muted);
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: 4px;
   margin-bottom: 6px;
 }
@@ -1797,7 +2016,7 @@ mark {
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 6px 10px;
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   margin: 4px 0;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -1818,8 +2037,8 @@ mark {
   padding: 10px;
   border-radius: var(--radius-sm);
   overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-sm);
 }
 
 /* Modal / Drawer */
@@ -1863,7 +2082,7 @@ mark {
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
-  transition: opacity 0.18s, transform 0.18s;
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 .toast.show {
@@ -1906,11 +2125,7 @@ mark {
   }
 
   .brand-title {
-    font-size: 15.5px;
-  }
-
-  .brand-sub {
-    display: none;
+    font-size: 17px;
   }
 
   .header-actions {
@@ -2076,15 +2291,34 @@ mark {
   }
 
   .detail-title {
-    font-size: 19px;
+    font-size: 20px;
+  }
+
+  .mobile-back-meta {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .detail-actions {
     width: 100%;
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .detail-actions .btn {
-    flex: 1 1 auto;
+  .detail-actions .action-toolbar {
+    width: 100%;
+  }
+
+  .detail-actions .action-toolbar .btn {
+    flex: 1 1 0;
+  }
+
+  .detail-actions > .btn-primary {
+    width: 100%;
   }
 
   /* Vertical 2-column renal dosing table on mobile */
@@ -2137,33 +2371,32 @@ mark {
 
 /* Pharmacology Box inside Drug Detail */
 .pharm-box {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+  padding: 6px 0 6px 12px;
 }
 
 .pharm-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 8px;
+  gap: 8px 16px;
   margin-bottom: 10px;
 }
 
 .pharm-kv {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 7px 10px;
-  font-size: 13px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 6px 2px;
+  font-size: var(--fs-sm);
 }
 
 .pharm-k {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--fs-sm);
+  font-weight: 600;
   color: var(--text-muted);
 }
 
@@ -2272,7 +2505,7 @@ mark {
 
 .cell-zone {
   cursor: pointer;
-  transition: opacity 0.15s, stroke-width 0.15s, filter 0.15s;
+  transition: opacity var(--dur-fast) var(--ease-out), stroke-width var(--dur-fast) var(--ease-out), filter var(--dur-fast) var(--ease-out);
 }
 
 .cell-zone:hover {
@@ -2430,7 +2663,7 @@ table.matrix-table thead th.bug-col-active {
 .progress-fill {
   height: 100%;
   background: var(--accent);
-  transition: width 0.25s ease;
+  transition: width var(--dur-slow) var(--ease-out);
 }
 
 .flashcard-box {
@@ -2453,10 +2686,9 @@ table.matrix-table thead th.bug-col-active {
 }
 
 .flashcard-face-label {
-  font-size: 11.5px;
+  font-size: var(--fs-sm);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: -0.01em;
   color: var(--text-muted);
 }
 
@@ -2503,7 +2735,7 @@ table.matrix-table thead th.bug-col-active {
   padding: 11px 14px;
   font-size: 14px;
   font-weight: 500;
-  transition: background 0.12s, border-color 0.12s;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
 
 .quiz-option:hover:not(:disabled) {
@@ -2908,10 +3140,9 @@ ul.esc-bullets li:last-child {
   margin: 18px 0 8px;
   padding-top: 12px;
   border-top: 1px dashed var(--border-strong);
-  font-size: 11.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--text-muted);
   display: flex;
   justify-content: space-between;
@@ -2928,6 +3159,7 @@ details.esc-extra-block {
   overflow: hidden;
   min-width: 0;
   max-width: 100%;
+  transition: border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
 }
 
 details.esc-extra-block[open] {
@@ -2953,10 +3185,11 @@ summary.esc-extra-summary {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--text);
   user-select: none;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 summary.esc-extra-summary::-webkit-details-marker {
@@ -2971,7 +3204,7 @@ summary.esc-extra-summary:hover {
   font-size: 13px;
   color: var(--text-muted);
   flex-shrink: 0;
-  transition: transform 0.16s ease;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 details.esc-extra-block[open] .esc-extra-chevron {
@@ -2981,7 +3214,7 @@ details.esc-extra-block[open] .esc-extra-chevron {
 .esc-extra-body {
   padding: 0 14px 12px;
   border-top: 1px solid var(--border);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -2996,10 +3229,9 @@ details.esc-extra-block[open] .esc-extra-chevron {
 tr.ped-group-row td {
   background: #e9eff6 !important;
   color: var(--esc-navy) !important;
-  font-weight: 800;
-  font-size: 12.5px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: -0.01em;
   padding: 8px 12px !important;
   border-top: 2px solid var(--esc-navy);
   border-bottom: 1px solid var(--border-strong);
@@ -3019,10 +3251,9 @@ tr.ped-group-row td {
   border-left: 4px solid var(--esc-crimson);
   border-radius: var(--radius-sm);
   padding: 7px 11px;
-  font-size: 12.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   margin-top: 6px;
 }
 
@@ -3047,7 +3278,7 @@ tr.ped-group-row td {
   text-align: left;
   padding: 9px 13px;
   font-weight: 700;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
   border-left: 4px solid var(--esc-crimson);
@@ -3057,6 +3288,15 @@ tr.ped-group-row td {
 
 .ped-crosslink-btn:hover {
   background: var(--surface-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 
@@ -3071,7 +3311,6 @@ tr.ped-group-row td {
         <div class="brand-mark" aria-hidden="true">ABX</div>
         <div>
           <h1 class="brand-title">Tra cứu Kháng sinh</h1>
-          <div class="brand-sub" id="header-meta-sub">ESC 2026 Visual · IDSA 2026 · WHO 2024–2025 · AAP/PIDS · BYT VN · BV Nhi TW</div>
         </div>
       </div>
 
@@ -3081,19 +3320,22 @@ tr.ped-group-row td {
           <span id="active-renal-clear" title="Bỏ áp dụng CrCl" aria-label="Bỏ áp dụng">✕</span>
         </button>
         <button id="learn-btn" class="btn btn-sm-mobile" type="button" title="Chế độ học tập phân nhóm &amp; cơ chế kháng sinh">
-          🎓 Học KS
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>Học KS</span>
         </button>
         <button id="bookmarks-btn" class="btn btn-sm-mobile" type="button" title="Mục đã lưu">
-          ★<span class="hide-xs"> Đã lưu</span> (<span id="bookmarks-count">0</span>)
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span><span class="hide-xs">Đã lưu </span>(<span id="bookmarks-count">0</span>)</span>
         </button>
         <button id="theme-toggle" class="btn btn-sm-mobile" type="button" title="Chuyển chế độ Sáng / Ca trực đêm">
-          🌙<span class="hide-xs"> Trực đêm</span>
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="hide-xs">Trực đêm</span>
         </button>
       </div>
 
       <div class="search-wrap" role="search">
         <div class="search-input-box">
-          <span class="search-icon" aria-hidden="true">🔍</span>
+          <svg class="ui-icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="global-search" type="search" placeholder="Tìm thuốc, phân bậc, vi khuẩn, bệnh lý..." autocomplete="off" aria-label="Tìm kiếm toàn hệ thống" />
           <button id="global-search-clear" class="clear-btn" type="button" title="Xóa tìm kiếm" aria-label="Xóa">✕</button>
           <span class="kbd-hint" aria-hidden="true">Ctrl+K</span>
@@ -3140,12 +3382,12 @@ tr.ped-group-row td {
         <div class="filter-main-row">
           <input id="drug-filter-input" class="filter-input" type="search" placeholder="Lọc tên thuốc (vd: meropenem, ceftazidim)..." />
           <button id="toggle-drug-filters" class="btn btn-sm mobile-filter-toggle" type="button" aria-expanded="false">
-            ⚙ Bộ lọc
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="21" y2="21"/><line x1="4" x2="20" y1="14" y2="14"/><line x1="4" x2="20" y1="7" y2="7"/></svg> Bộ lọc
           </button>
         </div>
         <div id="drug-advanced-filters" class="filter-advanced">
           <select id="drug-tier-select" class="filter-select" aria-label="Phân bậc kháng sinh">
-            <option value="">Phân bậc: Tất cả (1–4)</option>
+            <option value="">Phân bậc: Tất cả</option>
             <option value="1">Bậc 1 · Khởi đầu / Cộng đồng</option>
             <option value="2">Bậc 2 · Phủ ESBL (Không Pseudomonas)</option>
             <option value="3">Bậc 3 · Phổ rộng ICU (Pseudomonas / MRSA)</option>
@@ -3163,7 +3405,7 @@ tr.ped-group-row td {
             <option value="Mới">Thuốc mới (FDA 2024–2025)</option>
           </select>
           <select id="drug-byt-select" class="filter-select" aria-label="Quản lý Bộ Y tế">
-            <option value="">BYT QĐ 5631/2115: Tất cả</option>
+            <option value="">BYT QĐ 5631: Tất cả</option>
             <option value="Nhóm 1">Nhóm 1 (Ưu tiên quản lý)</option>
             <option value="Nhóm 2">Nhóm 2 (Theo dõi, giám sát)</option>
           </select>
@@ -3185,10 +3427,9 @@ tr.ped-group-row td {
       <div class="tiers-header-card">
         <div class="tiers-header-top">
           <div>
-            <div class="esc-kicker">LƯU ĐỒ QUYẾT ĐỊNH LÂM SÀNG · CLINICAL ESCALATION PATHWAY</div>
-            <h2 style="margin:0 0 4px; font-size:19px;">Sơ đồ Phân bậc Kháng sinh (4 Bậc)</h2>
-            <p style="margin:0; font-size:13.5px; color:var(--text-secondary);">
-              Đối chiếu nhanh hướng leo thang khi bệnh nhân không đáp ứng sau 48–72 giờ và hướng xuống thang khi có kháng sinh đồ (VNACCM 2020 · IDSA 2026 · BYT QĐ 5631/2115).
+            <h2 class="section-main-title">Sơ đồ Phân bậc Kháng sinh (4 Bậc)</h2>
+            <p class="section-lead">
+              Đối chiếu nhanh hướng leo thang khi không đáp ứng sau 48–72 giờ và hướng xuống thang khi có kháng sinh đồ (VNACCM 2020, IDSA 2026, BYT QĐ 5631/2115).
             </p>
           </div>
         </div>
@@ -3197,7 +3438,7 @@ tr.ped-group-row td {
 
       <div class="checklist-card">
         <button type="button" id="tier-checklist-toggle" class="checklist-toggle" aria-expanded="false">
-          <span>📋 <strong>Checklist 5 bước cần kiểm tra TRƯỚC KHI leo bậc kháng sinh</strong></span>
+          <span><strong>Checklist 5 bước cần kiểm tra trước khi leo bậc kháng sinh</strong></span>
           <span id="tier-checklist-arrow">Xem chi tiết ▾</span>
         </button>
         <div id="tier-checklist-body" class="checklist-body"></div>
@@ -3225,10 +3466,12 @@ tr.ped-group-row td {
       <div class="filter-bar syn-mode-bar">
         <div class="segmented syn-pop-switch" role="group" aria-label="Đối tượng bệnh nhân">
           <button type="button" id="syn-mode-adult" class="active" data-syn-pop="adult">
-            🧑 Người lớn (<span id="count-syn-adult">0</span>)
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Người lớn (<span id="count-syn-adult">0</span>)</span>
           </button>
           <button type="button" id="syn-mode-ped" data-syn-pop="pediatric">
-            👶 Nhi khoa (<span id="count-syn-ped">0</span>)
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><circle cx="12" cy="12" r="9"/></svg>
+            <span>Nhi khoa (<span id="count-syn-ped">0</span>)</span>
           </button>
         </div>
         <input id="syndrome-filter-input" class="filter-input" type="search" placeholder="Lọc bệnh lý (vd: viêm phổi, tiết niệu, màng não)..." />
@@ -3247,7 +3490,7 @@ tr.ped-group-row td {
     <section id="view-calculator" class="view-panel" aria-labelledby="tab-calculator">
       <div class="calc-grid">
         <div class="card">
-          <h2 style="margin-top:0; font-size:18px;">Thông số bệnh nhân</h2>
+          <h2 class="section-main-title" style="margin-bottom:12px;">Thông số bệnh nhân</h2>
           <div class="form-row">
             <label class="form-label" for="calc-age">Tuổi (năm)</label>
             <input id="calc-age" class="form-control" type="number" min="18" max="120" value="65" />
@@ -3287,7 +3530,7 @@ tr.ped-group-row td {
         </div>
 
         <div class="card">
-          <h2 style="margin-top:0; font-size:18px;">Kết quả tính toán &amp; Phân tầng chỉnh liều</h2>
+          <h2 class="section-main-title" style="margin-bottom:10px;">Kết quả tính toán &amp; Phân tầng chỉnh liều</h2>
           <div id="calc-results"></div>
           <div id="calc-quick-dosing" class="section-block"></div>
         </div>
@@ -3310,7 +3553,7 @@ tr.ped-group-row td {
 
       <div id="ft-search-mode" class="search-layout">
         <aside class="doc-sidebar">
-          <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">Nguồn tài liệu</div>
+          <div class="sidebar-group-label">Nguồn tài liệu</div>
           <div id="doc-filter-list"></div>
         </aside>
         <div>
@@ -3341,9 +3584,8 @@ tr.ped-group-row td {
       <div class="learn-top-card">
         <div class="learn-top-row">
           <div>
-            <div class="esc-kicker">HỌC TẬP LÂM SÀNG · ANTIMICROBIAL PHARMACOLOGY</div>
-            <h2 style="margin:0 0 3px; font-size:19px;">🎓 Học &amp; Ghi nhớ Kháng sinh</h2>
-            <p style="margin:0; font-size:13px; color:var(--text-secondary);">
+            <h2 class="section-main-title">Học &amp; Ghi nhớ Kháng sinh</h2>
+            <p class="section-lead">
               Hiểu bản chất qua sơ đồ 5 đích tác động, phân nhóm 14 họ kháng sinh, ma trận phổ tác dụng và ôn tập chủ động.
             </p>
           </div>
@@ -3397,7 +3639,7 @@ tr.ped-group-row td {
   <div id="bookmarks-drawer" class="drawer-backdrop" aria-hidden="true">
     <div class="drawer-panel" role="dialog" aria-label="Danh sách đã lưu">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2 style="margin:0; font-size:18px;">★ Mục đã lưu</h2>
+        <h2 style="margin:0; font-size:18px;">Mục đã lưu</h2>
         <button id="close-bookmarks" class="btn btn-sm" type="button">Đóng ✕</button>
       </div>
       <div id="bookmarks-list"></div>
@@ -3448,6 +3690,21 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
         window.localStorage.setItem(key, JSON.stringify(val));
       } catch (_) {}
     },
+  };
+
+  const ICONS = {
+    search: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    sliders: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="21" y2="21"/><line x1="4" x2="20" y1="14" y2="14"/><line x1="4" x2="20" y1="7" y2="7"/><circle cx="9" cy="14" r="2"/><circle cx="15" cy="7" r="2"/></svg>',
+    book: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+    star: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    starFilled: '<svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    copy: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+    layers: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>',
+    moon: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    sun: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    alert: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    bolt: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+    grad: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
   };
 
   const isDesktopInitial = typeof window !== "undefined" ? window.innerWidth > 768 : true;
@@ -3704,6 +3961,21 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
     if (typeof window !== "undefined" && window.innerWidth <= 768 && window.scrollTo) {
       window.scrollTo(0, 0);
     }
+  }
+
+  function awareTextLabel(aware) {
+    if (!aware) return "";
+    if (aware === "Không khuyến cáo (WHO)") return "WHO: Không khuyến cáo";
+    return `WHO: ${aware}`;
+  }
+
+  function awareCls(aware) {
+    if (!aware) return "neutral";
+    if (aware === "Access") return "access";
+    if (aware === "Watch") return "watch";
+    if (aware === "Reserve") return "reserve";
+    if (aware === "Không khuyến cáo (WHO)") return "notrec";
+    return "new";
   }
 
   function awareBadgeHtml(aware) {
@@ -4022,7 +4294,9 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
     const toggleBtn = document.getElementById("toggle-drug-filters");
     const advEl = document.getElementById("drug-advanced-filters");
     if (toggleBtn && advEl) {
-      toggleBtn.textContent = advCount > 0 ? `⚙ Bộ lọc (${advCount})` : "⚙ Bộ lọc";
+      toggleBtn.innerHTML = advCount > 0
+        ? `${ICONS.sliders}<span>Bộ lọc (${advCount})</span>`
+        : `${ICONS.sliders}<span>Bộ lọc</span>`;
       toggleBtn.classList.toggle("btn-primary", advCount > 0 || state.mobileFiltersOpen);
       toggleBtn.setAttribute("aria-expanded", String(state.mobileFiltersOpen));
       advEl.classList.toggle("open", state.mobileFiltersOpen);
@@ -4050,11 +4324,9 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
       <button type="button" class="list-card ${d.id === state.selectedDrugId ? "selected" : ""}" data-drug-id="${escapeHtml(d.id)}">
         <div class="list-card-title">${escapeHtml(d.name)}</div>
         <div class="list-card-sub">${escapeHtml(d.group)}</div>
-        <div class="badges-row">
-          ${tierBadgeHtml(d.tier)}
-          ${awareBadgeHtml(d.aware)}
-          ${d.bytStewardship ? `<span class="badge ${d.bytStewardship === "Nhóm 1" ? "badge-byt1" : "badge-byt2"}">${escapeHtml(d.bytStewardship)}</span>` : ""}
-          ${d.renal ? '<span class="badge badge-neutral">Chỉnh thận</span>' : ""}
+        <div class="drug-meta-line">
+          <span class="meta-dot tier-dot-${escapeHtml(String(d.tier))}" aria-hidden="true"></span>
+          <span>Bậc ${escapeHtml(String(d.tier))}${d.aware ? ` · ${escapeHtml(d.aware === "Không khuyến cáo (WHO)" ? "Không khuyến cáo" : d.aware)}` : ""}${d.bytStewardship ? ` · ${escapeHtml(d.bytStewardship)}` : ""}${d.renal ? " · Chỉnh thận" : ""}</span>
         </div>
       </button>
     `
@@ -4090,8 +4362,8 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
       <div class="source-card">
         <div class="source-card-head">
           <span class="source-title">${escapeHtml(src.source)}</span>
-          <div class="badges-row">
-            ${yearBadgeHtml(src.year)}
+          <div class="source-meta-actions">
+            ${src.year ? `<span class="source-year ${src.year < 2020 ? "old" : ""}">Năm ${escapeHtml(String(src.year))}${src.year < 2020 ? " (Tham khảo cũ)" : ""}</span>` : ""}
             ${src.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(src.docId)}" data-anchor="${escapeHtml(drug.name.split(" ")[0])}">Xem tài liệu gốc</button>` : ""}
           </div>
         </div>
@@ -4119,7 +4391,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
       renalHtml = `
         <div class="section-block">
           <h3 class="section-heading">Hiệu chỉnh liều theo chức năng thận (${escapeHtml(r.source || "")})</h3>
-          ${r.arc_high ? `<div class="outdated-banner ${activeCol === "arc_high" ? "renal-cell-active" : ""}" style="background:var(--new-bg); border-color:var(--new-bd); color:var(--new-fg);">⚡ <strong>Tăng thanh thải thận (ARC):</strong> ${escapeHtml(r.arc_high)} ${activeCol === "arc_high" ? '<span class="renal-active-tag">Phù hợp CrCl BN</span>' : ""}</div>` : ""}
+          ${r.arc_high ? `<div class="outdated-banner ${activeCol === "arc_high" ? "renal-cell-active" : ""}" style="background:var(--new-bg); border-color:var(--new-bd); color:var(--new-fg);">${ICONS.bolt}<span><strong>Tăng thanh thải thận (ARC):</strong> ${escapeHtml(r.arc_high)} ${activeCol === "arc_high" ? '<span class="renal-active-tag">Phù hợp CrCl BN</span>' : ""}</span></div>` : ""}
           ${
             hasTableCols
               ? `
@@ -4196,14 +4468,14 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
         </div>
         ${c.notes ? `<div style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">${renderBulletListHtml(c.notes)}</div>` : ""}
       `;
-      clsiExtraHtml = renderExtraDetails("clsi", "🧪 Điểm gãy nhạy cảm CLSI 2026 (IDSA Table 2)", clsiInner);
+      clsiExtraHtml = renderExtraDetails("clsi", "Điểm gãy nhạy cảm CLSI 2026 (IDSA Table 2)", clsiInner);
     }
 
     const pearlsExtraHtml =
       drug.clinicalPearls && drug.clinicalPearls.length
         ? renderExtraDetails(
             "pearls",
-            `📌 Lưu ý lâm sàng chọn lọc (${drug.clinicalPearls.length} điểm)`,
+            `Lưu ý lâm sàng chọn lọc (${drug.clinicalPearls.length} điểm)`,
             `<div class="pearls-box">${renderBulletListHtml(drug.clinicalPearls)}</div>`
           )
         : "";
@@ -4211,11 +4483,11 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
     const pharmExtraHtml = drug.pharmacology
       ? renderExtraDetails(
           "pharm",
-          "🧬 Bản chất dược lý (Cơ chế · PK/PD · ADR kinh điển)",
+          "Bản chất dược lý (Cơ chế · PK/PD · ADR kinh điển)",
           `<div class="pharm-box">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-              <strong style="font-size:12.5px; text-transform:uppercase; color:var(--esc-navy);">Đặc tính dược lý học</strong>
-              <button type="button" class="btn btn-sm btn-primary" data-open-learn-target="${escapeHtml(drug.pharmacology.targetId || "cell-wall")}">🎓 Xem trên sơ đồ tế bào</button>
+              <strong style="font-size:13px; color:var(--esc-navy);">Đặc tính dược lý học</strong>
+              <button type="button" class="btn btn-sm btn-primary" data-open-learn-target="${escapeHtml(drug.pharmacology.targetId || "cell-wall")}">${ICONS.grad}<span>Xem trên sơ đồ tế bào</span></button>
             </div>
             <div class="pharm-grid">
               <div class="pharm-kv"><div class="pharm-k">Đích tác động</div><div class="pharm-v">${escapeHtml(drug.pharmacology.targetSite || "—")}</div></div>
@@ -4231,11 +4503,11 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
     const pedIvExtraHtml = drug.pediatricIV
       ? renderExtraDetails(
           "pediatric-iv",
-          "🍼 Pha truyền & Tốc độ TM Nhi khoa (Teddy Bear Book 10th Ed.)",
+          "Pha truyền & Tốc độ TM Nhi khoa (Teddy Bear Book 10th Ed.)",
           `<div class="source-card" style="margin-top:10px; margin-bottom:0;">
             <div class="source-card-head">
               <span class="source-title">${escapeHtml(drug.pediatricIV.source || "ASHP Teddy Bear Book 10th Ed.")}</span>
-              <div class="badges-row">
+              <div class="source-meta-actions">
                 <button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(drug.pediatricIV.docId || "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th")}" data-anchor="${escapeHtml(drug.pediatricIV.anchor || drug.name.split(" ")[0])}">Xem chuyên luận gốc</button>
               </div>
             </div>
@@ -4256,24 +4528,26 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
     detailEl.innerHTML = `
       <div class="mobile-back-bar">
         <button type="button" class="btn btn-sm" id="back-drugs-list">← Danh sách thuốc</button>
-        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">${escapeHtml(drug.group)}</span>
+        <span class="mobile-back-meta">${escapeHtml(drug.group)}</span>
       </div>
 
       <div class="detail-header">
         <div>
           <h2 class="detail-title">${escapeHtml(drug.name)}</h2>
           <p class="detail-subtitle">${escapeHtml(drug.vnName && drug.vnName !== drug.name ? `Tên VN: ${drug.vnName} · ` : "")}${escapeHtml(drug.group)}</p>
-          <div class="badges-row" style="margin-top:8px;">
-            ${tierBadgeHtml(drug.tier)}
-            ${awareBadgeHtml(drug.aware)}
-            ${bytBadgeHtml(drug.bytStewardship)}
+          <div class="clinical-meta-strip">
+            <span class="meta-item"><span class="meta-dot tier-dot-${escapeHtml(String(drug.tier))}" aria-hidden="true"></span><strong>Bậc ${escapeHtml(String(drug.tier))}</strong></span>
+            ${drug.aware ? `<span class="meta-sep" aria-hidden="true">·</span><span class="meta-item meta-aware-${awareCls(drug.aware)}">${escapeHtml(awareTextLabel(drug.aware))}</span>` : ""}
+            ${drug.bytStewardship ? `<span class="meta-sep" aria-hidden="true">·</span><span class="meta-item">BYT QĐ 5631: ${escapeHtml(drug.bytStewardship)}</span>` : ""}
           </div>
         </div>
         <div class="detail-actions">
-          ${hasExtras ? `<button type="button" class="btn btn-sm toggle-extras-btn">${state.showAllExtras ? "⚡ Thu gọn bổ sung" : "📖 Mở hết bổ sung"}</button>` : ""}
-          <button type="button" class="btn btn-sm" id="bm-drug-btn">${bookmarked ? "★ Đã lưu" : "☆ Lưu"}</button>
-          <button type="button" class="btn btn-sm" id="copy-drug-btn">📋 Sao chép liều</button>
-          <button type="button" class="btn btn-sm btn-primary" id="search-drug-ft-btn">🔍 Tìm trong ${DATA.docs.length} tài liệu</button>
+          <div class="action-toolbar">
+            ${hasExtras ? `<button type="button" class="btn btn-sm toggle-extras-btn">${ICONS.layers}<span>${state.showAllExtras ? "Thu gọn bổ sung" : "Mở hết bổ sung"}</span></button>` : ""}
+            <button type="button" class="btn btn-sm" id="bm-drug-btn">${bookmarked ? ICONS.starFilled : ICONS.star}<span>${bookmarked ? "Đã lưu" : "Lưu"}</span></button>
+            <button type="button" class="btn btn-sm" id="copy-drug-btn">${ICONS.copy}<span>Sao chép liều</span></button>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="search-drug-ft-btn">${ICONS.search}<span>Tìm trong ${DATA.docs.length} tài liệu</span></button>
         </div>
       </div>
 
@@ -4388,8 +4662,8 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
           const nextArrow =
             idx < tiers.length - 1
               ? `<div class="tier-arrow">
-                  <span>⬇️ <strong>Khi không đáp ứng sau 48–72h:</strong> ${escapeHtml(org.escalateWhen || "")}</span>
-                  <span>⬆️ <em>Xuống thang khi có KSĐ</em></span>
+                  <span>↓ <strong>Khi không đáp ứng sau 48–72h:</strong> ${escapeHtml(org.escalateWhen || "")}</span>
+                  <span>↑ <em>Xuống thang khi có KSĐ</em></span>
                 </div>`
               : "";
 
@@ -4397,18 +4671,18 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
             <article class="tier-card ${escapeHtml(t.colorClass || `tier-${t.level}`)}">
               <div class="tier-card-head">
                 <div class="tier-head-left">
-                  <span class="tier-step-num">0${escapeHtml(String(t.level))}</span>
+                  <span class="tier-step-num">${escapeHtml(String(t.level))}</span>
                   <div>
                     <h3 class="tier-title">${escapeHtml(t.title)}</h3>
                     <div class="tier-sub">${escapeHtml(t.subtitle)}</div>
                   </div>
                 </div>
-                <span class="badge badge-neutral">${escapeHtml(t.stewardshipNote)}</span>
+                <span class="tier-stewardship-line">${escapeHtml(t.stewardshipNote)}</span>
               </div>
               <div class="tier-card-body">
-                <div style="font-size:13.5px;">
-                  <strong>Bối cảnh chỉ định:</strong> ${escapeHtml(org.context || "")}<br>
-                  <strong>Tác nhân đích:</strong> ${escapeHtml(org.targets || "")}
+                <div class="tier-indication-block">
+                  <div><strong>Bối cảnh chỉ định:</strong> ${escapeHtml(org.context || "")}</div>
+                  <div><strong>Tác nhân đích:</strong> ${escapeHtml(org.targets || "")}</div>
                 </div>
                 <div class="tier-meta-grid">
                   <div class="tier-subbox">
@@ -4486,8 +4760,8 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
       <div class="source-card">
         <div class="source-card-head">
           <span class="source-title">${escapeHtml(g.source)}</span>
-          <div class="badges-row">
-            ${yearBadgeHtml(g.year)}
+          <div class="source-meta-actions">
+            ${g.year ? `<span class="source-year ${g.year < 2020 ? "old" : ""}">Năm ${escapeHtml(String(g.year))}${g.year < 2020 ? " (Tham khảo cũ)" : ""}</span>` : ""}
             ${g.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(g.docId)}" data-anchor="${escapeHtml(g.searchAnchor || item.shortName)}">Đọc tài liệu gốc</button>` : ""}
           </div>
         </div>
@@ -4500,22 +4774,24 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
     detailEl.innerHTML = `
       <div class="mobile-back-bar">
         <button type="button" class="btn btn-sm" id="back-pathogens-list">← Danh sách vi khuẩn</button>
-        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">${escapeHtml(item.gram)}</span>
+        <span class="mobile-back-meta">${escapeHtml(item.gram)}</span>
       </div>
 
       <div class="detail-header">
         <div>
           <h2 class="detail-title">${escapeHtml(item.name)}</h2>
-          <p class="detail-subtitle">${escapeHtml(item.gram)} — ${escapeHtml(item.species)}</p>
+          <p class="detail-subtitle">${escapeHtml(item.gram)} · ${escapeHtml(item.species)}</p>
         </div>
         <div class="detail-actions">
-          <button type="button" class="btn btn-sm toggle-extras-btn">${state.showAllExtras ? "⚡ Thu gọn bổ sung" : "📖 Mở hết bổ sung"}</button>
-          <button type="button" class="btn btn-sm" id="bm-path-btn">${bookmarked ? "★ Đã lưu" : "☆ Lưu"}</button>
-          <button type="button" class="btn btn-sm btn-primary" id="search-path-ft-btn">🔍 Tìm toàn văn</button>
+          <div class="action-toolbar">
+            <button type="button" class="btn btn-sm toggle-extras-btn">${ICONS.layers}<span>${state.showAllExtras ? "Thu gọn bổ sung" : "Mở hết bổ sung"}</span></button>
+            <button type="button" class="btn btn-sm" id="bm-path-btn">${bookmarked ? ICONS.starFilled : ICONS.star}<span>${bookmarked ? "Đã lưu" : "Lưu"}</span></button>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="search-path-ft-btn">${ICONS.search}<span>Tìm toàn văn</span></button>
         </div>
       </div>
 
-      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Key Messages</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
+      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Điểm cốt lõi</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
 
       ${
         linkedDrugs.length
@@ -4535,7 +4811,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
 
       ${
         item.avoidNotes
-          ? `<div class="section-block"><div class="esc-danger-box"><div class="esc-danger-label">⛔ Cảnh báo đề kháng &amp; Kháng sinh cần tránh</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.avoidNotes)}</div></div></div>`
+          ? `<div class="section-block"><div class="esc-danger-box"><div class="esc-danger-label">${ICONS.alert}<span>Cảnh báo đề kháng &amp; Kháng sinh cần tránh</span></div><div class="esc-bullets-wrap">${renderBulletListHtml(item.avoidNotes)}</div></div></div>`
           : ""
       }
 
@@ -4545,7 +4821,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
             <div class="esc-extra-zone-label"><span>Thông tin bổ sung (chọn lọc)</span></div>
             ${renderExtraDetails(
               "extra-guidelines",
-              `📚 Đối chiếu thêm tài liệu khác (${extraG.length} nguồn)`,
+              `Đối chiếu thêm tài liệu khác (${extraG.length} nguồn)`,
               `<div style="margin-top:10px;">${extraG.map(renderPathCard).join("")}</div>`
             )}
           `
@@ -4678,7 +4954,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
 
     wrap.innerHTML = `
       <button type="button" class="ped-safety-toggle" id="ped-safety-toggle" aria-expanded="${state.pedSafetyOpen ? "true" : "false"}">
-        <span>⚠️ Cảnh báo an toàn kháng sinh (${escapeHtml(ageTitle)} · ${alerts.length} lưu ý)</span>
+        <span class="ped-safety-title">${ICONS.alert}<span>Cảnh báo an toàn kháng sinh (${escapeHtml(ageTitle)} · ${alerts.length} lưu ý)</span></span>
         <span>${state.pedSafetyOpen ? "Thu gọn ▴" : "Xem lưu ý ▾"}</span>
       </button>
       <div class="ped-safety-body ${state.pedSafetyOpen ? "open" : ""}" id="ped-safety-body">
@@ -4686,7 +4962,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
           .map(
             (a) => `
           <div class="ped-alert-item ${a.severity === "danger" ? "ped-alert-danger" : "ped-alert-warn"}">
-            <strong>${a.severity === "danger" ? "🚫" : "⚠️"} ${escapeHtml(a.drug)}:</strong> ${escapeHtml(a.detail)}
+            <strong>${a.severity === "danger" ? "Tránh dùng · " : "Thận trọng · "}${escapeHtml(a.drug)}:</strong> ${escapeHtml(a.detail)}
           </div>
         `
           )
@@ -4791,7 +5067,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
       const alertCnt = (alertsMap[state.pedAgeGroup] || alertsMap.all || []).length;
       expandBtn.textContent = state.pedBarExpandedMobile
         ? "Thu gọn bộ lọc ▴"
-        : `👶 ${shortAge} · ${alertCnt} cảnh báo ▾`;
+        : `${shortAge} · ${alertCnt} cảnh báo ▾`;
       expandBtn.setAttribute("aria-expanded", state.pedBarExpandedMobile ? "true" : "false");
     }
 
@@ -4878,7 +5154,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
       if (!calc || !calc.suspOptions) return "";
       return `
         <div class="ped-siro-box">
-          <div><strong>🥄 Hỗn dịch uống:</strong> <span class="ped-calc-main">${escapeHtml(calc.mlText)}</span></div>
+          <div><strong>Hỗn dịch uống:</strong> <span class="ped-calc-main">${escapeHtml(calc.mlText)}</span></div>
           <select class="ped-siro-select" data-susp-key="${escapeHtml(r.suspensionKey)}" aria-label="Chọn nồng độ hỗn dịch ${escapeHtml(r.drugName)}">
             ${calc.suspOptions
               .map(
@@ -5071,8 +5347,8 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
           <div class="source-card" style="margin-top:10px; margin-bottom:0;">
             <div class="source-card-head">
               <span class="source-title">${escapeHtml(g.source)}</span>
-              <div class="badges-row">
-                ${yearBadgeHtml(g.year)}
+              <div class="source-meta-actions">
+                ${g.year ? `<span class="source-year ${g.year < 2020 ? "old" : ""}">Năm ${escapeHtml(String(g.year))}${g.year < 2020 ? " (Tham khảo cũ)" : ""}</span>` : ""}
                 ${g.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(g.docId)}" data-anchor="${escapeHtml(g.searchAnchor || item.shortName)}">Đọc tài liệu gốc</button>` : ""}
               </div>
             </div>
@@ -5087,7 +5363,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
     detailEl.innerHTML = `
       <div class="mobile-back-bar">
         <button type="button" class="btn btn-sm" id="back-syndromes-list">← Bệnh lý Nhi khoa</button>
-        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">${escapeHtml(item.category)}</span>
+        <span class="mobile-back-meta">${escapeHtml(item.category)}</span>
       </div>
 
       <div class="detail-header">
@@ -5096,20 +5372,22 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
           <p class="detail-subtitle">Nhi khoa · ${escapeHtml(item.category)} · ${escapeHtml(item.setting)}</p>
         </div>
         <div class="detail-actions">
-          ${primaryDocGuideline ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(primaryDocGuideline.docId)}" data-anchor="${escapeHtml(primaryDocGuideline.searchAnchor || item.shortName)}">📖 Tài liệu gốc</button>` : ""}
-          <button type="button" class="btn btn-sm toggle-extras-btn">${state.showAllExtras ? "⚡ Thu gọn bổ sung" : "📖 Mở hết bổ sung"}</button>
-          <button type="button" class="btn btn-sm" id="bm-ped-btn">${bookmarked ? "★ Đã lưu" : "☆ Lưu"}</button>
-          <button type="button" class="btn btn-sm btn-primary" id="search-ped-ft-btn">🔍 Tìm toàn văn</button>
+          <div class="action-toolbar">
+            ${primaryDocGuideline ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(primaryDocGuideline.docId)}" data-anchor="${escapeHtml(primaryDocGuideline.searchAnchor || item.shortName)}">${ICONS.book}<span>Tài liệu gốc</span></button>` : ""}
+            <button type="button" class="btn btn-sm toggle-extras-btn">${ICONS.layers}<span>${state.showAllExtras ? "Thu gọn bổ sung" : "Mở hết bổ sung"}</span></button>
+            <button type="button" class="btn btn-sm" id="bm-ped-btn">${bookmarked ? ICONS.starFilled : ICONS.star}<span>${bookmarked ? "Đã lưu" : "Lưu"}</span></button>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="search-ped-ft-btn">${ICONS.search}<span>Tìm toàn văn</span></button>
         </div>
       </div>
 
-      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Key Messages</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
+      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Điểm cốt lõi</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
 
       ${
         item.redFlags && item.redFlags.length
           ? `<div class="section-block">
               <div class="ped-redflag-box esc-danger-box">
-                <div class="esc-danger-label">🚨 Dấu hiệu cảnh báo nặng / Xử trí khẩn</div>
+                <div class="esc-danger-label">${ICONS.alert}<span>Dấu hiệu cảnh báo nặng &amp; Xử trí khẩn</span></div>
                 <ul>${item.redFlags.map((rf) => `<li>${escapeHtml(rf)}</li>`).join("")}</ul>
               </div>
             </div>`
@@ -5134,7 +5412,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
         (item.guidelines || []).length
           ? renderExtraDetails(
               "guidelines",
-              `📚 Đối chiếu chi tiết theo từng tài liệu (${item.guidelines.length} nguồn)`,
+              `Đối chiếu chi tiết theo từng tài liệu (${item.guidelines.length} nguồn)`,
               guidelinesListHtml
             )
           : ""
@@ -5144,7 +5422,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
         linkedDrugs.length
           ? renderExtraDetails(
               "drugs",
-              `💊 Kháng sinh liên quan (${linkedDrugs.length} thuốc · bấm xem dược lý & chỉnh thận)`,
+              `Kháng sinh liên quan (${linkedDrugs.length} thuốc · bấm xem dược lý & chỉnh thận)`,
               `<div class="badges-row" style="margin-top:10px;">${linkedDrugs
                 .map(
                   (d) =>
@@ -5184,7 +5462,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
         renderPediatricsListAndDetail();
       });
     });
-    document.getElementById("bm-ped-btn").addEventListener("click", () => toggleBookmark("pediatric", item.id, `👶 ${item.name}`));
+    document.getElementById("bm-ped-btn").addEventListener("click", () => toggleBookmark("pediatric", item.id, `Nhi: ${item.name}`));
     document.getElementById("search-ped-ft-btn").addEventListener("click", () => openSearchWithQuery(item.shortName));
   }
 
@@ -5264,14 +5542,14 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
       <div class="source-card">
         <div class="source-card-head">
           <span class="source-title">${escapeHtml(g.source)}</span>
-          <div class="badges-row">
-            ${yearBadgeHtml(g.year)}
+          <div class="source-meta-actions">
+            ${g.year ? `<span class="source-year ${g.year < 2020 ? "old" : ""}">Năm ${escapeHtml(String(g.year))}${g.year < 2020 ? " (Tham khảo cũ)" : ""}</span>` : ""}
             ${g.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(g.docId)}" data-anchor="${escapeHtml(g.searchAnchor || item.shortName)}">Đọc tài liệu gốc</button>` : ""}
           </div>
         </div>
         ${
           g.outdatedWarning
-            ? `<div class="outdated-banner">⚠️ <strong>Lưu ý niên đại (${g.year}):</strong> ${escapeHtml(g.outdatedNote || "Tài liệu ban hành đã lâu, cần đối chiếu bản cập nhật mới hơn ở trên và kháng sinh đồ hiện hành.")}</div>`
+            ? `<div class="outdated-banner">${ICONS.alert}<span><strong>Lưu ý niên đại (${g.year}):</strong> ${escapeHtml(g.outdatedNote || "Tài liệu ban hành đã lâu, cần đối chiếu bản cập nhật mới hơn ở trên và kháng sinh đồ hiện hành.")}</span></div>`
             : ""
         }
         <div class="source-body">
@@ -5283,7 +5561,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
     detailEl.innerHTML = `
       <div class="mobile-back-bar">
         <button type="button" class="btn btn-sm" id="back-syndromes-list">← Danh sách bệnh lý</button>
-        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">${escapeHtml(item.category)}</span>
+        <span class="mobile-back-meta">${escapeHtml(item.category)}</span>
       </div>
 
       <div class="detail-header">
@@ -5292,13 +5570,15 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
           <p class="detail-subtitle">Nhóm bệnh lý: ${escapeHtml(item.category)}</p>
         </div>
         <div class="detail-actions">
-          <button type="button" class="btn btn-sm toggle-extras-btn">${state.showAllExtras ? "⚡ Thu gọn bổ sung" : "📖 Mở hết bổ sung"}</button>
-          <button type="button" class="btn btn-sm" id="bm-syn-btn">${bookmarked ? "★ Đã lưu" : "☆ Lưu"}</button>
-          <button type="button" class="btn btn-sm btn-primary" id="search-syn-ft-btn">🔍 Tìm toàn văn</button>
+          <div class="action-toolbar">
+            <button type="button" class="btn btn-sm toggle-extras-btn">${ICONS.layers}<span>${state.showAllExtras ? "Thu gọn bổ sung" : "Mở hết bổ sung"}</span></button>
+            <button type="button" class="btn btn-sm" id="bm-syn-btn">${bookmarked ? ICONS.starFilled : ICONS.star}<span>${bookmarked ? "Đã lưu" : "Lưu"}</span></button>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="search-syn-ft-btn">${ICONS.search}<span>Tìm toàn văn</span></button>
         </div>
       </div>
 
-      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Key Messages</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
+      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Điểm cốt lõi</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
 
       ${
         linkedDrugs.length
@@ -5322,7 +5602,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
             <div class="esc-extra-zone-label"><span>Thông tin bổ sung (chọn lọc)</span></div>
             ${renderExtraDetails(
               "old-guidelines",
-              `📚 Tài liệu tham khảo bổ sung / niên đại cũ hơn (${secondaryGuidelines.length} nguồn)`,
+              `Tài liệu tham khảo bổ sung / niên đại cũ hơn (${secondaryGuidelines.length} nguồn)`,
               `<div style="margin-top:10px;">${secondaryGuidelines.map(renderSynGuidelineCard).join("")}</div>`
             )}
           `
@@ -5400,12 +5680,12 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
         <strong>Phân tầng chỉnh liều kháng sinh:</strong> ${escapeHtml(res.bandLabel)}
         ${
           res.crcl >= 120
-            ? "<br>⚡ <strong>Lưu ý ARC (IDSA 2026):</strong> Ở CrCl ≥120–130 mL/ph, các beta-lactam mới (Cefiderocol, Meropenem, Cefepime-enmetazobactam, Sulbactam-durlobactam, Imipenem) có thể cần tăng tần suất hoặc kéo dài thời gian truyền."
+            ? "<br><strong>Lưu ý ARC (IDSA 2026):</strong> Ở CrCl ≥120–130 mL/ph, các beta-lactam mới (Cefiderocol, Meropenem, Cefepime-enmetazobactam, Sulbactam-durlobactam, Imipenem) có thể cần tăng tần suất hoặc kéo dài thời gian truyền."
             : ""
         }
         ${
           res.shortHeightWarn
-            ? "<br>⚠️ Chiều cao &lt;152,4 cm (60 inch): Công thức Devine chuẩn thiết kế cho chiều cao ≥152,4 cm, cần thận trọng khi ước tính IBW."
+            ? "<br><strong>Lưu ý:</strong> Chiều cao &lt;152,4 cm (60 inch): Công thức Devine chuẩn thiết kế cho chiều cao ≥152,4 cm, cần thận trọng khi ước tính IBW."
             : ""
         }
       </div>
@@ -5835,16 +6115,17 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
       <div class="detail-header">
         <div>
           <h2 class="detail-title">${escapeHtml(doc.title)}</h2>
-          <div class="badges-row">
-            <span class="badge badge-neutral">${escapeHtml(doc.category)}</span>
-            ${yearBadgeHtml(doc.year)}
-            <span class="badge badge-neutral">${escapeHtml(doc.filename)}</span>
+          <div class="clinical-meta-strip">
+            <span class="meta-item">${escapeHtml(doc.category)}</span>
+            ${doc.year ? `<span class="meta-sep" aria-hidden="true">·</span><span class="meta-item">Năm ${escapeHtml(String(doc.year))}</span>` : ""}
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-item">${escapeHtml(doc.filename)}</span>
           </div>
         </div>
       </div>
       ${
         doc.year <= 2015
-          ? '<div class="outdated-banner">⚠️ <strong>Cảnh báo niên đại (2015):</strong> Quyết định 708/QĐ-BYT ban hành năm 2015. Khi áp dụng cần đối chiếu thêm IDSA 2026, WHO 2024–2025, BV Bệnh Nhiệt đới và kháng sinh đồ hiện tại của bệnh viện.</div>'
+          ? `<div class="outdated-banner">${ICONS.alert}<span><strong>Cảnh báo niên đại (2015):</strong> Quyết định 708/QĐ-BYT ban hành năm 2015. Khi áp dụng cần đối chiếu thêm IDSA 2026, WHO 2024–2025, BV Bệnh Nhiệt đới và kháng sinh đồ hiện tại của bệnh viện.</span></div>`
           : ""
       }
     `;
@@ -5917,8 +6198,8 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
       html += topDrugs
         .map(
           (d) => `<button type="button" class="dropdown-item" data-dd-drug="${escapeHtml(d.id)}">
-            <span><strong>${escapeHtml(d.name)}</strong> <small style="color:var(--text-muted);">· Bậc ${d.tier}</small></span>
-            ${awareBadgeHtml(d.aware)}
+            <span class="dropdown-main"><strong>${escapeHtml(d.name)}</strong></span>
+            <span class="dropdown-meta">Bậc ${escapeHtml(String(d.tier))}${d.aware ? ` · ${escapeHtml(awareTextLabel(d.aware))}` : ""}</span>
           </button>`
         )
         .join("");
@@ -5928,8 +6209,8 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
       html += topPath
         .map(
           (p) => `<button type="button" class="dropdown-item" data-dd-path="${escapeHtml(p.id)}">
-            <span><strong>${escapeHtml(p.name)}</strong></span>
-            <span class="badge badge-neutral">${escapeHtml(p.gram)}</span>
+            <span class="dropdown-main"><strong>${escapeHtml(p.name)}</strong></span>
+            <span class="dropdown-meta">${escapeHtml(p.gram)}</span>
           </button>`
         )
         .join("");
@@ -5939,25 +6220,25 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
       html += topSyn
         .map(
           (s) => `<button type="button" class="dropdown-item" data-dd-syn="${escapeHtml(s.id)}">
-            <span><strong>${escapeHtml(s.name)}</strong></span>
-            <span class="badge badge-neutral">${escapeHtml(s.category)}</span>
+            <span class="dropdown-main"><strong>${escapeHtml(s.name)}</strong></span>
+            <span class="dropdown-meta">${escapeHtml(s.category)}</span>
           </button>`
         )
         .join("");
     }
     if (topPed.length) {
-      html += '<div class="dropdown-group-title">👶 Bệnh lý Nhi khoa</div>';
+      html += '<div class="dropdown-group-title">Bệnh lý Nhi khoa</div>';
       html += topPed
         .map(
           (p) => `<button type="button" class="dropdown-item" data-dd-ped="${escapeHtml(p.id)}">
-            <span><strong>${escapeHtml(p.name)}</strong></span>
-            <span class="badge badge-tier-2">👶 Nhi khoa</span>
+            <span class="dropdown-main"><strong>${escapeHtml(p.name)}</strong></span>
+            <span class="dropdown-meta">Nhi khoa</span>
           </button>`
         )
         .join("");
     }
 
-    html += `<button type="button" class="dropdown-item-footer" id="dd-search-all">🔍 Tìm toàn văn "${escapeHtml(q)}" trong tất cả ${DATA.docs.length} tài liệu gốc →</button>`;
+    html += `<button type="button" class="dropdown-item-footer" id="dd-search-all">${ICONS.search}<span>Tìm toàn văn "${escapeHtml(q)}" trong tất cả ${DATA.docs.length} tài liệu gốc →</span></button>`;
     dd.innerHTML = html;
     dd.classList.add("open");
 
@@ -6008,7 +6289,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
   function renderBookmarksDrawer() {
     const listEl = document.getElementById("bookmarks-list");
     if (state.bookmarks.length === 0) {
-      listEl.innerHTML = '<div class="empty-state">Chưa có mục nào được lưu. Bấm "☆ Lưu" ở chi tiết thuốc, vi khuẩn hoặc bệnh lý để ghi nhớ nhanh.</div>';
+      listEl.innerHTML = '<div class="empty-state">Chưa có mục nào được lưu. Bấm "Lưu" ở chi tiết thuốc, vi khuẩn hoặc bệnh lý để ghi nhớ nhanh.</div>';
       return;
     }
     listEl.innerHTML = state.bookmarks
@@ -6196,7 +6477,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
           <h3 style="margin:0 0 8px 0; font-size:18px;">${escapeHtml(activeTarget.name)}</h3>
           <p style="margin:0 0 10px 0; font-size:13.5px; line-height:1.55;"><strong>Cơ chế tác động:</strong> ${escapeHtml(activeTarget.mechanism)}</p>
           <div class="mnemonic-box" style="margin-bottom:12px;">
-            <strong>💡 Điểm mấu chốt / Mẹo nhớ:</strong> ${escapeHtml(activeTarget.keyPoint)}
+            <strong>Điểm mấu chốt / Mẹo nhớ:</strong> ${escapeHtml(activeTarget.keyPoint)}
           </div>
           <div style="font-size:13px; font-weight:700; margin-bottom:6px;">Các nhóm kháng sinh tác động tại đích này (${matchingClasses.length}):</div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
@@ -6207,7 +6488,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
               )
               .join("")}
           </div>
-          <button type="button" class="btn btn-sm btn-primary" data-jump-target="${escapeHtml(activeTarget.id)}">📚 Xem chi tiết & mẹo nhớ các nhóm này</button>
+          <button type="button" class="btn btn-sm btn-primary" data-jump-target="${escapeHtml(activeTarget.id)}">${ICONS.book}<span>Xem chi tiết &amp; mẹo nhớ các nhóm này</span></button>
         </div>
       </div>
 
@@ -6383,9 +6664,9 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
                 <span class="badge badge-tier-2">${escapeHtml(c.pkpd)}</span>
               </div>
               <div style="font-size:13px; line-height:1.5;"><strong>Cơ chế:</strong> ${escapeHtml(c.mechanism)}</div>
-              <div class="mnemonic-box"><strong>💡 Mẹo nhớ:</strong> ${escapeHtml(c.mnemonic)}</div>
-              <div style="font-size:12.5px; line-height:1.45;"><strong>⚠️ ADR kinh điển:</strong> ${escapeHtml(c.classicAdr)}</div>
-              <div style="font-size:12.5px; line-height:1.45; color:var(--text-muted);"><strong>🛡️ Đề kháng:</strong> ${escapeHtml(c.resistance)}</div>
+              <div class="mnemonic-box"><strong>Mẹo nhớ:</strong> ${escapeHtml(c.mnemonic)}</div>
+              <div style="font-size:13px; line-height:1.45;"><strong>ADR kinh điển:</strong> ${escapeHtml(c.classicAdr)}</div>
+              <div style="font-size:13px; line-height:1.45; color:var(--text-muted);"><strong>Đề kháng:</strong> ${escapeHtml(c.resistance)}</div>
               <div style="font-size:12px; font-weight:700;">Thuốc tiêu biểu (bấm để xem liều):</div>
               <div style="display:flex; flex-wrap:wrap; gap:5px;">
                 ${(c.examples || [])
@@ -6648,7 +6929,7 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
                 <div class="flashcard-main" style="margin-bottom:12px;">${escapeHtml(current.back)}</div>
                 ${
                   current.tip
-                    ? `<div class="mnemonic-box"><strong>💡 Mẹo nhớ / Lâm sàng:</strong> ${escapeHtml(current.tip)}</div>`
+                    ? `<div class="mnemonic-box"><strong>Mẹo nhớ / Lâm sàng:</strong> ${escapeHtml(current.tip)}</div>`
                     : ""
                 }
               </div>
@@ -6968,7 +7249,12 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
     void root.offsetHeight;
     root.classList.remove("theme-switching");
     store.set("abx_theme_v1", theme);
-    document.getElementById("theme-toggle").textContent = theme === "dark" ? "☀️ Ban ngày" : "🌙 Trực đêm";
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.innerHTML = theme === "dark"
+        ? `${ICONS.sun}<span class="hide-xs">Ban ngày</span>`
+        : `${ICONS.moon}<span class="hide-xs">Trực đêm</span>`;
+    }
     const metaTheme = document.getElementById("meta-theme-color");
     if (metaTheme) {
       metaTheme.setAttribute("content", theme === "dark" ? "#071120" : "#002B5C");
@@ -6980,6 +7266,27 @@ window.__ABX_DATA__ = {"drugs":[{"id":"amikacin","name":"Amikacin","vnName":"Ami
     document.querySelectorAll(".tab-btn, .bottom-nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
+
+    // Elevation on sticky header scroll
+    const headerEl = document.querySelector(".app-header");
+    if (headerEl) {
+      let scrollTick = false;
+      const syncHeaderScroll = () => {
+        headerEl.classList.toggle("scrolled", window.scrollY > 12);
+        scrollTick = false;
+      };
+      syncHeaderScroll();
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!scrollTick) {
+            scrollTick = true;
+            window.requestAnimationFrame(syncHeaderScroll);
+          }
+        },
+        { passive: true }
+      );
+    }
 
     // Learning Mode Entry, Exit & Sub-tabs
     const learnBtn = document.getElementById("learn-btn");

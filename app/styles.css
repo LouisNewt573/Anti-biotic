@@ -1,5 +1,5 @@
 :root {
-  --bg: #f3f6fa;
+  --bg: #f6f8fb;
   --surface: #ffffff;
   --surface-alt: #f7f9fc;
   --surface-hover: #edf3fa;
@@ -7,7 +7,7 @@
   --border-strong: #b4c4d8;
   --text: #0c1b2e;
   --text-secondary: #3b4f6b;
-  --text-muted: #5f738e;
+  --text-muted: #4b607a;
 
   --esc-navy: #002b5c;
   --esc-navy-deep: #001f44;
@@ -69,7 +69,16 @@
   --radius: 8px;
   --radius-sm: 5px;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* 4-step Clinical Swiss Editorial scale + motion tokens */
+  --fs-title: 24px;
+  --fs-heading: 16px;
+  --fs-body: 15px;
+  --fs-sm: 13px;
+  --dur-fast: 140ms;
+  --dur-base: 180ms;
+  --dur-slow: 240ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
@@ -81,7 +90,7 @@
   --border-strong: #33507e;
   --text: #f0f5fb;
   --text-secondary: #c5d4e8;
-  --text-muted: #8fa6c4;
+  --text-muted: #9eb3cf;
 
   --esc-navy: #0a182d;
   --esc-navy-deep: #06101f;
@@ -146,6 +155,14 @@
   box-sizing: border-box;
 }
 
+.ui-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
 html.theme-switching *,
 html.theme-switching *::before,
 html.theme-switching *::after {
@@ -160,7 +177,7 @@ html, body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--fs-body);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
@@ -195,8 +212,13 @@ a:hover {
   color: #ffffff;
   border-top: 3px solid var(--esc-crimson);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 3px 14px rgba(0, 27, 61, 0.22);
+  box-shadow: 0 2px 10px rgba(0, 27, 61, 0.18);
+  transition: box-shadow var(--dur-base) var(--ease-out);
   padding-top: env(safe-area-inset-top);
+}
+
+.app-header.scrolled {
+  box-shadow: 0 6px 20px rgba(0, 27, 61, 0.30);
 }
 
 .header-top {
@@ -224,27 +246,21 @@ a:hover {
   color: #002b5c;
   border-bottom: 3px solid var(--esc-crimson);
   font-weight: 900;
-  font-size: 12.5px;
+  font-size: 13px;
   display: grid;
   place-items: center;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   flex-shrink: 0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .brand-title {
   margin: 0;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 800;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   color: #ffffff;
-}
-
-.brand-sub {
-  font-size: 11.5px;
-  color: rgba(219, 234, 254, 0.82);
-  letter-spacing: 0.01em;
 }
 
 /* Global Search */
@@ -263,7 +279,7 @@ a:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 0 10px;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .app-header .search-input-box {
@@ -331,8 +347,8 @@ a:hover {
 }
 
 .kbd-hint {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: #3b4f6b;
   background: #edf2fa;
   border: 1px solid #cbd5e1;
@@ -381,10 +397,9 @@ a:hover {
 }
 
 .dropdown-group-title {
-  font-size: 11px;
+  font-size: var(--fs-sm);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: -0.01em;
   color: var(--text-muted);
   padding: 8px 12px 4px;
   background: var(--surface-alt);
@@ -399,7 +414,7 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
   text-align: left;
   border: none;
@@ -407,21 +422,37 @@ a:hover {
   color: var(--text);
   padding: 9px 12px;
   border-bottom: 1px solid var(--border);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .dropdown-item:hover {
   background: var(--surface-hover);
 }
 
+.dropdown-main {
+  min-width: 0;
+}
+
+.dropdown-meta {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .dropdown-item-footer {
   width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   text-align: center;
   border: none;
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 .dropdown-item-footer:hover {
@@ -448,9 +479,9 @@ a:hover {
   color: var(--text);
   padding: 7px 12px;
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 500;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   white-space: nowrap;
 }
 
@@ -536,7 +567,7 @@ a:hover {
   color: rgba(226, 236, 250, 0.82);
   border-bottom: 3px solid transparent;
   white-space: nowrap;
-  transition: color 0.12s, background 0.12s;
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
 .tab-btn:hover {
@@ -550,17 +581,16 @@ a:hover {
 }
 
 .tab-count {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.15);
-  color: #e2ecfa;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+  color: #dbeafe;
   margin-left: 4px;
 }
 
 .tab-btn.active .tab-count {
-  background: var(--esc-crimson);
+  opacity: 1;
   color: #ffffff;
 }
 
@@ -594,7 +624,7 @@ a:hover {
   border-left: 3px solid var(--esc-crimson);
   border-radius: var(--radius-sm);
   padding: 8px 12px;
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
 }
 
@@ -623,7 +653,7 @@ a:hover {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 10px 12px;
+  padding: 9px 12px;
 }
 
 .filter-main-row {
@@ -640,6 +670,7 @@ a:hover {
   align-items: center;
   gap: 8px;
   flex: 2 1 auto;
+  min-width: 0;
 }
 
 .filter-input {
@@ -650,8 +681,9 @@ a:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface-alt);
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   outline: none;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
 .filter-input:focus {
@@ -664,8 +696,9 @@ a:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface-alt);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   max-width: 100%;
+  min-width: 0;
 }
 
 .pill-toggle {
@@ -676,10 +709,11 @@ a:hover {
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface-alt);
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
 .pill-toggle.active {
@@ -687,6 +721,42 @@ a:hover {
   border-color: var(--accent-border);
   color: var(--accent);
   font-weight: 600;
+}
+
+@media (min-width: 961px) {
+  .filter-bar-drugs {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .filter-bar-drugs .filter-main-row {
+    flex: 1 1 180px;
+    min-width: 150px;
+  }
+
+  .filter-bar-drugs .filter-input {
+    max-width: none;
+    width: 100%;
+    padding: 6px 9px;
+  }
+
+  .filter-bar-drugs .filter-advanced {
+    flex: 3.4 1 0;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .filter-bar-drugs .filter-select {
+    flex: 1 1 0;
+    padding: 6px 8px;
+    text-overflow: ellipsis;
+  }
+
+  .filter-bar-drugs .pill-toggle {
+    flex-shrink: 0;
+    padding: 6px 10px;
+  }
 }
 
 /* Split Pane & Grid Containment */
@@ -717,11 +787,10 @@ a:hover {
 
 .list-pane-header {
   padding: 10px 14px;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
+  color: var(--text);
   background: var(--surface-alt);
   border-bottom: 1px solid var(--border);
 }
@@ -740,8 +809,8 @@ a:hover {
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  transition: background 0.12s;
+  gap: 4px;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .list-card:hover {
@@ -755,13 +824,23 @@ a:hover {
 
 .list-card-title {
   font-weight: 600;
-  font-size: 14.5px;
+  font-size: var(--fs-body);
+  line-height: 1.35;
   color: var(--text);
 }
 
 .list-card-sub {
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
+}
+
+.drug-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  margin-top: 1px;
 }
 
 .detail-pane {
@@ -913,20 +992,11 @@ a:hover {
 }
 
 /* Detail Sections & ESC 2026 Clinical Components */
-.esc-kicker {
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--esc-crimson);
-  margin-bottom: 4px;
-}
-
 .detail-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border);
@@ -935,39 +1005,106 @@ a:hover {
 
 .detail-title {
   margin: 0 0 4px;
-  font-size: 22px;
+  font-size: var(--fs-title);
   font-weight: 800;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
 .detail-subtitle {
   color: var(--text-secondary);
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   margin: 0;
 }
 
+.clinical-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta-sep {
+  color: var(--border-strong);
+  user-select: none;
+}
+
+.meta-aware-access { color: var(--access-fg); font-weight: 600; }
+.meta-aware-watch { color: var(--watch-fg); font-weight: 600; }
+.meta-aware-reserve,
+.meta-aware-notrec { color: var(--reserve-fg); font-weight: 600; }
+.meta-aware-new { color: var(--new-fg); font-weight: 600; }
+
+.meta-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--text-muted);
+}
+
+.tier-dot-1 { background: var(--esc-rec1-bar); }
+.tier-dot-2 { background: var(--esc-rec2-bar); }
+.tier-dot-3 { background: var(--esc-rec3-bar); }
+.tier-dot-4 { background: var(--esc-rec4-bar); }
+
 .detail-actions {
   display: flex;
+  align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
 
+.action-toolbar {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.action-toolbar .btn {
+  border: none;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.action-toolbar .btn:last-child {
+  border-right: none;
+}
+
+.action-toolbar .btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+}
+
 .section-block {
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 .section-heading {
   position: relative;
-  font-size: 12.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-heading);
+  font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--esc-navy);
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   padding: 0 0 6px 11px;
-  border-bottom: 1.5px solid var(--border);
-  line-height: 1.45;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.35;
 }
 
 .section-heading::before {
@@ -976,7 +1113,7 @@ a:hover {
   left: 0;
   top: 2px;
   width: 3.5px;
-  height: 14px;
+  height: 16px;
   background: var(--esc-crimson);
   border-radius: 1px;
 }
@@ -991,8 +1128,8 @@ a:hover {
   border-left: 4px solid var(--esc-navy);
   border-radius: var(--radius-sm);
   padding: 12px 14px;
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
 }
 
 [data-theme="dark"] .esc-key-box {
@@ -1000,10 +1137,9 @@ a:hover {
 }
 
 .esc-key-label {
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--accent);
   margin-bottom: 5px;
   display: flex;
@@ -1018,7 +1154,7 @@ a:hover {
   color: var(--esc-rec4-fg);
   border-radius: var(--radius-sm);
   padding: 11px 13px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
@@ -1028,10 +1164,9 @@ a:hover {
 }
 
 .esc-danger-label {
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   margin-bottom: 4px;
   display: flex;
   align-items: center;
@@ -1047,7 +1182,7 @@ a:hover {
   background: var(--surface-alt);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  font-size: 11.5px;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
   margin-bottom: 10px;
 }
@@ -1072,14 +1207,26 @@ a:hover {
 .esc-swatch.rec4 { background: var(--esc-rec4-bar); }
 
 .source-card {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
   border-left: 3px solid var(--accent);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
+  border-radius: 0;
+  padding: 10px 0 12px 14px;
   margin-bottom: 10px;
   min-width: 0;
   max-width: 100%;
+}
+
+.source-card:last-child {
+  margin-bottom: 0;
+}
+
+.drawer-panel .source-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
 }
 
 .source-card-head {
@@ -1089,17 +1236,35 @@ a:hover {
   gap: 8px;
   flex-wrap: wrap;
   margin-bottom: 8px;
-  padding-bottom: 7px;
+  padding-bottom: 6px;
   border-bottom: 1px solid var(--border);
 }
 
 .source-title {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 14.5px;
+}
+
+.source-meta-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.source-year {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.source-year.old {
+  color: var(--warn-fg);
 }
 
 .source-body {
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -1114,22 +1279,35 @@ a:hover {
 }
 
 .outdated-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
   background: var(--warn-bg);
   border: 1px solid var(--warn-bd);
   color: var(--warn-fg);
   border-radius: var(--radius-sm);
   padding: 9px 12px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   margin-bottom: 10px;
   font-weight: 500;
 }
 
+.outdated-banner .ui-icon {
+  margin-top: 2px;
+}
+
 .pearls-box {
   background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  font-size: 13.5px;
+  border: none;
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+  padding: 10px 14px;
+  font-size: var(--fs-sm);
+}
+
+.esc-extra-body .pearls-box {
+  background: transparent;
+  padding: 6px 0 2px 12px;
 }
 
 .pearls-box ul {
@@ -1248,15 +1426,38 @@ table.clinical-table thead th.renal-cell-active {
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: var(--surface);
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   font-weight: 600;
-  transition: border-color 0.12s, background 0.12s;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
 .drug-chip-btn:hover {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent);
+}
+
+.section-main-title {
+  margin: 0 0 6px;
+  font-size: var(--fs-title);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.section-lead {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  max-width: 78ch;
+  line-height: 1.5;
+}
+
+.sidebar-group-label {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
 }
 
 /* 4-Tier Escalation Ladder (ESC 2026 Clinical Pathway) */
@@ -1286,8 +1487,9 @@ table.clinical-table thead th.renal-cell-active {
   color: var(--text-secondary);
   border-radius: 999px;
   padding: 6px 13px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
 .organ-pill.active {
@@ -1315,7 +1517,8 @@ table.clinical-table thead th.renal-cell-active {
   align-items: center;
   gap: 10px;
   text-align: left;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .checklist-toggle:hover {
@@ -1335,16 +1538,17 @@ table.clinical-table thead th.renal-cell-active {
 .checklist-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 10px;
+  gap: 12px 18px;
   margin-top: 12px;
 }
 
 .checklist-item {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: 13px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 6px 0 10px;
+  font-size: var(--fs-sm);
 }
 
 .checklist-step {
@@ -1364,7 +1568,6 @@ table.clinical-table thead th.renal-cell-active {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
 }
 
 .tier-card.tier-1 { border-left: 5px solid var(--esc-rec1-bar); }
@@ -1390,12 +1593,12 @@ table.clinical-table thead th.renal-cell-active {
 }
 
 .tier-step-num {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 6px;
   display: grid;
   place-items: center;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: #ffffff;
@@ -1415,8 +1618,9 @@ table.clinical-table thead th.renal-cell-active {
 
 .tier-title {
   margin: 0;
-  font-size: 16.5px;
+  font-size: var(--fs-heading);
   font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .tier-1 .tier-title { color: var(--esc-rec1-fg); }
@@ -1425,9 +1629,15 @@ table.clinical-table thead th.renal-cell-active {
 .tier-4 .tier-title { color: var(--esc-rec4-fg); }
 
 .tier-sub {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
   margin-top: 2px;
+}
+
+.tier-stewardship-line {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  font-weight: 600;
 }
 
 .tier-card-body {
@@ -1437,26 +1647,34 @@ table.clinical-table thead th.renal-cell-active {
   gap: 10px;
 }
 
+.tier-indication-block {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
 .tier-meta-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 10px;
-  font-size: 13.5px;
+  gap: 10px 18px;
+  font-size: var(--fs-sm);
 }
 
 .tier-subbox {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 10px 0 2px;
 }
 
 .tier-subbox-label {
-  font-size: 11.5px;
+  font-size: var(--fs-sm);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
+  letter-spacing: -0.01em;
+  color: var(--text);
   margin-bottom: 6px;
 }
 
@@ -1466,12 +1684,13 @@ table.clinical-table thead th.renal-cell-active {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  padding: 8px 14px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-left: 3px solid var(--esc-navy);
-  border-radius: var(--radius-sm);
-  font-size: 12.5px;
+  padding: 4px 12px;
+  margin: 0 0 2px 12px;
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--esc-navy);
+  border-radius: 0;
+  font-size: var(--fs-sm);
   color: var(--text-secondary);
 }
 
@@ -1578,8 +1797,8 @@ table.clinical-table thead th.renal-cell-active {
   font-size: 22px;
   font-weight: 800;
   margin: 2px 0;
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 
 .metric-sub {
@@ -1640,7 +1859,7 @@ table.clinical-table thead th.renal-cell-active {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 14px 16px;
-  transition: border-color 0.15s;
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
 .search-result-card:hover {
@@ -1688,10 +1907,10 @@ mark {
 .syn-tag {
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-sm);
 }
 
 /* Reader View */
@@ -1764,13 +1983,13 @@ mark {
 
 .page-pill {
   display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--text-muted);
   background: var(--surface-alt);
   border: 1px solid var(--border);
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: 4px;
   margin-bottom: 6px;
 }
@@ -1783,7 +2002,7 @@ mark {
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 6px 10px;
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   margin: 4px 0;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -1804,8 +2023,8 @@ mark {
   padding: 10px;
   border-radius: var(--radius-sm);
   overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-sm);
 }
 
 /* Modal / Drawer */
@@ -1849,7 +2068,7 @@ mark {
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
-  transition: opacity 0.18s, transform 0.18s;
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 .toast.show {
@@ -1892,11 +2111,7 @@ mark {
   }
 
   .brand-title {
-    font-size: 15.5px;
-  }
-
-  .brand-sub {
-    display: none;
+    font-size: 17px;
   }
 
   .header-actions {
@@ -2062,15 +2277,34 @@ mark {
   }
 
   .detail-title {
-    font-size: 19px;
+    font-size: 20px;
+  }
+
+  .mobile-back-meta {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .detail-actions {
     width: 100%;
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .detail-actions .btn {
-    flex: 1 1 auto;
+  .detail-actions .action-toolbar {
+    width: 100%;
+  }
+
+  .detail-actions .action-toolbar .btn {
+    flex: 1 1 0;
+  }
+
+  .detail-actions > .btn-primary {
+    width: 100%;
   }
 
   /* Vertical 2-column renal dosing table on mobile */
@@ -2123,33 +2357,32 @@ mark {
 
 /* Pharmacology Box inside Drug Detail */
 .pharm-box {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+  padding: 6px 0 6px 12px;
 }
 
 .pharm-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 8px;
+  gap: 8px 16px;
   margin-bottom: 10px;
 }
 
 .pharm-kv {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 7px 10px;
-  font-size: 13px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 6px 2px;
+  font-size: var(--fs-sm);
 }
 
 .pharm-k {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--fs-sm);
+  font-weight: 600;
   color: var(--text-muted);
 }
 
@@ -2258,7 +2491,7 @@ mark {
 
 .cell-zone {
   cursor: pointer;
-  transition: opacity 0.15s, stroke-width 0.15s, filter 0.15s;
+  transition: opacity var(--dur-fast) var(--ease-out), stroke-width var(--dur-fast) var(--ease-out), filter var(--dur-fast) var(--ease-out);
 }
 
 .cell-zone:hover {
@@ -2416,7 +2649,7 @@ table.matrix-table thead th.bug-col-active {
 .progress-fill {
   height: 100%;
   background: var(--accent);
-  transition: width 0.25s ease;
+  transition: width var(--dur-slow) var(--ease-out);
 }
 
 .flashcard-box {
@@ -2439,10 +2672,9 @@ table.matrix-table thead th.bug-col-active {
 }
 
 .flashcard-face-label {
-  font-size: 11.5px;
+  font-size: var(--fs-sm);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: -0.01em;
   color: var(--text-muted);
 }
 
@@ -2489,7 +2721,7 @@ table.matrix-table thead th.bug-col-active {
   padding: 11px 14px;
   font-size: 14px;
   font-weight: 500;
-  transition: background 0.12s, border-color 0.12s;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
 
 .quiz-option:hover:not(:disabled) {
@@ -2894,10 +3126,9 @@ ul.esc-bullets li:last-child {
   margin: 18px 0 8px;
   padding-top: 12px;
   border-top: 1px dashed var(--border-strong);
-  font-size: 11.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--text-muted);
   display: flex;
   justify-content: space-between;
@@ -2914,6 +3145,7 @@ details.esc-extra-block {
   overflow: hidden;
   min-width: 0;
   max-width: 100%;
+  transition: border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
 }
 
 details.esc-extra-block[open] {
@@ -2939,10 +3171,11 @@ summary.esc-extra-summary {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--text);
   user-select: none;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 summary.esc-extra-summary::-webkit-details-marker {
@@ -2957,7 +3190,7 @@ summary.esc-extra-summary:hover {
   font-size: 13px;
   color: var(--text-muted);
   flex-shrink: 0;
-  transition: transform 0.16s ease;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 details.esc-extra-block[open] .esc-extra-chevron {
@@ -2967,7 +3200,7 @@ details.esc-extra-block[open] .esc-extra-chevron {
 .esc-extra-body {
   padding: 0 14px 12px;
   border-top: 1px solid var(--border);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -2982,10 +3215,9 @@ details.esc-extra-block[open] .esc-extra-chevron {
 tr.ped-group-row td {
   background: #e9eff6 !important;
   color: var(--esc-navy) !important;
-  font-weight: 800;
-  font-size: 12.5px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: -0.01em;
   padding: 8px 12px !important;
   border-top: 2px solid var(--esc-navy);
   border-bottom: 1px solid var(--border-strong);
@@ -3005,10 +3237,9 @@ tr.ped-group-row td {
   border-left: 4px solid var(--esc-crimson);
   border-radius: var(--radius-sm);
   padding: 7px 11px;
-  font-size: 12.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   margin-top: 6px;
 }
 
@@ -3033,7 +3264,7 @@ tr.ped-group-row td {
   text-align: left;
   padding: 9px 13px;
   font-weight: 700;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
   border-left: 4px solid var(--esc-crimson);
@@ -3043,6 +3274,15 @@ tr.ped-group-row td {
 
 .ped-crosslink-btn:hover {
   background: var(--surface-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 

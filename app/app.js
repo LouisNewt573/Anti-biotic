@@ -38,6 +38,21 @@
     },
   };
 
+  const ICONS = {
+    search: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    sliders: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="21" y2="21"/><line x1="4" x2="20" y1="14" y2="14"/><line x1="4" x2="20" y1="7" y2="7"/><circle cx="9" cy="14" r="2"/><circle cx="15" cy="7" r="2"/></svg>',
+    book: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+    star: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    starFilled: '<svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    copy: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+    layers: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>',
+    moon: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    sun: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    alert: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    bolt: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+    grad: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+  };
+
   const isDesktopInitial = typeof window !== "undefined" ? window.innerWidth > 768 : true;
 
   const state = {
@@ -292,6 +307,21 @@
     if (typeof window !== "undefined" && window.innerWidth <= 768 && window.scrollTo) {
       window.scrollTo(0, 0);
     }
+  }
+
+  function awareTextLabel(aware) {
+    if (!aware) return "";
+    if (aware === "Không khuyến cáo (WHO)") return "WHO: Không khuyến cáo";
+    return `WHO: ${aware}`;
+  }
+
+  function awareCls(aware) {
+    if (!aware) return "neutral";
+    if (aware === "Access") return "access";
+    if (aware === "Watch") return "watch";
+    if (aware === "Reserve") return "reserve";
+    if (aware === "Không khuyến cáo (WHO)") return "notrec";
+    return "new";
   }
 
   function awareBadgeHtml(aware) {
@@ -610,7 +640,9 @@
     const toggleBtn = document.getElementById("toggle-drug-filters");
     const advEl = document.getElementById("drug-advanced-filters");
     if (toggleBtn && advEl) {
-      toggleBtn.textContent = advCount > 0 ? `⚙ Bộ lọc (${advCount})` : "⚙ Bộ lọc";
+      toggleBtn.innerHTML = advCount > 0
+        ? `${ICONS.sliders}<span>Bộ lọc (${advCount})</span>`
+        : `${ICONS.sliders}<span>Bộ lọc</span>`;
       toggleBtn.classList.toggle("btn-primary", advCount > 0 || state.mobileFiltersOpen);
       toggleBtn.setAttribute("aria-expanded", String(state.mobileFiltersOpen));
       advEl.classList.toggle("open", state.mobileFiltersOpen);
@@ -638,11 +670,9 @@
       <button type="button" class="list-card ${d.id === state.selectedDrugId ? "selected" : ""}" data-drug-id="${escapeHtml(d.id)}">
         <div class="list-card-title">${escapeHtml(d.name)}</div>
         <div class="list-card-sub">${escapeHtml(d.group)}</div>
-        <div class="badges-row">
-          ${tierBadgeHtml(d.tier)}
-          ${awareBadgeHtml(d.aware)}
-          ${d.bytStewardship ? `<span class="badge ${d.bytStewardship === "Nhóm 1" ? "badge-byt1" : "badge-byt2"}">${escapeHtml(d.bytStewardship)}</span>` : ""}
-          ${d.renal ? '<span class="badge badge-neutral">Chỉnh thận</span>' : ""}
+        <div class="drug-meta-line">
+          <span class="meta-dot tier-dot-${escapeHtml(String(d.tier))}" aria-hidden="true"></span>
+          <span>Bậc ${escapeHtml(String(d.tier))}${d.aware ? ` · ${escapeHtml(d.aware === "Không khuyến cáo (WHO)" ? "Không khuyến cáo" : d.aware)}` : ""}${d.bytStewardship ? ` · ${escapeHtml(d.bytStewardship)}` : ""}${d.renal ? " · Chỉnh thận" : ""}</span>
         </div>
       </button>
     `
@@ -678,8 +708,8 @@
       <div class="source-card">
         <div class="source-card-head">
           <span class="source-title">${escapeHtml(src.source)}</span>
-          <div class="badges-row">
-            ${yearBadgeHtml(src.year)}
+          <div class="source-meta-actions">
+            ${src.year ? `<span class="source-year ${src.year < 2020 ? "old" : ""}">Năm ${escapeHtml(String(src.year))}${src.year < 2020 ? " (Tham khảo cũ)" : ""}</span>` : ""}
             ${src.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(src.docId)}" data-anchor="${escapeHtml(drug.name.split(" ")[0])}">Xem tài liệu gốc</button>` : ""}
           </div>
         </div>
@@ -707,7 +737,7 @@
       renalHtml = `
         <div class="section-block">
           <h3 class="section-heading">Hiệu chỉnh liều theo chức năng thận (${escapeHtml(r.source || "")})</h3>
-          ${r.arc_high ? `<div class="outdated-banner ${activeCol === "arc_high" ? "renal-cell-active" : ""}" style="background:var(--new-bg); border-color:var(--new-bd); color:var(--new-fg);">⚡ <strong>Tăng thanh thải thận (ARC):</strong> ${escapeHtml(r.arc_high)} ${activeCol === "arc_high" ? '<span class="renal-active-tag">Phù hợp CrCl BN</span>' : ""}</div>` : ""}
+          ${r.arc_high ? `<div class="outdated-banner ${activeCol === "arc_high" ? "renal-cell-active" : ""}" style="background:var(--new-bg); border-color:var(--new-bd); color:var(--new-fg);">${ICONS.bolt}<span><strong>Tăng thanh thải thận (ARC):</strong> ${escapeHtml(r.arc_high)} ${activeCol === "arc_high" ? '<span class="renal-active-tag">Phù hợp CrCl BN</span>' : ""}</span></div>` : ""}
           ${
             hasTableCols
               ? `
@@ -784,14 +814,14 @@
         </div>
         ${c.notes ? `<div style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">${renderBulletListHtml(c.notes)}</div>` : ""}
       `;
-      clsiExtraHtml = renderExtraDetails("clsi", "🧪 Điểm gãy nhạy cảm CLSI 2026 (IDSA Table 2)", clsiInner);
+      clsiExtraHtml = renderExtraDetails("clsi", "Điểm gãy nhạy cảm CLSI 2026 (IDSA Table 2)", clsiInner);
     }
 
     const pearlsExtraHtml =
       drug.clinicalPearls && drug.clinicalPearls.length
         ? renderExtraDetails(
             "pearls",
-            `📌 Lưu ý lâm sàng chọn lọc (${drug.clinicalPearls.length} điểm)`,
+            `Lưu ý lâm sàng chọn lọc (${drug.clinicalPearls.length} điểm)`,
             `<div class="pearls-box">${renderBulletListHtml(drug.clinicalPearls)}</div>`
           )
         : "";
@@ -799,11 +829,11 @@
     const pharmExtraHtml = drug.pharmacology
       ? renderExtraDetails(
           "pharm",
-          "🧬 Bản chất dược lý (Cơ chế · PK/PD · ADR kinh điển)",
+          "Bản chất dược lý (Cơ chế · PK/PD · ADR kinh điển)",
           `<div class="pharm-box">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-              <strong style="font-size:12.5px; text-transform:uppercase; color:var(--esc-navy);">Đặc tính dược lý học</strong>
-              <button type="button" class="btn btn-sm btn-primary" data-open-learn-target="${escapeHtml(drug.pharmacology.targetId || "cell-wall")}">🎓 Xem trên sơ đồ tế bào</button>
+              <strong style="font-size:13px; color:var(--esc-navy);">Đặc tính dược lý học</strong>
+              <button type="button" class="btn btn-sm btn-primary" data-open-learn-target="${escapeHtml(drug.pharmacology.targetId || "cell-wall")}">${ICONS.grad}<span>Xem trên sơ đồ tế bào</span></button>
             </div>
             <div class="pharm-grid">
               <div class="pharm-kv"><div class="pharm-k">Đích tác động</div><div class="pharm-v">${escapeHtml(drug.pharmacology.targetSite || "—")}</div></div>
@@ -819,11 +849,11 @@
     const pedIvExtraHtml = drug.pediatricIV
       ? renderExtraDetails(
           "pediatric-iv",
-          "🍼 Pha truyền & Tốc độ TM Nhi khoa (Teddy Bear Book 10th Ed.)",
+          "Pha truyền & Tốc độ TM Nhi khoa (Teddy Bear Book 10th Ed.)",
           `<div class="source-card" style="margin-top:10px; margin-bottom:0;">
             <div class="source-card-head">
               <span class="source-title">${escapeHtml(drug.pediatricIV.source || "ASHP Teddy Bear Book 10th Ed.")}</span>
-              <div class="badges-row">
+              <div class="source-meta-actions">
                 <button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(drug.pediatricIV.docId || "Pediatric_Injectable_Antibiotics_Teddy_Bear_10th")}" data-anchor="${escapeHtml(drug.pediatricIV.anchor || drug.name.split(" ")[0])}">Xem chuyên luận gốc</button>
               </div>
             </div>
@@ -844,24 +874,26 @@
     detailEl.innerHTML = `
       <div class="mobile-back-bar">
         <button type="button" class="btn btn-sm" id="back-drugs-list">← Danh sách thuốc</button>
-        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">${escapeHtml(drug.group)}</span>
+        <span class="mobile-back-meta">${escapeHtml(drug.group)}</span>
       </div>
 
       <div class="detail-header">
         <div>
           <h2 class="detail-title">${escapeHtml(drug.name)}</h2>
           <p class="detail-subtitle">${escapeHtml(drug.vnName && drug.vnName !== drug.name ? `Tên VN: ${drug.vnName} · ` : "")}${escapeHtml(drug.group)}</p>
-          <div class="badges-row" style="margin-top:8px;">
-            ${tierBadgeHtml(drug.tier)}
-            ${awareBadgeHtml(drug.aware)}
-            ${bytBadgeHtml(drug.bytStewardship)}
+          <div class="clinical-meta-strip">
+            <span class="meta-item"><span class="meta-dot tier-dot-${escapeHtml(String(drug.tier))}" aria-hidden="true"></span><strong>Bậc ${escapeHtml(String(drug.tier))}</strong></span>
+            ${drug.aware ? `<span class="meta-sep" aria-hidden="true">·</span><span class="meta-item meta-aware-${awareCls(drug.aware)}">${escapeHtml(awareTextLabel(drug.aware))}</span>` : ""}
+            ${drug.bytStewardship ? `<span class="meta-sep" aria-hidden="true">·</span><span class="meta-item">BYT QĐ 5631: ${escapeHtml(drug.bytStewardship)}</span>` : ""}
           </div>
         </div>
         <div class="detail-actions">
-          ${hasExtras ? `<button type="button" class="btn btn-sm toggle-extras-btn">${state.showAllExtras ? "⚡ Thu gọn bổ sung" : "📖 Mở hết bổ sung"}</button>` : ""}
-          <button type="button" class="btn btn-sm" id="bm-drug-btn">${bookmarked ? "★ Đã lưu" : "☆ Lưu"}</button>
-          <button type="button" class="btn btn-sm" id="copy-drug-btn">📋 Sao chép liều</button>
-          <button type="button" class="btn btn-sm btn-primary" id="search-drug-ft-btn">🔍 Tìm trong ${DATA.docs.length} tài liệu</button>
+          <div class="action-toolbar">
+            ${hasExtras ? `<button type="button" class="btn btn-sm toggle-extras-btn">${ICONS.layers}<span>${state.showAllExtras ? "Thu gọn bổ sung" : "Mở hết bổ sung"}</span></button>` : ""}
+            <button type="button" class="btn btn-sm" id="bm-drug-btn">${bookmarked ? ICONS.starFilled : ICONS.star}<span>${bookmarked ? "Đã lưu" : "Lưu"}</span></button>
+            <button type="button" class="btn btn-sm" id="copy-drug-btn">${ICONS.copy}<span>Sao chép liều</span></button>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="search-drug-ft-btn">${ICONS.search}<span>Tìm trong ${DATA.docs.length} tài liệu</span></button>
         </div>
       </div>
 
@@ -976,8 +1008,8 @@
           const nextArrow =
             idx < tiers.length - 1
               ? `<div class="tier-arrow">
-                  <span>⬇️ <strong>Khi không đáp ứng sau 48–72h:</strong> ${escapeHtml(org.escalateWhen || "")}</span>
-                  <span>⬆️ <em>Xuống thang khi có KSĐ</em></span>
+                  <span>↓ <strong>Khi không đáp ứng sau 48–72h:</strong> ${escapeHtml(org.escalateWhen || "")}</span>
+                  <span>↑ <em>Xuống thang khi có KSĐ</em></span>
                 </div>`
               : "";
 
@@ -985,18 +1017,18 @@
             <article class="tier-card ${escapeHtml(t.colorClass || `tier-${t.level}`)}">
               <div class="tier-card-head">
                 <div class="tier-head-left">
-                  <span class="tier-step-num">0${escapeHtml(String(t.level))}</span>
+                  <span class="tier-step-num">${escapeHtml(String(t.level))}</span>
                   <div>
                     <h3 class="tier-title">${escapeHtml(t.title)}</h3>
                     <div class="tier-sub">${escapeHtml(t.subtitle)}</div>
                   </div>
                 </div>
-                <span class="badge badge-neutral">${escapeHtml(t.stewardshipNote)}</span>
+                <span class="tier-stewardship-line">${escapeHtml(t.stewardshipNote)}</span>
               </div>
               <div class="tier-card-body">
-                <div style="font-size:13.5px;">
-                  <strong>Bối cảnh chỉ định:</strong> ${escapeHtml(org.context || "")}<br>
-                  <strong>Tác nhân đích:</strong> ${escapeHtml(org.targets || "")}
+                <div class="tier-indication-block">
+                  <div><strong>Bối cảnh chỉ định:</strong> ${escapeHtml(org.context || "")}</div>
+                  <div><strong>Tác nhân đích:</strong> ${escapeHtml(org.targets || "")}</div>
                 </div>
                 <div class="tier-meta-grid">
                   <div class="tier-subbox">
@@ -1074,8 +1106,8 @@
       <div class="source-card">
         <div class="source-card-head">
           <span class="source-title">${escapeHtml(g.source)}</span>
-          <div class="badges-row">
-            ${yearBadgeHtml(g.year)}
+          <div class="source-meta-actions">
+            ${g.year ? `<span class="source-year ${g.year < 2020 ? "old" : ""}">Năm ${escapeHtml(String(g.year))}${g.year < 2020 ? " (Tham khảo cũ)" : ""}</span>` : ""}
             ${g.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(g.docId)}" data-anchor="${escapeHtml(g.searchAnchor || item.shortName)}">Đọc tài liệu gốc</button>` : ""}
           </div>
         </div>
@@ -1088,22 +1120,24 @@
     detailEl.innerHTML = `
       <div class="mobile-back-bar">
         <button type="button" class="btn btn-sm" id="back-pathogens-list">← Danh sách vi khuẩn</button>
-        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">${escapeHtml(item.gram)}</span>
+        <span class="mobile-back-meta">${escapeHtml(item.gram)}</span>
       </div>
 
       <div class="detail-header">
         <div>
           <h2 class="detail-title">${escapeHtml(item.name)}</h2>
-          <p class="detail-subtitle">${escapeHtml(item.gram)} — ${escapeHtml(item.species)}</p>
+          <p class="detail-subtitle">${escapeHtml(item.gram)} · ${escapeHtml(item.species)}</p>
         </div>
         <div class="detail-actions">
-          <button type="button" class="btn btn-sm toggle-extras-btn">${state.showAllExtras ? "⚡ Thu gọn bổ sung" : "📖 Mở hết bổ sung"}</button>
-          <button type="button" class="btn btn-sm" id="bm-path-btn">${bookmarked ? "★ Đã lưu" : "☆ Lưu"}</button>
-          <button type="button" class="btn btn-sm btn-primary" id="search-path-ft-btn">🔍 Tìm toàn văn</button>
+          <div class="action-toolbar">
+            <button type="button" class="btn btn-sm toggle-extras-btn">${ICONS.layers}<span>${state.showAllExtras ? "Thu gọn bổ sung" : "Mở hết bổ sung"}</span></button>
+            <button type="button" class="btn btn-sm" id="bm-path-btn">${bookmarked ? ICONS.starFilled : ICONS.star}<span>${bookmarked ? "Đã lưu" : "Lưu"}</span></button>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="search-path-ft-btn">${ICONS.search}<span>Tìm toàn văn</span></button>
         </div>
       </div>
 
-      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Key Messages</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
+      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Điểm cốt lõi</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
 
       ${
         linkedDrugs.length
@@ -1123,7 +1157,7 @@
 
       ${
         item.avoidNotes
-          ? `<div class="section-block"><div class="esc-danger-box"><div class="esc-danger-label">⛔ Cảnh báo đề kháng &amp; Kháng sinh cần tránh</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.avoidNotes)}</div></div></div>`
+          ? `<div class="section-block"><div class="esc-danger-box"><div class="esc-danger-label">${ICONS.alert}<span>Cảnh báo đề kháng &amp; Kháng sinh cần tránh</span></div><div class="esc-bullets-wrap">${renderBulletListHtml(item.avoidNotes)}</div></div></div>`
           : ""
       }
 
@@ -1133,7 +1167,7 @@
             <div class="esc-extra-zone-label"><span>Thông tin bổ sung (chọn lọc)</span></div>
             ${renderExtraDetails(
               "extra-guidelines",
-              `📚 Đối chiếu thêm tài liệu khác (${extraG.length} nguồn)`,
+              `Đối chiếu thêm tài liệu khác (${extraG.length} nguồn)`,
               `<div style="margin-top:10px;">${extraG.map(renderPathCard).join("")}</div>`
             )}
           `
@@ -1266,7 +1300,7 @@
 
     wrap.innerHTML = `
       <button type="button" class="ped-safety-toggle" id="ped-safety-toggle" aria-expanded="${state.pedSafetyOpen ? "true" : "false"}">
-        <span>⚠️ Cảnh báo an toàn kháng sinh (${escapeHtml(ageTitle)} · ${alerts.length} lưu ý)</span>
+        <span class="ped-safety-title">${ICONS.alert}<span>Cảnh báo an toàn kháng sinh (${escapeHtml(ageTitle)} · ${alerts.length} lưu ý)</span></span>
         <span>${state.pedSafetyOpen ? "Thu gọn ▴" : "Xem lưu ý ▾"}</span>
       </button>
       <div class="ped-safety-body ${state.pedSafetyOpen ? "open" : ""}" id="ped-safety-body">
@@ -1274,7 +1308,7 @@
           .map(
             (a) => `
           <div class="ped-alert-item ${a.severity === "danger" ? "ped-alert-danger" : "ped-alert-warn"}">
-            <strong>${a.severity === "danger" ? "🚫" : "⚠️"} ${escapeHtml(a.drug)}:</strong> ${escapeHtml(a.detail)}
+            <strong>${a.severity === "danger" ? "Tránh dùng · " : "Thận trọng · "}${escapeHtml(a.drug)}:</strong> ${escapeHtml(a.detail)}
           </div>
         `
           )
@@ -1379,7 +1413,7 @@
       const alertCnt = (alertsMap[state.pedAgeGroup] || alertsMap.all || []).length;
       expandBtn.textContent = state.pedBarExpandedMobile
         ? "Thu gọn bộ lọc ▴"
-        : `👶 ${shortAge} · ${alertCnt} cảnh báo ▾`;
+        : `${shortAge} · ${alertCnt} cảnh báo ▾`;
       expandBtn.setAttribute("aria-expanded", state.pedBarExpandedMobile ? "true" : "false");
     }
 
@@ -1466,7 +1500,7 @@
       if (!calc || !calc.suspOptions) return "";
       return `
         <div class="ped-siro-box">
-          <div><strong>🥄 Hỗn dịch uống:</strong> <span class="ped-calc-main">${escapeHtml(calc.mlText)}</span></div>
+          <div><strong>Hỗn dịch uống:</strong> <span class="ped-calc-main">${escapeHtml(calc.mlText)}</span></div>
           <select class="ped-siro-select" data-susp-key="${escapeHtml(r.suspensionKey)}" aria-label="Chọn nồng độ hỗn dịch ${escapeHtml(r.drugName)}">
             ${calc.suspOptions
               .map(
@@ -1659,8 +1693,8 @@
           <div class="source-card" style="margin-top:10px; margin-bottom:0;">
             <div class="source-card-head">
               <span class="source-title">${escapeHtml(g.source)}</span>
-              <div class="badges-row">
-                ${yearBadgeHtml(g.year)}
+              <div class="source-meta-actions">
+                ${g.year ? `<span class="source-year ${g.year < 2020 ? "old" : ""}">Năm ${escapeHtml(String(g.year))}${g.year < 2020 ? " (Tham khảo cũ)" : ""}</span>` : ""}
                 ${g.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(g.docId)}" data-anchor="${escapeHtml(g.searchAnchor || item.shortName)}">Đọc tài liệu gốc</button>` : ""}
               </div>
             </div>
@@ -1675,7 +1709,7 @@
     detailEl.innerHTML = `
       <div class="mobile-back-bar">
         <button type="button" class="btn btn-sm" id="back-syndromes-list">← Bệnh lý Nhi khoa</button>
-        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">${escapeHtml(item.category)}</span>
+        <span class="mobile-back-meta">${escapeHtml(item.category)}</span>
       </div>
 
       <div class="detail-header">
@@ -1684,20 +1718,22 @@
           <p class="detail-subtitle">Nhi khoa · ${escapeHtml(item.category)} · ${escapeHtml(item.setting)}</p>
         </div>
         <div class="detail-actions">
-          ${primaryDocGuideline ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(primaryDocGuideline.docId)}" data-anchor="${escapeHtml(primaryDocGuideline.searchAnchor || item.shortName)}">📖 Tài liệu gốc</button>` : ""}
-          <button type="button" class="btn btn-sm toggle-extras-btn">${state.showAllExtras ? "⚡ Thu gọn bổ sung" : "📖 Mở hết bổ sung"}</button>
-          <button type="button" class="btn btn-sm" id="bm-ped-btn">${bookmarked ? "★ Đã lưu" : "☆ Lưu"}</button>
-          <button type="button" class="btn btn-sm btn-primary" id="search-ped-ft-btn">🔍 Tìm toàn văn</button>
+          <div class="action-toolbar">
+            ${primaryDocGuideline ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(primaryDocGuideline.docId)}" data-anchor="${escapeHtml(primaryDocGuideline.searchAnchor || item.shortName)}">${ICONS.book}<span>Tài liệu gốc</span></button>` : ""}
+            <button type="button" class="btn btn-sm toggle-extras-btn">${ICONS.layers}<span>${state.showAllExtras ? "Thu gọn bổ sung" : "Mở hết bổ sung"}</span></button>
+            <button type="button" class="btn btn-sm" id="bm-ped-btn">${bookmarked ? ICONS.starFilled : ICONS.star}<span>${bookmarked ? "Đã lưu" : "Lưu"}</span></button>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="search-ped-ft-btn">${ICONS.search}<span>Tìm toàn văn</span></button>
         </div>
       </div>
 
-      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Key Messages</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
+      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Điểm cốt lõi</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
 
       ${
         item.redFlags && item.redFlags.length
           ? `<div class="section-block">
               <div class="ped-redflag-box esc-danger-box">
-                <div class="esc-danger-label">🚨 Dấu hiệu cảnh báo nặng / Xử trí khẩn</div>
+                <div class="esc-danger-label">${ICONS.alert}<span>Dấu hiệu cảnh báo nặng &amp; Xử trí khẩn</span></div>
                 <ul>${item.redFlags.map((rf) => `<li>${escapeHtml(rf)}</li>`).join("")}</ul>
               </div>
             </div>`
@@ -1722,7 +1758,7 @@
         (item.guidelines || []).length
           ? renderExtraDetails(
               "guidelines",
-              `📚 Đối chiếu chi tiết theo từng tài liệu (${item.guidelines.length} nguồn)`,
+              `Đối chiếu chi tiết theo từng tài liệu (${item.guidelines.length} nguồn)`,
               guidelinesListHtml
             )
           : ""
@@ -1732,7 +1768,7 @@
         linkedDrugs.length
           ? renderExtraDetails(
               "drugs",
-              `💊 Kháng sinh liên quan (${linkedDrugs.length} thuốc · bấm xem dược lý & chỉnh thận)`,
+              `Kháng sinh liên quan (${linkedDrugs.length} thuốc · bấm xem dược lý & chỉnh thận)`,
               `<div class="badges-row" style="margin-top:10px;">${linkedDrugs
                 .map(
                   (d) =>
@@ -1772,7 +1808,7 @@
         renderPediatricsListAndDetail();
       });
     });
-    document.getElementById("bm-ped-btn").addEventListener("click", () => toggleBookmark("pediatric", item.id, `👶 ${item.name}`));
+    document.getElementById("bm-ped-btn").addEventListener("click", () => toggleBookmark("pediatric", item.id, `Nhi: ${item.name}`));
     document.getElementById("search-ped-ft-btn").addEventListener("click", () => openSearchWithQuery(item.shortName));
   }
 
@@ -1852,14 +1888,14 @@
       <div class="source-card">
         <div class="source-card-head">
           <span class="source-title">${escapeHtml(g.source)}</span>
-          <div class="badges-row">
-            ${yearBadgeHtml(g.year)}
+          <div class="source-meta-actions">
+            ${g.year ? `<span class="source-year ${g.year < 2020 ? "old" : ""}">Năm ${escapeHtml(String(g.year))}${g.year < 2020 ? " (Tham khảo cũ)" : ""}</span>` : ""}
             ${g.docId ? `<button type="button" class="btn btn-sm open-doc-btn" data-doc-id="${escapeHtml(g.docId)}" data-anchor="${escapeHtml(g.searchAnchor || item.shortName)}">Đọc tài liệu gốc</button>` : ""}
           </div>
         </div>
         ${
           g.outdatedWarning
-            ? `<div class="outdated-banner">⚠️ <strong>Lưu ý niên đại (${g.year}):</strong> ${escapeHtml(g.outdatedNote || "Tài liệu ban hành đã lâu, cần đối chiếu bản cập nhật mới hơn ở trên và kháng sinh đồ hiện hành.")}</div>`
+            ? `<div class="outdated-banner">${ICONS.alert}<span><strong>Lưu ý niên đại (${g.year}):</strong> ${escapeHtml(g.outdatedNote || "Tài liệu ban hành đã lâu, cần đối chiếu bản cập nhật mới hơn ở trên và kháng sinh đồ hiện hành.")}</span></div>`
             : ""
         }
         <div class="source-body">
@@ -1871,7 +1907,7 @@
     detailEl.innerHTML = `
       <div class="mobile-back-bar">
         <button type="button" class="btn btn-sm" id="back-syndromes-list">← Danh sách bệnh lý</button>
-        <span style="font-size:12px; color:var(--text-muted); font-weight:600;">${escapeHtml(item.category)}</span>
+        <span class="mobile-back-meta">${escapeHtml(item.category)}</span>
       </div>
 
       <div class="detail-header">
@@ -1880,13 +1916,15 @@
           <p class="detail-subtitle">Nhóm bệnh lý: ${escapeHtml(item.category)}</p>
         </div>
         <div class="detail-actions">
-          <button type="button" class="btn btn-sm toggle-extras-btn">${state.showAllExtras ? "⚡ Thu gọn bổ sung" : "📖 Mở hết bổ sung"}</button>
-          <button type="button" class="btn btn-sm" id="bm-syn-btn">${bookmarked ? "★ Đã lưu" : "☆ Lưu"}</button>
-          <button type="button" class="btn btn-sm btn-primary" id="search-syn-ft-btn">🔍 Tìm toàn văn</button>
+          <div class="action-toolbar">
+            <button type="button" class="btn btn-sm toggle-extras-btn">${ICONS.layers}<span>${state.showAllExtras ? "Thu gọn bổ sung" : "Mở hết bổ sung"}</span></button>
+            <button type="button" class="btn btn-sm" id="bm-syn-btn">${bookmarked ? ICONS.starFilled : ICONS.star}<span>${bookmarked ? "Đã lưu" : "Lưu"}</span></button>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="search-syn-ft-btn">${ICONS.search}<span>Tìm toàn văn</span></button>
         </div>
       </div>
 
-      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Key Messages</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
+      <div class="esc-key-box"><div class="esc-key-label">Tra cứu nhanh · Điểm cốt lõi</div><div class="esc-bullets-wrap">${renderBulletListHtml(item.summary)}</div></div>
 
       ${
         linkedDrugs.length
@@ -1910,7 +1948,7 @@
             <div class="esc-extra-zone-label"><span>Thông tin bổ sung (chọn lọc)</span></div>
             ${renderExtraDetails(
               "old-guidelines",
-              `📚 Tài liệu tham khảo bổ sung / niên đại cũ hơn (${secondaryGuidelines.length} nguồn)`,
+              `Tài liệu tham khảo bổ sung / niên đại cũ hơn (${secondaryGuidelines.length} nguồn)`,
               `<div style="margin-top:10px;">${secondaryGuidelines.map(renderSynGuidelineCard).join("")}</div>`
             )}
           `
@@ -1988,12 +2026,12 @@
         <strong>Phân tầng chỉnh liều kháng sinh:</strong> ${escapeHtml(res.bandLabel)}
         ${
           res.crcl >= 120
-            ? "<br>⚡ <strong>Lưu ý ARC (IDSA 2026):</strong> Ở CrCl ≥120–130 mL/ph, các beta-lactam mới (Cefiderocol, Meropenem, Cefepime-enmetazobactam, Sulbactam-durlobactam, Imipenem) có thể cần tăng tần suất hoặc kéo dài thời gian truyền."
+            ? "<br><strong>Lưu ý ARC (IDSA 2026):</strong> Ở CrCl ≥120–130 mL/ph, các beta-lactam mới (Cefiderocol, Meropenem, Cefepime-enmetazobactam, Sulbactam-durlobactam, Imipenem) có thể cần tăng tần suất hoặc kéo dài thời gian truyền."
             : ""
         }
         ${
           res.shortHeightWarn
-            ? "<br>⚠️ Chiều cao &lt;152,4 cm (60 inch): Công thức Devine chuẩn thiết kế cho chiều cao ≥152,4 cm, cần thận trọng khi ước tính IBW."
+            ? "<br><strong>Lưu ý:</strong> Chiều cao &lt;152,4 cm (60 inch): Công thức Devine chuẩn thiết kế cho chiều cao ≥152,4 cm, cần thận trọng khi ước tính IBW."
             : ""
         }
       </div>
@@ -2423,16 +2461,17 @@
       <div class="detail-header">
         <div>
           <h2 class="detail-title">${escapeHtml(doc.title)}</h2>
-          <div class="badges-row">
-            <span class="badge badge-neutral">${escapeHtml(doc.category)}</span>
-            ${yearBadgeHtml(doc.year)}
-            <span class="badge badge-neutral">${escapeHtml(doc.filename)}</span>
+          <div class="clinical-meta-strip">
+            <span class="meta-item">${escapeHtml(doc.category)}</span>
+            ${doc.year ? `<span class="meta-sep" aria-hidden="true">·</span><span class="meta-item">Năm ${escapeHtml(String(doc.year))}</span>` : ""}
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-item">${escapeHtml(doc.filename)}</span>
           </div>
         </div>
       </div>
       ${
         doc.year <= 2015
-          ? '<div class="outdated-banner">⚠️ <strong>Cảnh báo niên đại (2015):</strong> Quyết định 708/QĐ-BYT ban hành năm 2015. Khi áp dụng cần đối chiếu thêm IDSA 2026, WHO 2024–2025, BV Bệnh Nhiệt đới và kháng sinh đồ hiện tại của bệnh viện.</div>'
+          ? `<div class="outdated-banner">${ICONS.alert}<span><strong>Cảnh báo niên đại (2015):</strong> Quyết định 708/QĐ-BYT ban hành năm 2015. Khi áp dụng cần đối chiếu thêm IDSA 2026, WHO 2024–2025, BV Bệnh Nhiệt đới và kháng sinh đồ hiện tại của bệnh viện.</span></div>`
           : ""
       }
     `;
@@ -2505,8 +2544,8 @@
       html += topDrugs
         .map(
           (d) => `<button type="button" class="dropdown-item" data-dd-drug="${escapeHtml(d.id)}">
-            <span><strong>${escapeHtml(d.name)}</strong> <small style="color:var(--text-muted);">· Bậc ${d.tier}</small></span>
-            ${awareBadgeHtml(d.aware)}
+            <span class="dropdown-main"><strong>${escapeHtml(d.name)}</strong></span>
+            <span class="dropdown-meta">Bậc ${escapeHtml(String(d.tier))}${d.aware ? ` · ${escapeHtml(awareTextLabel(d.aware))}` : ""}</span>
           </button>`
         )
         .join("");
@@ -2516,8 +2555,8 @@
       html += topPath
         .map(
           (p) => `<button type="button" class="dropdown-item" data-dd-path="${escapeHtml(p.id)}">
-            <span><strong>${escapeHtml(p.name)}</strong></span>
-            <span class="badge badge-neutral">${escapeHtml(p.gram)}</span>
+            <span class="dropdown-main"><strong>${escapeHtml(p.name)}</strong></span>
+            <span class="dropdown-meta">${escapeHtml(p.gram)}</span>
           </button>`
         )
         .join("");
@@ -2527,25 +2566,25 @@
       html += topSyn
         .map(
           (s) => `<button type="button" class="dropdown-item" data-dd-syn="${escapeHtml(s.id)}">
-            <span><strong>${escapeHtml(s.name)}</strong></span>
-            <span class="badge badge-neutral">${escapeHtml(s.category)}</span>
+            <span class="dropdown-main"><strong>${escapeHtml(s.name)}</strong></span>
+            <span class="dropdown-meta">${escapeHtml(s.category)}</span>
           </button>`
         )
         .join("");
     }
     if (topPed.length) {
-      html += '<div class="dropdown-group-title">👶 Bệnh lý Nhi khoa</div>';
+      html += '<div class="dropdown-group-title">Bệnh lý Nhi khoa</div>';
       html += topPed
         .map(
           (p) => `<button type="button" class="dropdown-item" data-dd-ped="${escapeHtml(p.id)}">
-            <span><strong>${escapeHtml(p.name)}</strong></span>
-            <span class="badge badge-tier-2">👶 Nhi khoa</span>
+            <span class="dropdown-main"><strong>${escapeHtml(p.name)}</strong></span>
+            <span class="dropdown-meta">Nhi khoa</span>
           </button>`
         )
         .join("");
     }
 
-    html += `<button type="button" class="dropdown-item-footer" id="dd-search-all">🔍 Tìm toàn văn "${escapeHtml(q)}" trong tất cả ${DATA.docs.length} tài liệu gốc →</button>`;
+    html += `<button type="button" class="dropdown-item-footer" id="dd-search-all">${ICONS.search}<span>Tìm toàn văn "${escapeHtml(q)}" trong tất cả ${DATA.docs.length} tài liệu gốc →</span></button>`;
     dd.innerHTML = html;
     dd.classList.add("open");
 
@@ -2596,7 +2635,7 @@
   function renderBookmarksDrawer() {
     const listEl = document.getElementById("bookmarks-list");
     if (state.bookmarks.length === 0) {
-      listEl.innerHTML = '<div class="empty-state">Chưa có mục nào được lưu. Bấm "☆ Lưu" ở chi tiết thuốc, vi khuẩn hoặc bệnh lý để ghi nhớ nhanh.</div>';
+      listEl.innerHTML = '<div class="empty-state">Chưa có mục nào được lưu. Bấm "Lưu" ở chi tiết thuốc, vi khuẩn hoặc bệnh lý để ghi nhớ nhanh.</div>';
       return;
     }
     listEl.innerHTML = state.bookmarks
@@ -2784,7 +2823,7 @@
           <h3 style="margin:0 0 8px 0; font-size:18px;">${escapeHtml(activeTarget.name)}</h3>
           <p style="margin:0 0 10px 0; font-size:13.5px; line-height:1.55;"><strong>Cơ chế tác động:</strong> ${escapeHtml(activeTarget.mechanism)}</p>
           <div class="mnemonic-box" style="margin-bottom:12px;">
-            <strong>💡 Điểm mấu chốt / Mẹo nhớ:</strong> ${escapeHtml(activeTarget.keyPoint)}
+            <strong>Điểm mấu chốt / Mẹo nhớ:</strong> ${escapeHtml(activeTarget.keyPoint)}
           </div>
           <div style="font-size:13px; font-weight:700; margin-bottom:6px;">Các nhóm kháng sinh tác động tại đích này (${matchingClasses.length}):</div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
@@ -2795,7 +2834,7 @@
               )
               .join("")}
           </div>
-          <button type="button" class="btn btn-sm btn-primary" data-jump-target="${escapeHtml(activeTarget.id)}">📚 Xem chi tiết & mẹo nhớ các nhóm này</button>
+          <button type="button" class="btn btn-sm btn-primary" data-jump-target="${escapeHtml(activeTarget.id)}">${ICONS.book}<span>Xem chi tiết &amp; mẹo nhớ các nhóm này</span></button>
         </div>
       </div>
 
@@ -2971,9 +3010,9 @@
                 <span class="badge badge-tier-2">${escapeHtml(c.pkpd)}</span>
               </div>
               <div style="font-size:13px; line-height:1.5;"><strong>Cơ chế:</strong> ${escapeHtml(c.mechanism)}</div>
-              <div class="mnemonic-box"><strong>💡 Mẹo nhớ:</strong> ${escapeHtml(c.mnemonic)}</div>
-              <div style="font-size:12.5px; line-height:1.45;"><strong>⚠️ ADR kinh điển:</strong> ${escapeHtml(c.classicAdr)}</div>
-              <div style="font-size:12.5px; line-height:1.45; color:var(--text-muted);"><strong>🛡️ Đề kháng:</strong> ${escapeHtml(c.resistance)}</div>
+              <div class="mnemonic-box"><strong>Mẹo nhớ:</strong> ${escapeHtml(c.mnemonic)}</div>
+              <div style="font-size:13px; line-height:1.45;"><strong>ADR kinh điển:</strong> ${escapeHtml(c.classicAdr)}</div>
+              <div style="font-size:13px; line-height:1.45; color:var(--text-muted);"><strong>Đề kháng:</strong> ${escapeHtml(c.resistance)}</div>
               <div style="font-size:12px; font-weight:700;">Thuốc tiêu biểu (bấm để xem liều):</div>
               <div style="display:flex; flex-wrap:wrap; gap:5px;">
                 ${(c.examples || [])
@@ -3236,7 +3275,7 @@
                 <div class="flashcard-main" style="margin-bottom:12px;">${escapeHtml(current.back)}</div>
                 ${
                   current.tip
-                    ? `<div class="mnemonic-box"><strong>💡 Mẹo nhớ / Lâm sàng:</strong> ${escapeHtml(current.tip)}</div>`
+                    ? `<div class="mnemonic-box"><strong>Mẹo nhớ / Lâm sàng:</strong> ${escapeHtml(current.tip)}</div>`
                     : ""
                 }
               </div>
@@ -3556,7 +3595,12 @@
     void root.offsetHeight;
     root.classList.remove("theme-switching");
     store.set("abx_theme_v1", theme);
-    document.getElementById("theme-toggle").textContent = theme === "dark" ? "☀️ Ban ngày" : "🌙 Trực đêm";
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.innerHTML = theme === "dark"
+        ? `${ICONS.sun}<span class="hide-xs">Ban ngày</span>`
+        : `${ICONS.moon}<span class="hide-xs">Trực đêm</span>`;
+    }
     const metaTheme = document.getElementById("meta-theme-color");
     if (metaTheme) {
       metaTheme.setAttribute("content", theme === "dark" ? "#071120" : "#002B5C");
@@ -3568,6 +3612,27 @@
     document.querySelectorAll(".tab-btn, .bottom-nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
+
+    // Elevation on sticky header scroll
+    const headerEl = document.querySelector(".app-header");
+    if (headerEl) {
+      let scrollTick = false;
+      const syncHeaderScroll = () => {
+        headerEl.classList.toggle("scrolled", window.scrollY > 12);
+        scrollTick = false;
+      };
+      syncHeaderScroll();
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!scrollTick) {
+            scrollTick = true;
+            window.requestAnimationFrame(syncHeaderScroll);
+          }
+        },
+        { passive: true }
+      );
+    }
 
     // Learning Mode Entry, Exit & Sub-tabs
     const learnBtn = document.getElementById("learn-btn");
